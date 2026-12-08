@@ -207,6 +207,9 @@ export const TesseroOverrides = {
     // The other person's bubble: tint with ink text; mine: ink with cream text.
     leftBubble: { backgroundColor: BrandColors.tint },
     rightBubble: { backgroundColor: BrandColors.ink },
+    // Timestamps sit inside the bubbles: muted on ink (7.40:1), seam on the tint (mutedText there is only 4.39:1).
+    timeStyleRight: { color: BrandColors.muted },
+    timeStyleLeft: { color: BrandColors.seam },
   },
   SettingsTheme: { groupBackground: BrandColors.surface },
   PINInputTheme: { focussedCell: { borderColor: BrandColors.orangeText } },

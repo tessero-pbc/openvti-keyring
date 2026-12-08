@@ -98,6 +98,12 @@ describe('Tessero theme', () => {
     expect(contrast(p.brand.link, p.brand.primaryBackground)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(p.notification.infoText, p.notification.info)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(p.brand.tabBarInactive, BrandColors.ink)).toBeGreaterThanOrEqual(4.5)
+    const chat = TesseroTheme.ChatTheme as unknown as Record<string, { color?: string; backgroundColor?: string }>
+    for (const side of ['Left', 'Right']) {
+      const bubble = chat[`${side.toLowerCase()}Bubble`].backgroundColor as string
+      expect(contrast(chat[`timeStyle${side}`].color as string, bubble)).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(chat[`${side.toLowerCase()}Text`].color as string, bubble)).toBeGreaterThanOrEqual(4.5)
+    }
   })
 })
 

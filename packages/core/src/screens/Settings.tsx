@@ -113,7 +113,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
     },
     itemSeparator: {
       borderBottomWidth: 1,
-      borderBottomColor: ColorPalette.brand.primaryBackground,
+      borderBottomColor: ColorPalette.grayscale.lightGrey,
       marginHorizontal: 25,
     },
     footer: {
@@ -735,7 +735,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
                           paddingVertical: 12,
                           paddingHorizontal: 8,
                           borderTopWidth: 1,
-                          borderTopColor: ColorPalette.brand.primaryBackground,
+                          borderTopColor: ColorPalette.grayscale.lightGrey,
                         }}
                         onPress={async () => {
                           await i18n.changeLanguage(lang)
@@ -773,7 +773,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
                           paddingVertical: 12,
                           paddingHorizontal: 8,
                           borderTopWidth: 1,
-                          borderTopColor: ColorPalette.brand.primaryBackground,
+                          borderTopColor: ColorPalette.grayscale.lightGrey,
                         }}
                         onPress={() => {
                           dispatch({
@@ -812,7 +812,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
                           paddingVertical: 12,
                           paddingHorizontal: 8,
                           borderTopWidth: 1,
-                          borderTopColor: ColorPalette.brand.primaryBackground,
+                          borderTopColor: ColorPalette.grayscale.lightGrey,
                         }}
                         onPress={() => {
                           // A shorter period deletes messages for good, so it is confirmed first; Forever deletes nothing.
