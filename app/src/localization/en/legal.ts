@@ -56,7 +56,7 @@ const legal = {
     },
     "End": {
       "Heading": "7. End of the pilot, and changes",
-      "Body": "The pilot is planned to end on {{endDate}}, unless we extend it and tell you in the app. When it ends, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did [to verify: where it is announced]. We may change these Terms. Material changes are shown in the app and need a new acknowledgement.",
+      "Body": "The pilot is planned to end on {{endDate}}, unless we extend it and tell you in the app or by an app update. When it ends, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did [to verify: where it is announced]. We may change these Terms. Material changes are shown in the app or by an app update and need a new acknowledgement.",
     },
     "Warranty": {
       "Heading": "8. No warranty",
@@ -121,11 +121,11 @@ const legal = {
     },
     "Security": {
       "Heading": "11. Security",
-      "Body": "Messages are encrypted end to end; connections use TLS; access to servers is limited to named operators. If a breach affects you we will tell you in the app.",
+      "Body": "Messages are encrypted end to end; connections use TLS; access to servers is limited to named operators. If a breach affects you we will tell you in the app or by an app update.",
     },
     "Changes": {
       "Heading": "12. Changes",
-      "Body": "Material changes are shown in the app. The pilot ends on {{endDate}}, unless we extend it and tell you in the app. When it ends, relay and gateway data are deleted.",
+      "Body": "Material changes are shown in the app or by an app update. The pilot ends on {{endDate}}, unless we extend it and tell you in the app or by an app update. When it ends, relay and gateway data are deleted.",
     },
   },
 }

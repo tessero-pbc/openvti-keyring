@@ -24,7 +24,7 @@ If the breach is likely to risk people's rights, notify the competent supervisor
 ## 5. Tell the people affected: the no-accounts route
 
 We hold no email or phone, so we cannot message people directly. Route, in order:
-1. An in-app banner shown at next launch, delivered by a version-pinned notice screen (the same mechanism as the first-run notice, plan §7.2).
+1. A notice in the app or by an app update: a banner shown at next launch, delivered by a version-pinned notice screen (the same mechanism as the first-run notice, plan §7.2).
 2. A notice on the project page.
 3. A push notification only if the breach affects push and the person has enabled it (content-free: "Open the app").
 Art. 34(3)(a): individual notice is not required where the data was unintelligible to anyone not authorised (M); metadata breaches still need the authority notice. Counsel to confirm.

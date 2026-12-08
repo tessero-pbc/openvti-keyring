@@ -63,8 +63,8 @@ The app is for people 18 and over (`children-and-age-policy.md`). We do not know
 
 ## 11. Security
 
-Messages are encrypted end to end; connections use TLS; access to servers is limited to named operators (`security-programme.md`). If a breach affects you we will tell you in the app (`breach-runbook.md`).
+Messages are encrypted end to end; connections use TLS; access to servers is limited to named operators (`security-programme.md`). If a breach affects you we will tell you in the app or by an app update (`breach-runbook.md`).
 
 ## 12. Changes
 
-Material changes are shown in the app. The pilot ends on December 31, 2027, unless we extend it and tell you in the app. When it ends, relay and gateway data are deleted.
+Material changes are shown in the app or by an app update. The pilot ends on December 31, 2027, unless we extend it and tell you in the app or by an app update. When it ends, relay and gateway data are deleted.
