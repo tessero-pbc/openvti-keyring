@@ -15,6 +15,8 @@ Content: none; we hold only ciphertext and cannot decrypt it (R §3, §8). Possi
 |---|---|---|
 | Whether an address (DID) has a mailbox, and its activity timestamps | Mailbox | Until account removal or dormant prune |
 | Queued ciphertext, recipient/sender hashes, timing and size | Mailbox | Up to 7 days |
+| Queued ciphertext, connection records and their identifiers | Message relay (`data-map-and-retention.md`, section 10) | Until collected (queued messages); connection records indefinitely |
+| Disk backups of the above | Both | 14 days, plus up to 30 days in the deletion recovery bin |
 | A push token, handle and controller VTA DID, if notifications are on | Gateway | 30 days without activity |
 | IP addresses | Not in logs at the default level; momentarily in memory; the host provider may hold network logs `[to verify]` | n/a |
 | Log lines | Mailbox, gateway | 30 days |

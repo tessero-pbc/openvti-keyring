@@ -1,7 +1,7 @@
 # Data map and retention
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** built from the research notes (R) and code at `01d5e6f0`; sections 5, 6 and 9 updated in step F. "Production" rows are `[to verify]` because the production mailbox's configuration and host are not in the repository (plan A4, Q1). Push-token and log retention are set at 30 days (to be applied to the deployment); figures marked TBD are still open (plan D4). Legal bases are proposals for counsel.
+> **Status / open items:** built from the research notes (R) and code at `01d5e6f0`; sections 5, 6 and 9 updated in step F. **Section 10 (2026-12-08) records what is deployed and wins over sections 2 to 4 where they differ.** "Production" rows are `[to verify]` because the production mailbox's configuration and host are not in the repository (plan A4, Q1). Push-token and log retention are set at 30 days (to be applied to the deployment); figures marked TBD are still open (plan D4). Legal bases are proposals for counsel.
 
 Legend: **V** read in code/config at the stated location; **R** from the research notes; **TBD** not decided.
 
@@ -31,7 +31,7 @@ The app developer is generally not a controller of purely on-device data we cann
 
 What `account/remove` leaves behind: messages the account sent that sit in others' queues, peer queues, `SESSION:*` until TTL, audit log, others' access lists, global counters; the DID can re-register (R §1.2).
 
-## 3. Gateway's mediator (`deploy/openvti-client-messaging/mediator/`)
+## 3. Gateway's mediator (`deploy/keyring-messaging/mediator/`)
 
 Only the gateway signs in (`explicit_allow`, `mediator.toml:91` V). Same fields and 7-day expiry (`mediator.toml:125` V). It is not reachable by phones.
 
@@ -81,3 +81,26 @@ Is the key per relationship? No. One key per install, reused for every relations
 Consequence: the public key, and the leaf certificate, are a stable identifier. Any two counterparties (or a witness and a counterparty) that compare notes can tell they dealt with the same phone, even though each relationship otherwise uses its own DIDs. That undercuts the pairwise-DID design for people who turn attestation on. It is a recommendation for a later change, not done here: a key per relationship (the attestation is per key, so a fresh App Attest or Android attestation for each, at a cost in time and in Apple/Google calls), or a presentation that proves "a genuine hardware key signed this" without revealing the key. See the step F companion note.
 
 Retention: held by each counterparty and witness for as long as they keep the credential; the app cannot recall it. The Privacy Notice states the categories (section 7).
+
+## 10. What is deployed (checked 2026-12-08)
+
+Read from the infrastructure repository and, where marked D, from the AWS account with read-only calls. Software settings marked C come from configuration, not from the running host. Server logs were not read.
+
+Two message servers carry traffic, not one. Earlier sections and plan assumption A4 treat the wallet mailbox as the server `MEDIATOR_URL` names; it is not.
+
+| Item | Message relay (`relay.keyring.tessero.network`) | Mailbox (`wallet.mediator.keyring.tessero.network`) |
+|---|---|---|
+| Used by | Every install: it is the build's `MEDIATOR_URL`, and contact messages go through it | Only with the "DIDComm v2 mailbox" developer switch on (off as shipped) and `MAILBOX_MEDIATOR_DID` set in the build |
+| Software (C) | `didcomm-mediator-credo`, DIDComm v1, Askar SQLite | Affinidi mediator 0.57.0 with Redis 7.4.6 (append-only file on) |
+| State on 2026-12-08 (D) | Serving | Not serving (502); the build environment has no `MAILBOX_MEDIATOR_DID` |
+| Queued message expiry (C) | None | 7 days (`message_expiry_seconds`); `delivered_expiry_seconds = 0` |
+| Erasure from the phone (C) | None found. No operator tool for deleting one person's data either | `queue/purge`, `account/remove` (read at 0.53.0, not re-checked at 0.57.0, never run against the deployment) |
+| Sign-up (C) | Open to anyone holding the invitation in the app | Open |
+| Log level (C) | `info` | `info` (the `warn` change in `deploy/keyring-messaging/mailbox/` is not what is deployed) |
+
+- Logs: CloudWatch keeps 14 days for both (D), 30 days for the gateway host (D). Each host also keeps a size-limited Docker log (C), with no time limit.
+- No access log, load balancer or CDN log is configured (D). The web server's error log records the client IP on a server error (C).
+- Disks are encrypted (D). Daily snapshots, 14 kept (D); a recycle-bin rule keeps a deleted snapshot of the message servers 30 more days (D).
+- Push gateway: the host exists but runs nothing (D), and builds carry no `PUSH_GATEWAY_URL` (D). The planned image has patches 0001 to 0004 only: no `push/unregister`, no idle sweep. **Before notifications are turned on:** deploy patches 0005 and 0006 with `GATEWAY_IDLE_TTL_SECS=2592000`, then update Privacy Notice section 4.
+- Not deployed (D): witness server, OTA update server, short-link service, any VTA, community or room host.
+- `https://keyring.tessero.network/privacy` serves a shorter interim notice. It is not generated from these files and has to be kept in step by hand.

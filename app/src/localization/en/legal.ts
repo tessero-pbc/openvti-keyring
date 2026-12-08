@@ -14,9 +14,9 @@ const legal = {
     "Title": "Before you start",
     "Paragraph1": "Tessero Keyring is a demonstration app maintained by Tessero PBC. Use it for testing only, and do not put real personal, financial or sensitive information in it.",
     "Paragraph2": "Your messages are end-to-end encrypted, so the relay servers cannot read them. They can still see technical data needed to deliver them: your messaging address, your IP address, when messages are sent and how large they are, and, if you turn on notifications, your device's push token.",
-    "Paragraph3": "Messages that have not been delivered are deleted after 7 days.",
+    "Paragraph3": "Messages waiting for you on our message relay stay there until your phone collects them. They do not yet expire.",
     "Paragraph4": "You must be 18 or older to use this app.",
-    "Paragraph5": "You can erase your data on the relay at any time in Settings.",
+    "Paragraph5": "The Privacy Notice says how to ask us to delete what our servers hold.",
     "TermsLink": "Terms of Use",
     "PrivacyLink": "Privacy Notice",
     "Agree": "I understand and agree",
@@ -48,15 +48,15 @@ const legal = {
     },
     "Acceptable": {
       "Heading": "5. Acceptable use and reporting",
-      "Body": "Do not use the app to break the law, harass or abuse anyone, share content that exploits children, spread malware, or interfere with the service. Because messages are end-to-end encrypted we cannot see content and cannot moderate it; you can block or remove a contact in the app. Report abuse to {{abuseContact}}. We may stop serving an address that abuses the relay itself.",
+      "Body": "Do not use the app to break the law, harass or abuse anyone, share content that exploits children, spread malware, or interfere with the service. Because messages are end-to-end encrypted we cannot see content and cannot moderate it; you can remove a contact in the app. Report abuse to {{abuseContact}}. We may stop serving an address that abuses the relay itself.",
     },
     "Deletion": {
       "Heading": "6. Deletion",
-      "Body": "You can delete a contact, clear a chat or wipe the app on your phone. You can also ask the relay to delete your data in Settings (\"Delete my data on the relay\"). This does not remove copies already on other people's phones or messages already delivered to other people's queues.",
+      "Body": "You can delete a contact, clear a chat or wipe the app on your phone. If your phone has a mailbox on our mailbox server, \"Delete my mailbox data\" in Settings removes it. What our message relay holds cannot yet be deleted from the app: write to {{privacyContact}}. Neither removes copies already on other people's phones or messages already delivered to other people's queues.",
     },
     "End": {
       "Heading": "7. End of the pilot, and changes",
-      "Body": "The pilot is planned to end on {{endDate}}, unless we extend it and tell you in the app or by an app update. When it ends, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did [to verify: where it is announced]. We may change these Terms. Material changes are shown in the app or by an app update and need a new acknowledgement.",
+      "Body": "The pilot is planned to end on {{endDate}}, unless we extend it and tell you in the app or by an app update. When it ends, or earlier if we stop the service, we will delete the data held on our servers, whose backups expire within 45 days after that, and record that we did [to verify: where it is announced]. We may change these Terms. Material changes are shown in the app or by an app update and need a new acknowledgement.",
     },
     "Warranty": {
       "Heading": "8. No warranty",
@@ -78,26 +78,26 @@ const legal = {
   "Privacy": {
     "Title": "Privacy Notice",
     "Header": "Privacy Notice (Tessero Keyring demonstration app)",
-    "Meta": "Last updated: {{lastUpdated}}. Applies to the Tessero Keyring app and the relay servers Tessero PBC operates for it.",
+    "Meta": "Last updated: {{lastUpdated}}. Applies to the Tessero Keyring app and the servers Tessero PBC operates for it.",
     "Who": {
       "Heading": "1. Who is responsible",
       "Body": "{{operatorDetails}}, is the controller of the data described in sections 3 and 4. Contact: {{privacyContact}}. EU/UK representative: none appointed, because the app is not offered or marketed in the EU or UK [Assumption A3; to verify with counsel]. Data protection officer: none appointed [counsel Q6].",
     },
     "App": {
       "Heading": "2. What this app is",
-      "Body": "A demonstration reference app (see the Terms of Use). Your chats, contacts and credentials are stored on your phone, not with us. We operate two services that your phone may talk to: a message relay (a mailbox that holds encrypted messages until your phone collects them) and, if you turn on notifications, a push gateway (which asks Apple or Google to wake your phone). We do not operate your personal agent (VTA), which you choose, or room hosts, unless we say so.",
+      "Body": "A demonstration reference app (see the Terms of Use). Your chats, contacts and credentials are stored on your phone, and we keep no copy of them that we can read. Agents, communities and rooms you use keep their own copies of what you give them (section 7).\n\nWe run a message relay, which carries your encrypted messages to and from your contacts and holds them until your phone collects them. We also run a mailbox server for a newer kind of message, used only if you switch it on in the developer options, and a website that shows invitation pages. If notifications become available, a push gateway will ask Apple or Google to wake your phone.\n\nWe do not operate your personal agent (VTA), which you choose, or room hosts, communities or witnesses, unless we say so.",
     },
     "Relay": {
-      "Heading": "3. What the relay sees",
-      "Body": "Messages are end-to-end encrypted. The relay cannot read them. It can see:\n\n• Your messaging address (a DID, a pseudonymous identifier) and a session record. Why: to sign you in and deliver mail. How long: the account until you delete it or it is removed as dormant [dormant period: set in step E]; session records expire after 24 hours (refresh token).\n\n• The encrypted message, its recipient's address, timestamps and size. Why: to deliver it. How long: up to {{undeliveredDays}} days if not delivered; removed when your phone acknowledges receipt [to verify against production].\n\n• Your IP address. Why: inherent to a network connection. How long: not written to our logs at the default level [to verify]; the proxy keeps no access log; held in memory by the rate limiter.\n\n• Operational logs (structured, warn level or above after step E). Why: security and fault finding. How long: {{logRetention}}.",
+      "Heading": "3. What our message servers see",
+      "Body": "Messages are end-to-end encrypted. Our servers cannot read them. They can see:\n\n• Your messaging addresses (DIDs, pseudonymous identifiers) and connection records. Why: to connect you and deliver mail. How long: Message relay: no automatic deletion yet. Mailbox server: until you delete the mailbox; sign-in sessions up to 24 hours. Unused accounts are not yet removed automatically.\n\n• The encrypted message, its recipient's address, timestamps and size. Why: to deliver it. How long: Message relay: until your phone collects it, with no automatic expiry yet. Mailbox server: until your phone acknowledges it, and up to {{undeliveredDays}} days if it does not.\n\n• Your IP address. Why: inherent to a network connection. How long: We keep no access log, but an error entry from the web server in front of our message servers can include it. It is also held in memory to limit abuse.\n\n• Operational logs, which can include your messaging address or a code derived from it. Why: security and fault finding. How long: Up to {{logRetention}} in our logging service [to verify: the size-limited copy kept on each server].\n\n• Backups of the server disks, taken daily. Why: recovery. How long: Kept 14 days. A deleted backup can be recovered for up to 30 more days, so deleted data can persist in backups for about 45 days.\n\nWhen you share an invitation, the app may send it to our website to make a short link. No short-link service runs today, so it is not kept.",
     },
     "Gateway": {
-      "Heading": "4. What the push gateway sees (only if you turn on notifications)",
-      "Body": "Your push token from Apple or Google, a random handle we create for it, which agent may trigger a wake, and when it was registered. The token is stored unencrypted on the gateway's disk, which has restricted file permissions [disk encryption: to verify]. Notifications carry no message content. Retention: {{tokenRetention}}. When you switch notifications off or wipe the app, the app asks the gateway to delete every token and handle it holds for you; when you remove an agent from the app, it asks for the one kept for that agent. This works only where the gateway runs a version that supports it [to verify at publication: deployed gateway version], and only if your phone can reach the gateway at that moment. Otherwise, or if you just uninstall the app, the registration stays until the gateway drops it after {{tokenRetention}} [to verify at publication: deployed idle setting]. Apple and Google learn that a notification for this app was sent to your device at a certain time.",
+      "Heading": "4. Notifications and the push gateway",
+      "Body": "Notifications are not available yet: test builds are not connected to a push gateway. When they are available and you turn them on, this applies.\n\nYour push token from Apple or Google, a random handle we create for it, which agent may trigger a wake, and when it was registered. The token is stored unencrypted on the gateway's disk, which is encrypted and where the file has restricted permissions. Our message relay also keeps a random code, not the token, so it can ask for your phone to be woken. Notifications carry no message content. Retention: {{tokenRetention}}. When you switch notifications off or wipe the app, the app asks the gateway to delete every token and handle it holds for you; when you remove an agent from the app, it asks for the one kept for that agent. This works only where the gateway runs a version that supports it [to verify at publication: deployed gateway version], and only if your phone can reach the gateway at that moment. Otherwise, or if you just uninstall the app, the registration stays until the gateway drops it after {{tokenRetention}} [to verify at publication: deployed idle setting]. Apple and Google learn that a notification for this app was sent to your device at a certain time.",
     },
     "NotCollect": {
-      "Heading": "5. What we do not collect",
-      "Body": "No name, phone number or email address is needed to use the app. The app does not include an analytics service [to verify at publication; plan 7.2], and does not use your location or record audio. We do not sell data and do not use it for advertising.",
+      "Heading": "5. Problem reports, and what we do not collect",
+      "Body": "If you choose to send a problem report or feedback, it contains what went wrong, your app version and device, and the app's recent activity log, which can include names and cards exchanged with your contacts. You choose where it goes, through your phone's email or share screen. If you send it to us, we use it to fix problems.\n\nNo name, phone number or email address is needed to use the app. The app does not include an analytics service [to verify at publication; plan 7.2], and does not use your location or record audio. We do not sell data and do not use it for advertising.",
     },
     "Bases": {
       "Heading": "6. Why we may use it (legal bases) [for counsel]",
@@ -105,15 +105,15 @@ const legal = {
     },
     "Recipients": {
       "Heading": "7. Who receives data",
-      "Body": "Apple (APNs) and Google (FCM) for push; our hosting provider {{hostingProvider}} as a processor; the people you message. If you turn on hardware attestation, each relationship credential you issue also carries a block of evidence that the people you exchange credentials with (and a witness, in a witnessed exchange) keep: your phone's platform (iOS or Android); whether you approved with a biometric (and which) or the device passcode; the public key of a signing key held in your phone's secure hardware; and the certificate chain Apple or Google issued for that key, which on Android can include app, operating-system and security-patch details. The same key is used for every relationship, so people you exchange credentials with can tell they dealt with the same phone. The key is deleted when you wipe the app; we cannot recall evidence others already hold. We disclose to authorities only under our law-enforcement requests policy, and can produce very little.",
+      "Body": "Apple (APNs) and Google (FCM) for push; our hosting provider {{hostingProvider}} as a processor; the people you message; and the agents (including AI agents), communities, rooms and witnesses you connect to, which receive what you send or share with them and keep it under their own rules (a witness with reporting switched on also receives a pseudonymous identifier). Looking up another party's address contacts the server that publishes it, which sees your IP address. If you turn on hardware attestation, each relationship credential you issue also carries a block of evidence that the people you exchange credentials with (and a witness, in a witnessed exchange) keep: your phone's platform (iOS or Android); whether you approved with a biometric (and which) or the device passcode; the public key of a signing key held in your phone's secure hardware; and the certificate chain Apple or Google issued for that key, which on Android can include app, operating-system and security-patch details. The same key is used for every relationship, so people you exchange credentials with can tell they dealt with the same phone. The key is deleted when you wipe the app; we cannot recall evidence others already hold. We disclose to authorities only under our law-enforcement requests policy, and can produce very little.",
     },
     "Transfers": {
       "Heading": "8. Transfers",
-      "Body": "The relay and gateway are hosted by {{hostingProvider}} in {{hostingRegion}}. Apple and Google process push data in their own locations. Where data leaves the UK or EU we rely on {{transferMechanism}}.",
+      "Body": "Our servers are hosted by {{hostingProvider}} in {{hostingRegion}}. Apple and Google process push data in their own locations. Where data leaves the UK or EU we rely on {{transferMechanism}}.",
     },
     "Rights": {
       "Heading": "9. Your rights, and how to use them",
-      "Body": "Access, correction, erasure, restriction, objection and portability apply where we can identify you. We hold no name or email, so we can identify you only by what the app can prove: control of your messaging address. In Settings, \"Delete my data on the relay\" removes your mailbox and the messages waiting for you or sent by you from the relay. Switching off notifications, wiping the app or removing an agent asks the push gateway to remove the matching push registration, where the deployed gateway supports it [to verify at publication: deployed gateway version].\n\nTo ask what we hold about an address, write to {{privacyContact}}, quoting the address; we can act on it only if you can prove control of that address [mechanism to be designed; plan Q4].\n\nDeleting a contact or wiping the app does not remove copies already delivered to other people's phones or queues. Your address can sign up again unless we block it. You can complain to your data protection authority; in the UK, the ICO.",
+      "Body": "Access, correction, erasure, restriction, objection and portability apply where we can identify you. We hold no name or email, so we can identify you only by what the app can prove: control of your messaging address. In Settings, \"Delete my mailbox data\" removes your mailbox, if you have one, and the messages waiting in it or sent by you from our mailbox server. What our message relay holds cannot yet be deleted from the app: write to {{privacyContact}}. Switching off notifications, wiping the app or removing an agent asks the push gateway to remove the matching push registration, where the deployed gateway supports it [to verify at publication: deployed gateway version].\n\nTo ask what we hold about an address, write to {{privacyContact}}, quoting the address; we can act on it only if you can prove control of that address [mechanism to be designed; plan Q4].\n\nDeleting a contact or wiping the app does not remove copies already delivered to other people's phones or queues. Your address can sign up again unless we block it. You can complain to your data protection authority; in the UK, the ICO.",
     },
     "Children": {
       "Heading": "10. Children",
@@ -121,11 +121,11 @@ const legal = {
     },
     "Security": {
       "Heading": "11. Security",
-      "Body": "Messages are encrypted end to end; connections use TLS; access to servers is limited to named operators. If a breach affects you we will tell you in the app or by an app update.",
+      "Body": "Messages are encrypted end to end; connections use TLS; server disks are encrypted; access to servers is limited to named operators. If a breach affects you we will tell you in the app or by an app update.",
     },
     "Changes": {
       "Heading": "12. Changes",
-      "Body": "Material changes are shown in the app or by an app update. The pilot ends on {{endDate}}, unless we extend it and tell you in the app or by an app update. When it ends, relay and gateway data are deleted.",
+      "Body": "Material changes are shown in the app or by an app update. The pilot ends on {{endDate}}, unless we extend it and tell you in the app or by an app update. When it ends, the data on our servers is deleted, and backups expire within 45 days after that.",
     },
   },
 }

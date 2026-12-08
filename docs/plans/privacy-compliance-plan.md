@@ -3,7 +3,7 @@
 **Status:** Proposed. Draft for counsel and owner review; nothing is built. Step A (this plan and the draft legal documents) is the first PR of the stack. Step C (§7.3) is implemented on `feat/privacy-erasure`, not yet run against a live mailbox; see the status under §7.3.
 <!-- plan-format: tiers -->
 **Roadmap epic:** none yet.
-**Scope:** What OpenVTI Client must tell people, let them delete, and document so that running the relay servers (mediator and push gateway) for a bounded demo is defensible under GDPR/UK GDPR, COPPA, ePrivacy and the app-store rules, and which small changes to the app, the gateway and the mediator's operation get there.
+**Scope:** What Tessero Keyring must tell people, let them delete, and document so that running the relay servers (mediator and push gateway) for a bounded demo is defensible under GDPR/UK GDPR, COPPA, ePrivacy and the app-store rules, and which small changes to the app, the gateway and the mediator's operation get there.
 **Companions:** [`privacy-compliance-plan/`](./privacy-compliance-plan/) — review index in §12
 **Parent / related:** [push-notifications-plan.md](./push-notifications-plan.md), [mediator-migration-plan/m3_affinidi_mailbox_subtask.md](./mediator-migration-plan/m3_affinidi_mailbox_subtask.md), [release-flow-plan.md](./release-flow-plan.md). Draft legal documents: [`docs/legal/`](../legal/README.md). Not legal advice.
 
@@ -109,7 +109,7 @@ Simulators prove the UI and wiring; only the lab run proves the relay erases, an
 
 ### 1.1 Scope
 
-OpenVTI Client is a mobile wallet; the servers its phones talk to for messaging are a wallet mailbox (Affinidi mediator on Redis) and, when push is on, a push gateway. This plan covers:
+Tessero Keyring is a mobile wallet; the servers its phones talk to for messaging are a wallet mailbox (Affinidi mediator on Redis) and, when push is on, a push gateway. This plan covers:
 
 - the written records and notices a controller of those two servers is expected to have (the draft documents under `docs/legal/`);
 - the in-app Terms, privacy notice, demo notice, acknowledgement, About marker and the correction of the claim "No analytics are recorded";
@@ -131,10 +131,10 @@ OpenVTI Client is a mobile wallet; the servers its phones talk to for messaging 
 
 | Item | Value |
 |---|---|
-| OpenVTI Client | `01d5e6f0` on `rebrand/openvti-client`; this plan's branch `feat/privacy-docs` is cut from `feat/privacy-compliance` at the same commit |
+| Tessero Keyring | `01d5e6f0` on `rebrand/openvti-client`; this plan's branch `feat/privacy-docs` is cut from `feat/privacy-compliance` at the same commit |
 | Upstream clones read (read-only), `/var/tmp/brendan-upstream-privacy-2026-12-03/` (`.keep-until` 2026-12-17) | push gateway `gw` at `e542a9d` (OpenVTC `vti-push-gateway`, PR #35); wallet mailbox source `mbx` at `f6ed815` (`affinidi-messaging-mediator` v0.53.0); `tdk` at `5558061` (affinidi-tdk-rs, the bundled gateway mediator, v0.33.1); `tt` (Trust Tasks specs) |
 | Research basis | `/srv/dev/scratch/2026-12-03-bam-privacy-compliance-research.md` and `…-gap-closure-plan.md` (Brendan's BAM session, 2026-12-03) |
-| Not read | The production mailbox's real configuration, host, operator and logging (they are CI secrets and a private infrastructure repository, `deploy/openvti-client-messaging/mailbox/README.md`); Apple and Google policy text (not fetched); Signal's own GDPR article (403 to the fetcher) |
+| Not read | The production mailbox's real configuration, host, operator and logging (they are CI secrets and a private infrastructure repository, `deploy/keyring-messaging/mailbox/README.md`); Apple and Google policy text (not fetched); Signal's own GDPR article (403 to the fetcher) |
 
 ## 2. Current state
 
@@ -142,9 +142,9 @@ Evidence tags: **[V]** read in this tree at `01d5e6f0`, or in the pinned clone a
 
 ### 2.1 Who sees what
 
-- **Wallet mailbox** (the server the app's `MEDIATOR_URL` points at). The production value is a build-time CI secret, so the operator and its logging cannot be read from the repo [V: `.github/workflows/staging.yaml`, per research]. Its deploy package is `deploy/openvti-client-messaging/mailbox/`: Affinidi mediator at v0.53.0 (`f6ed8159`), `mediator_acl_mode = "explicit_deny"` (open sign-up, `mailbox.toml:81`), `global_acl_default` includes `LOCAL` (`mailbox.toml:122`), `message_expiry_seconds = "604800"` (7 days, `mailbox.toml:186`), `delivered_expiry_seconds = "0"` (`mailbox.toml:189`; the comment at `:187-188` says collected-but-unacknowledged mail keeps the full 7 days, so 0 means off), `log_level = "info"` with JSON lines (`mailbox.toml:27-29`), Redis with `--appendonly yes --appendfsync everysec` (`mailbox/docker-compose.yml:74`), and Caddy with no access log by design (`mailbox/Caddyfile:14-16`). Its README says it is a test deployment [R].
-- **Gateway's mediator** (`deploy/openvti-client-messaging/mediator/`): `affinidi-tdk-rs` v0.33.1, `explicit_allow` (`mediator.toml:91`), only the gateway signs in. Not what phones talk to.
-- **Push gateway** (`deploy/openvti-client-messaging/gateway/`, upstream `vti-push-gateway` `e542a9d` plus local patches `0001` to `0004`, listed in `gateway/patches/`). Stores raw APNs/FCM tokens in clear text in `gateway-store.json`; the store maps handle to registration, controller VTA, allowed triggers and `created_at`; the API has `push/register/0.2`, `push/provision/0.2` and `push/wake/0.2` and no unregister [V: `gw/tests/api.rs:31-33`; `gw/src/store.rs:73,519,533`]. The only sweeps are for never-provisioned handles (`GATEWAY_UNPROVISIONED_TTL_SECS`, default 3600) and dead tokens [V: `gw/src/main.rs:44`; R for the default]. "Stored in clear text" and "no unregister" are also in `push-notifications-plan.md` §8 ("Push tokens are stored in clear text"; "No unregister at the gateway") [V: that plan, lines 486-489]. Push is off by default (`PUSH_GATEWAY_URL` empty) [R].
+- **Wallet mailbox** (the server the app's `MEDIATOR_URL` points at). The production value is a build-time CI secret, so the operator and its logging cannot be read from the repo [V: `.github/workflows/staging.yaml`, per research]. Its deploy package is `deploy/keyring-messaging/mailbox/`: Affinidi mediator at v0.53.0 (`f6ed8159`), `mediator_acl_mode = "explicit_deny"` (open sign-up, `mailbox.toml:81`), `global_acl_default` includes `LOCAL` (`mailbox.toml:122`), `message_expiry_seconds = "604800"` (7 days, `mailbox.toml:186`), `delivered_expiry_seconds = "0"` (`mailbox.toml:189`; the comment at `:187-188` says collected-but-unacknowledged mail keeps the full 7 days, so 0 means off), `log_level = "info"` with JSON lines (`mailbox.toml:27-29`), Redis with `--appendonly yes --appendfsync everysec` (`mailbox/docker-compose.yml:74`), and Caddy with no access log by design (`mailbox/Caddyfile:14-16`). Its README says it is a test deployment [R].
+- **Gateway's mediator** (`deploy/keyring-messaging/mediator/`): `affinidi-tdk-rs` v0.33.1, `explicit_allow` (`mediator.toml:91`), only the gateway signs in. Not what phones talk to.
+- **Push gateway** (`deploy/keyring-messaging/gateway/`, upstream `vti-push-gateway` `e542a9d` plus local patches `0001` to `0004`, listed in `gateway/patches/`). Stores raw APNs/FCM tokens in clear text in `gateway-store.json`; the store maps handle to registration, controller VTA, allowed triggers and `created_at`; the API has `push/register/0.2`, `push/provision/0.2` and `push/wake/0.2` and no unregister [V: `gw/tests/api.rs:31-33`; `gw/src/store.rs:73,519,533`]. The only sweeps are for never-provisioned handles (`GATEWAY_UNPROVISIONED_TTL_SECS`, default 3600) and dead tokens [V: `gw/src/main.rs:44`; R for the default]. "Stored in clear text" and "no unregister" are also in `push-notifications-plan.md` §8 ("Push tokens are stored in clear text"; "No unregister at the gateway") [V: that plan, lines 486-489]. Push is off by default (`PUSH_GATEWAY_URL` empty) [R].
 - **Personal agent (VTA)**, **room host**: chosen or operated by others; they are outside the controller analysis here (§1.2). Room hosts that Tessero runs would become ours [R].
 - **Third parties** [R]: Apple APNs, Google FCM, Let's Encrypt, Cloudflare (dev tunnels), GitHub raw (OCA schema fetch), the OTA update server (off by default), DID resolution hosts, links to SurveyMonkey and keyring.app. Firebase `app` and `messaging` are in `app/package.json:85-86` [V] and the Google config files are committed [R], even when push is off. No analytics SDK appears in the package manifests searched [R].
 - **Remote logging**: `packages/remote-logs`. Opt-in with a warning and an auto-disable timer, but transport severity is fixed at `debug` (`logger.ts:94`), labels include `session_id` (`logger.ts:102-109`), and `report(bifoldError)` calls the Loki transport directly with no check of `remoteLoggingEnabled` (`logger.ts:158-172`); it is called from `ErrorBoundary.tsx:47` and `ErrorModal.tsx:52`, and the transport throws when no `lokiUrl` is set (`transports/loki.ts:36-37`). So an error report can be sent without the person having opted in, whenever a Loki URL is configured [V]. Whether the production build sets one is not known.
@@ -166,7 +166,7 @@ The app today sends only `account/update` to the mailbox (`packages/core/src/mod
 
 ### 2.3 Terms, notices and consent
 
-- `Terms.tsx` shows a placeholder (`app/src/screens/Terms.tsx:37`, "TODO: Replace with OpenVTI Client terms of service") and `isTermsComplete()` returns `completed: true` so onboarding skips it (`app/src/onboarding.ts:18-21`) [V]. The screen dispatches `DID_AGREE_TO_TERMS` with `TermsVersion` (`Terms.tsx:32-35`) [V], which step B reuses.
+- `Terms.tsx` shows a placeholder (`app/src/screens/Terms.tsx:37`, "TODO: Replace with Tessero Keyring terms of service") and `isTermsComplete()` returns `completed: true` so onboarding skips it (`app/src/onboarding.ts:18-21`) [V]. The screen dispatches `DID_AGREE_TO_TERMS` with `TermsVersion` (`Terms.tsx:32-35`) [V], which step B reuses.
 - The welcome text `PrivateConfidentialParagraph` says "The Applied Social Media Lab doesn't know when you use digital credentials, unless you're interacting with them. No analytics are recorded." (`app/src/localization/en/index.ts:89`; also `pt-br/index.ts:83`) [V]. It names an entity other than the one About names (§5.2 A1) and the claim is broader than what the servers see (§2.1).
 - About says "This repository and the App Store and Google Play builds are maintained by Tessero PBC as a service to the community, to provide a demonstration reference app." (`packages/core/src/screens/About.tsx:116-118`) [V].
 - No age statement, date-of-birth field or parental feature exists [R]. Consent exists only for remote logging and the OS push prompt [R].
@@ -274,7 +274,7 @@ Mockups for 6.1, 6.2 and 6.5 are in `privacy-compliance-plan/mockups/` (step B),
 
 - Header title: "Before you start". Main action: "I understand and agree". Secondary links: "Terms of Use", "Privacy Notice".
 - Body (verbatim in `docs/legal/demo-notice.md`):
-  - "OpenVTI Client is a demonstration app maintained by Tessero PBC. Use it for testing only, and do not put real personal, financial or sensitive information in it."
+  - "Tessero Keyring is a demonstration app maintained by Tessero PBC. Use it for testing only, and do not put real personal, financial or sensitive information in it."
   - "Your messages are end-to-end encrypted, so the relay servers cannot read them. They can still see technical data needed to deliver them: your messaging address, your IP address, when messages are sent and how large they are, and, if you turn on notifications, your device's push token."
   - "Messages that have not been delivered are deleted after 7 days."
   - "You must be 18 or older to use this app."
@@ -287,7 +287,7 @@ Header titles "Terms of Use" and "Privacy Notice". Body: the text of `docs/legal
 
 ### 6.3 About
 
-Adds a row "Demo: OpenVTI Client is a demonstration app" with links to the Terms of Use and Privacy Notice. Existing About text stays.
+Adds a row "Demo: Tessero Keyring is a demonstration app" with links to the Terms of Use and Privacy Notice. Existing About text stays.
 
 ### 6.4 Welcome text correction
 
@@ -295,10 +295,7 @@ Adds a row "Demo: OpenVTI Client is a demonstration app" with links to the Terms
 
 ### 6.5 "Delete my data" (step C), in Settings, above the tabs
 
-- Settings row: "Delete my data on the relay".
-- Screen title: "Delete my data on the relay". Body: "This removes your mailbox and any messages waiting for you or sent by you from the relay. It does not delete messages already on other people's phones, and it does not delete anything on this phone." Main action: "Delete my data". Cancel: "Cancel".
-- Success: "Your data on the relay was deleted."
-- Failure (relay unreachable or refused): "We could not reach the relay. Nothing was deleted. Try again." Partial failure (purge succeeded, remove failed): "Your waiting messages were deleted but your mailbox could not be removed. Try again."
+- Settings row and screen title: "Delete my mailbox data". It erases the mailbox only: the message relay that carries contact messages has no erasure the phone can ask for (`docs/legal/data-map-and-retention.md` §10). The body, result and failure lines say so and are in `packages/core/src/localization/en/en.json` (`DeleteMyData.*`, `WipePhone.*`). Main action: "Delete mailbox data". Cancel: "Cancel".
 - Accessibility: the destructive action uses the app's destructive button tier and an alert role; the result is announced to screen readers.
 - Contact deletion and "Wipe this phone" (§7.3) reuse the same action; "Wipe this phone" screen title "Wipe this phone", body "This deletes everything stored in this app on this phone, including your contacts, chats and credentials. It cannot be undone.", main action "Wipe this phone".
 
@@ -399,7 +396,7 @@ Acceptance:
 
 **Owner:** Brendan
 
-Local patches `0005` and `0006` under `deploy/openvti-client-messaging/gateway/patches/` (the series applies on `vti-push-gateway` `e542a9d`; see `gateway/patches/README.md`): `push/unregister/0.2` with payload `{handle, token}`, authorised by SHA-256 digest match, or a controller-VTA proof; rate-limited by peer IP; replay-protected (`gw/src/replay.rs` pattern); the type URI is marked non-standard and an upstream PR is offered but not required. `last_active_at` with `#[serde(default)]`; `sweep_idle(ttl)` driven by `GATEWAY_IDLE_TTL_SECS` (unset means off; recommended 30 days, A9). The app calls unregister on wipe, contact-device removal and sign-out, in addition to the existing agent `set-wake` clear.
+Local patches `0005` and `0006` under `deploy/keyring-messaging/gateway/patches/` (the series applies on `vti-push-gateway` `e542a9d`; see `gateway/patches/README.md`): `push/unregister/0.2` with payload `{handle, token}`, authorised by SHA-256 digest match, or a controller-VTA proof; rate-limited by peer IP; replay-protected (`gw/src/replay.rs` pattern); the type URI is marked non-standard and an upstream PR is offered but not required. `last_active_at` with `#[serde(default)]`; `sweep_idle(ttl)` driven by `GATEWAY_IDLE_TTL_SECS` (unset means off; recommended 30 days, A9). The app calls unregister on wipe, contact-device removal and sign-out, in addition to the existing agent `set-wake` clear.
 
 Acceptance:
 - Gateway tests: unregister with the right token removes the handle; wrong token, unknown handle and replayed request are refused without disclosing which; wake to an unregistered handle returns the unknown-handle result; idle sweep removes only handles older than the TTL and leaves a recently woken handle; a store file without `last_active_at` loads (default now).
@@ -513,3 +510,4 @@ Blocked on people: counsel's answers to `docs/legal/counsel-review-checklist.md`
 | Rev | Companion |
 |---|---|
 | 2026-12-03 | [2026-12-03-bam.md](./privacy-compliance-plan/2026-12-03-bam.md): completeness and correctness check, research basis, corrections to the research notes |
+| 2026-12-08 | [2026-12-08-bam.md](./privacy-compliance-plan/2026-12-08-bam.md): move onto `release/tessero`, and the claims checked against what is deployed |

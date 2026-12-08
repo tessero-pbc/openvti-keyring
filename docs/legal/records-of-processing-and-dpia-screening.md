@@ -13,7 +13,7 @@
 | Categories of data | DIDs, session data, encrypted messages with timestamps and sizes, IP addresses (transient), push tokens and handles, operational logs |
 | Recipients | Apple (APNs), Google (FCM), hosting provider Amazon Web Services, the other party in a conversation, authorities under `law-enforcement-requests-policy.md` |
 | Transfers | Hosted in US East (N. Virginia); Apple and Google global; mechanism `[DPF/SCC, counsel Q7]` |
-| Retention | Queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 30 days |
+| Retention | Message relay: queue until collected and connection records indefinitely (no expiry yet); backups 14 days plus 30; mailbox queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 30 days |
 | Security | `security-programme.md` |
 
 ## 2. DPIA screening (Art. 35)

@@ -44,9 +44,9 @@ describe('Privacy Notice screen', () => {
   test('renders every section with the relay and push gateway data', () => {
     const { getByText, queryByText } = renderIn(<PrivacyNotice />)
     expect(getByText('Privacy Notice (Tessero Keyring demonstration app)')).toBeTruthy()
-    expect(getByText('3. What the relay sees')).toBeTruthy()
+    expect(getByText('3. What our message servers see')).toBeTruthy()
     expect(getByText(/Your IP address\./)).toBeTruthy()
-    expect(getByText('4. What the push gateway sees (only if you turn on notifications)')).toBeTruthy()
+    expect(getByText('4. Notifications and the push gateway')).toBeTruthy()
     expect(PRIVACY_SECTIONS).toHaveLength(12)
     expect(queryByText(/remote logging|status page/i)).toBeNull()
     expect(queryByText(/If a breach affects you we will tell you in the app or by an app update\./)).toBeTruthy()
@@ -57,7 +57,7 @@ describe('Privacy Notice screen', () => {
 
   test('does not promise features that have not shipped (push unregister); step C is in', () => {
     const { queryByText } = renderIn(<PrivacyNotice />)
-    expect(queryByText(/Delete my data on the relay/)).toBeTruthy()
+    expect(queryByText(/Delete my mailbox data/)).toBeTruthy()
     expect(queryByText(/unregister/i)).toBeNull()
     expect(queryByText(/ships with step/)).toBeNull()
   })

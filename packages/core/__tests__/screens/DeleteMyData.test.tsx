@@ -35,7 +35,7 @@ const press = async (utils: ReturnType<typeof renderScreen>, id: string) => {
   })
 }
 
-describe('Delete my data on the relay', () => {
+describe('Delete my mailbox data', () => {
   beforeEach(() => jest.clearAllMocks())
 
   test('asks first: the body, a destructive confirm and a cancel; nothing is sent yet', () => {

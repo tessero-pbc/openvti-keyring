@@ -205,7 +205,7 @@ describe('Settings Screen', () => {
     expect(navigate).toHaveBeenCalledWith(Screens.MyProfiles)
   })
 
-  test('Offers Delete my data on the relay and Wipe this phone, each opening its screen', async () => {
+  test('Offers Delete my mailbox data and Wipe this phone, each opening its screen', async () => {
     const navigate = jest.fn()
     const tree = render(
       <StoreContext.Provider value={[testDefaultState, () => undefined]}>

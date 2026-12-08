@@ -1,7 +1,7 @@
 # First-run demo notice
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** text for the "Before you start" screen (plan §6.1). Needs counsel's approval of the wording, confirmation of the minimum age (A2). The deletion sentence (Paragraph 5) ships with step C and is in the app.
+> **Status / open items:** text for the "Before you start" screen (plan §6.1). Needs counsel's approval of the wording, confirmation of the minimum age (A2). Paragraphs 3 and 5 were corrected on 2026-12-08 to match what is deployed (`data-map-and-retention.md`, section 10).
 
 ## Text (paste into localization)
 
@@ -11,11 +11,11 @@
 
 **Paragraph 2:** Your messages are end-to-end encrypted, so the relay servers cannot read them. They can still see technical data needed to deliver them: your messaging address, your IP address, when messages are sent and how large they are, and, if you turn on notifications, your device's push token.
 
-**Paragraph 3:** Messages that have not been delivered are deleted after 7 days.
+**Paragraph 3:** Messages waiting for you on our message relay stay there until your phone collects them. They do not yet expire.
 
 **Paragraph 4:** You must be 18 or older to use this app.
 
-**Paragraph 5:** You can erase your data on the relay at any time in Settings.
+**Paragraph 5:** The Privacy Notice says how to ask us to delete what our servers hold.
 
 **Links:** Terms of Use | Privacy Notice
 
@@ -23,7 +23,7 @@
 
 ## Notes for counsel
 
-- The 7-day figure is the mailbox's `message_expiry_seconds = "604800"` (`deploy/openvti-client-messaging/mailbox/mailbox.toml:186`). Production is assumed to match (A8) `[to verify]`.
+- No expiry figure is given: contact messages go through the message relay, which has none. The 7-day figure applies only to the mailbox, used when the "DIDComm v2 mailbox" developer switch is on (off as shipped).
 - "If you turn on notifications" reflects that push is off by default (`PUSH_GATEWAY_URL` empty; R).
 - The notice does not mention what Apple and Google see about push delivery; the Privacy Notice does.
 - The acknowledgement is a tap stored with a version number. It is not consent under Art. 6(1)(a), and the Privacy Notice says so.

@@ -23,15 +23,15 @@ Messages are end-to-end encrypted between the people in a conversation. The rela
 
 ## 5. Acceptable use and reporting
 
-Do not use the app to break the law, harass or abuse anyone, share content that exploits children, spread malware, or interfere with the service. Because messages are end-to-end encrypted we cannot see content and cannot moderate it; you can block or remove a contact in the app. Report abuse to abuse@tessero.network. We may stop serving an address that abuses the relay itself. `[Counsel: user-generated-content duties (Apple 1.2, DSA, Online Safety Act); data rooms are outside this notice unless Tessero hosts them.]`
+Do not use the app to break the law, harass or abuse anyone, share content that exploits children, spread malware, or interfere with the service. Because messages are end-to-end encrypted we cannot see content and cannot moderate it; you can remove a contact in the app. Report abuse to abuse@tessero.network. We may stop serving an address that abuses the relay itself. `[Counsel: user-generated-content duties (Apple 1.2, DSA, Online Safety Act); data rooms are outside this notice unless Tessero hosts them.]`
 
 ## 6. Deletion
 
-You can delete a contact, clear a chat or wipe the app on your phone. You can also ask the relay to delete your data in Settings ("Delete my data on the relay"). This does not remove copies already on other people's phones or messages already delivered to other people's queues.
+You can delete a contact, clear a chat or wipe the app on your phone. If your phone has a mailbox on our mailbox server, "Delete my mailbox data" in Settings removes it. What our message relay holds cannot yet be deleted from the app: write to privacy@tessero.network. Neither removes copies already on other people's phones or messages already delivered to other people's queues.
 
 ## 7. End of the pilot, and changes
 
-The pilot is planned to end on December 31, 2027, unless we extend it and tell you in the app or by an app update. When it ends, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did `[to verify: where it is announced]`. We may change these Terms. Material changes are shown in the app or by an app update and need a new acknowledgement.
+The pilot is planned to end on December 31, 2027, unless we extend it and tell you in the app or by an app update. When it ends, or earlier if we stop the service, we will delete the data held on our servers, whose backups expire within 45 days after that, and record that we did `[to verify: where it is announced]`. We may change these Terms. Material changes are shown in the app or by an app update and need a new acknowledgement.
 
 ## 8. No warranty
 
