@@ -1,5 +1,5 @@
 {
-  "description": "The agent's binding of its chat identity to its separate HCP identity (agent-connect plan §11 Q11; bam-3 §1.1). Written by the plugin (vta-agent-memory), not by openvti-keyring: Tessero Keyring may adopt it or correct it. Test keys only, from the fixed seeds named in `seeds`.",
+  "description": "The agent's binding of its chat identity to its separate HCP identity (agent-connect plan §11 Q11; bam-3 §1.1). Written by the plugin (vta-agent-memory), not by keyring-wallet: Keyring may adopt it or correct it. Test keys only, from the fixed seeds named in `seeds`.",
   "dids": {
     "agent": "did:key:z6MkjXZNCJJgERpuJtGuVrnUKC3zZN77NfjoRkEMxZyyzC3X",
     "hcpClient": "did:key:z6MkpATccvpAF8oVHmrTACVLD8xWhmVvPTs7JEJjaL2uZ2fZ",
@@ -343,7 +343,7 @@
   ],
   "rules": {
     "agent": "the envelope's issuer, exactly",
-    "carriage": "one control message over the one-to-one chat the introduction opens: the signed envelope of control-messages.json, type keyring/agent/hcp-binding/1.0, issuer = agent, recipient = Tessero Keyring's chatDid",
+    "carriage": "one control message over the one-to-one chat the introduction opens: the signed envelope of control-messages.json, type keyring/agent/hcp-binding/1.0, issuer = agent, recipient = Keyring's chatDid",
     "countersignature": "the proof names hcpClient itself as its verificationMethod before it is verified, then verifies as hcpClient",
     "document": "{ type, agent, hcpClient, vta, issuedAt }: the agent's chat did:key (K_a), the HCP did:key, the VTA's DID, the time it was made",
     "hcpClient": "an Ed25519 did:key (z6Mk...), not the agent",
