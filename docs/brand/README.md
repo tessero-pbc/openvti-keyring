@@ -172,7 +172,9 @@ Rules:
 - Ink logo on cream or white; cream logo on ink. No other colours, no orange logo, no gradients, shadows or outlines.
 - Clear space: a quarter of the mark's width on every side. Minimum size: the mark 16 px, the lockup 96 px wide. (**Assumption**, see section 9.)
 - Don't redraw or re-set the wordmark: it is outlined paths and its typeface is not named.
-- The sub-name "Keyring", where shown next to the lockup, is set in IBM Plex Sans 500, never inside the lockup.
+- The sub-name "Keyring", where shown next to the lockup, is set in IBM Plex Sans 500 in the lockup's colour, centred
+  below the wordmark with clear space between, never inside the lockup or re-set as part of the wordmark (as on the Play
+  feature graphic). **Assumption:** the store art names the app "Tessero Keyring" this way; fallback: the lockup alone.
 - Orange may appear as a short rule (64x5 at 1x) under the lockup, as on the website's footer.
 
 In the app:
