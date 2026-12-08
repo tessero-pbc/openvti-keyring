@@ -1,5 +1,6 @@
 import { W3cCredentialRecord } from '@credo-ts/core'
 
+import { BrandColors } from '../../../brand-tokens'
 import { isPeerVrcCredential } from '../credentialTypes'
 import { useNavigation, useIsFocused } from '@react-navigation/native'
 import { StackNavigationProp } from '@react-navigation/stack'
@@ -81,7 +82,7 @@ const ListContacts: React.FC = () => {
 
   const styles = StyleSheet.create({
     listContainer: {
-      backgroundColor: '#F5F5F5',
+      backgroundColor: BrandColors.background,
       flex: 1,
     },
     listContentContainer: {

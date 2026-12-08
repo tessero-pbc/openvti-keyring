@@ -60,7 +60,7 @@ import type { HcpAddMemoryResult } from '../hcp/newMemory'
 
 import { type AddToProfileOutcome, addToProfileOutcome } from './AddToProfileSheet'
 import ReadRequestCard, { type AgentChatViewReadRequest } from './ReadRequestCard'
-import { BrandFonts } from '../../../brand-tokens'
+import { BrandColors, BrandFonts } from '../../../brand-tokens'
 
 export type { AgentChatViewReadRequest } from './ReadRequestCard'
 
@@ -246,7 +246,7 @@ export interface AgentChatViewProps {
   keyboardOffset?: number
 }
 
-const BACKGROUND = '#F5F5F5'
+const BACKGROUND = BrandColors.background
 
 /** What "Add" on a card came to, in the bridge's words (`AddToProfileSheet`). */
 const SUGGESTION_OUTCOME: Record<AddToProfileOutcome, string> = {

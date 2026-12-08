@@ -17,7 +17,7 @@ import { BrandColors, BrandFonts } from '../../../brand-tokens'
  * R-Card as something else entirely — see
  * `app/src/demo-profiles/trading-card/` for a worked example.
  */
-const CARD_BG = '#F5F5F5'
+const CARD_BG = BrandColors.background
 const CARD_BORDER = 'rgba(170, 170, 170, 0.4)'
 const AVATAR_BG = BrandColors.tint
 const NAME_COLOR = '#010B13'

@@ -9,7 +9,7 @@ import { testIdWithKey } from '../../../utils/testable'
 
 import { AgentAvatar, AgentTag } from './AgentMark'
 import { AGENT_COLORS } from './agentStyle'
-import { BrandFonts } from '../../../brand-tokens'
+import { BrandColors, BrandFonts } from '../../../brand-tokens'
 
 /**
  * The default drawing of one connected agent among the contacts (§3.14, §6 "Contacts"; canvas frame 9): the robot in
@@ -20,7 +20,7 @@ import { BrandFonts } from '../../../brand-tokens'
  */
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: BrandColors.background,
     marginHorizontal: 14,
     marginVertical: 4,
     paddingHorizontal: 14,
