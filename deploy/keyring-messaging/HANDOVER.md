@@ -1278,13 +1278,13 @@ The project decides when, and sends you the steps for that mediator.
   known.
 - **Unregister and retention.** Our patch 0005 adds `push/unregister`: the
   phone sends its handle and token and the gateway removes the handle (the
-  agent's controller proof also works). The app calls it in a later change, so
-  until then a removed phone's handle and token stay in the store. Patch 0006
+  agent's controller proof also works). Where the app does not call it
+  (an older app, or a failed call), a removed phone's handle and token stay in
+  the store. Patch 0006
   adds `GATEWAY_IDLE_TTL_SECS`: a handle with no sign of life (issue,
   provision, delivered wake) for that long is dropped, provisioned or not.
-  `.env.example` sets 90 days: long enough that a phone left unused for a season
-  is not dropped, short enough that a token is not kept for ever, and the app
-  registers again when next launched. Blank or 0 turns it off, and then a
+  `.env.example` sets 30 days, the period the app's Privacy Notice states, and
+  the app registers again when next launched. Blank or 0 turns it off, and then a
   provisioned handle never expires. The sweep runs every 60 s. **What remains:**
   the tokens are still in clear text in the gateway's 0600 store file (protect
   the volume and backups like credentials), and the gateway, Apple and Google

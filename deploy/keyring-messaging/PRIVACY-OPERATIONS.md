@@ -1,6 +1,11 @@
 # Privacy operations for the wallet mailbox
 
-What the wallet mailbox (`mailbox/`, the mediator the app's `MEDIATOR_URL` points at) stores and logs, the knobs that
+> **Not the deployed servers (2026-12-08).** Tessero's message servers are built from the infrastructure repository.
+> Contact messages go through a separate Credo relay (the build's `MEDIATOR_URL`), which this file does not cover and
+> which has no message expiry; the deployed Affinidi mailbox (`MAILBOX_MEDIATOR_DID`) is a later version with its own
+> configuration. Treat the settings here as proposals until they are applied there.
+
+What the wallet mailbox (`mailbox/`, the mediator the app's `MAILBOX_MEDIATOR_DID` names) stores and logs, the knobs that
 bound it, the erasure operations a phone can invoke, what they leave behind, and a runbook for an admin "delete this DID"
 request. Operational notes, not legal advice.
 
