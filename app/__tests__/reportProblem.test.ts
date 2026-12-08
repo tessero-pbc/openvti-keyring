@@ -13,7 +13,7 @@ jest.mock('react-native-config', () => ({
   default: { REMOTE_LOGGING_URL: 'https://u:p@loki.example.com/push' },
 }))
 jest.mock('react-native-device-info', () => ({
-  getApplicationName: () => 'OpenVTI',
+  getApplicationName: () => 'Tessero Keyring',
   getBuildNumber: () => '1',
   getSystemName: () => 'iOS',
   getSystemVersion: () => '18',
