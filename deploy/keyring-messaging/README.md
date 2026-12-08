@@ -13,6 +13,8 @@ Tessero Keyring's mailbox (its DIDComm mediator) is **not** in this package. It 
 running where it runs today. The gateway receives agents' wake-ups through the
 shared VTI DIDComm v2 mediator named in its identity file.
 
+What the wallet mailbox (`mailbox/`) stores and logs, how long, and how to erase a DID from it: [`PRIVACY-OPERATIONS.md`](PRIVACY-OPERATIONS.md).
+
 > **Status: test.** Not deployed anywhere. The image is built by CI
 > (`.github/workflows/push-gateway-image.yml`), which also runs the checks in
 > [First run](#first-run-echo-sender-no-keys). Read
@@ -223,6 +225,12 @@ front of Caddy's HTTP port and set `GATEWAY_HOST` to the tunnel's hostname.
   file; `tools/gateway-identity` fills that gap.
 - **Which agents a shared gateway serves** (exact DIDs or `*`) is not decided
   (plan §5.4).
-- **No unregister.** A removed phone's token stays in the store (plan §8).
+- **Unregister and retention.** The gateway has a local `push/unregister`
+  (patch 0005): the phone sends its handle and token and the gateway drops the
+  handle. `GATEWAY_IDLE_TTL_SECS` (patch 0006; `.env.example` sets 30 days, blank
+  or 0 = off) also drops a handle with no sign of life for that long; the sweep
+  runs every 60 s. What remains: tokens sit in clear text in the 0600 store file,
+  and Apple and Google (and this gateway) still see when a wake goes out. The
+  wire format is in `gateway/patches/README.md`.
 - **Multi-arch.** The gateway builds for whatever the host or runner is. CI
   builds `linux/amd64`.
