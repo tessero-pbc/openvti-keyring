@@ -31,7 +31,7 @@ You can delete a contact, clear a chat or wipe the app on your phone. You can al
 
 ## 7. End of the pilot, and changes
 
-The pilot is planned to end on December 31, 2027, unless we extend it and tell you in the app. When it ends, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did `[to verify: where it is announced]`. We may change these Terms. Material changes are shown in the app and need a new acknowledgement.
+The pilot is planned to end on December 31, 2027, unless we extend it and tell you in the app or by an app update. When it ends, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did `[to verify: where it is announced]`. We may change these Terms. Material changes are shown in the app or by an app update and need a new acknowledgement.
 
 ## 8. No warranty
 

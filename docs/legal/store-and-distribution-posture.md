@@ -40,4 +40,4 @@ Must name Tessero PBC (A1), link the privacy notice and Terms, state "test data 
 
 ## 6. Commitments to store reviewers
 
-An end date (December 31, 2027, unless extended and announced in the app) and deletion at the end of the pilot; at most 2,000 users; a way to contact us; a way to report abuse.
+An end date (December 31, 2027, unless extended and announced in the app or by an app update) and deletion at the end of the pilot; at most 2,000 users; a way to contact us; a way to report abuse.

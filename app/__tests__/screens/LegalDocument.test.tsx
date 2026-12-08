@@ -49,6 +49,8 @@ describe('Privacy Notice screen', () => {
     expect(getByText('4. What the push gateway sees (only if you turn on notifications)')).toBeTruthy()
     expect(PRIVACY_SECTIONS).toHaveLength(12)
     expect(queryByText(/remote logging|status page/i)).toBeNull()
+    expect(queryByText(/If a breach affects you we will tell you in the app or by an app update\./)).toBeTruthy()
+    expect(queryByText(/unless we extend it and tell you in the app or by an app update\./)).toBeTruthy()
     expect(queryByText(/\{\{/)).toBeNull()
     expect(queryByText(/^Legal\./)).toBeNull()
   })

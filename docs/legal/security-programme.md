@@ -25,7 +25,7 @@ Log level `warn`; Redis AOF rewrite and backup retention at most 7 days; dormant
 
 ## 4. Operational measures `[to verify for production]`
 
-Access limited to named operators with key-based login; disk encryption on the hosts; host patching routine; uptime checks (R: infrastructure repo `keyring-push-gateway-infra`); backups with retention and encryption; restore test. The AWS port (`openvti-infra`, Terraform not yet applied) declares encrypted EBS volumes, no SSH rule (Session Manager only), daily data-volume snapshots with 14 kept and 30-day log retention. Each needs a date and an owner before publication.
+Access limited to named operators with key-based login; disk encryption on the hosts; host patching routine; uptime checks (R: infrastructure repo `keyring-push-gateway-infra`); backups with retention and encryption; restore test. The AWS port (`openvti-infra`; the prod gateway stack was applied 2026-12-07, the mailbox stack is not yet applied; deployed settings not checked here) declares encrypted EBS volumes, no SSH rule (Session Manager only), daily data-volume snapshots with 14 kept and 30-day log retention. Each needs a date and an owner before publication.
 
 ## 5. Incident response
 
