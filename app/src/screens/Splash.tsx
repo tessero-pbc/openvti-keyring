@@ -10,6 +10,7 @@ import {
   useAuth,
   SplashProps,
   BrandColors,
+  BrandFonts,
 } from '@bifold/core'
 import { RemoteOCABundleResolver } from '@bifold/oca/build/legacy'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -142,6 +143,14 @@ const Splash: React.FC<SplashProps> = ({ initializeAgent }) => {
       alignItems: 'center',
       marginBottom: 48,
     },
+    // The sub-name under the lockup (docs/brand, section 4): its colour, centred, with clear space between.
+    appName: {
+      fontFamily: BrandFonts.medium,
+      fontSize: 20,
+      color: BrandColors.cream,
+      marginTop: 16,
+      textAlign: 'center',
+    },
     dotsContainer: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -194,6 +203,7 @@ const Splash: React.FC<SplashProps> = ({ initializeAgent }) => {
           <ScrollView contentContainerStyle={styles.errorScrollContent}>
             <View style={styles.errorLogoSection}>
               <BrandLogoLight width={140} height={128} testID={testIdWithKey('LoadingActivityIndicatorImage')} />
+              <Text style={styles.appName}>Keyring</Text>
             </View>
             <View style={styles.errorBoxContainer}>
               <InfoBox
@@ -216,6 +226,7 @@ const Splash: React.FC<SplashProps> = ({ initializeAgent }) => {
           <View style={styles.content} testID={testIdWithKey('LoadingActivityIndicator')}>
             <View style={styles.logoContainer}>
               <BrandLogoLight width={140} height={128} testID={testIdWithKey('LoadingActivityIndicatorImage')} />
+              <Text style={styles.appName}>Keyring</Text>
             </View>
             <View style={styles.dotsContainer}>
               {steps.map((_, index) => (

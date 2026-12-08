@@ -9,7 +9,7 @@ import PassIcon from '../assets/img/onboarding-pass.svg'
 import NetworkIcon from '../assets/img/onboarding-network.svg'
 import AccessControlIcon from '../assets/img/onboarding-access-control.svg'
 
-const KEYRING_PROJECT_URL = 'https://www.appliedtechnologylab.org/projects#keyring'
+const KEYRING_PROJECT_URL = 'https://www.tessero.network'
 
 const ICON_SIZE = 88
 /**

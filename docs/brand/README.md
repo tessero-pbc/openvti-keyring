@@ -183,7 +183,7 @@ In the app:
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Theme logo (`Assets.svg.logo`, settings footer)      | `app/src/assets/img/tessero-logo-with-name.svg`                                                                                            |
 | `Assets.img.logoPrimary` / `logoSecondary` (loading) | `app/src/assets/img/tessero-logo.png` / `tessero-logo-light.png` (with @2x and @3x)                                                        |
-| Splash screen                                        | `app/src/assets/img/tessero-logo-with-name-light.svg` on ink                                                                               |
+| Splash screen                                        | `app/src/assets/img/tessero-logo-with-name-light.svg` on ink, "Keyring" below                                                              |
 | iOS app icon                                         | `app/ios/Media.xcassets/AppIcon.appiconset/tessero_icon{,_dark,_tinted}_1024.png`                                                          |
 | iOS launch screen                                    | `app/ios/AriesBifold/LaunchScreen.storyboard` (ink) with `Media.xcassets/LaunchLogo.imageset`                                              |
 | Android launcher icons                               | `app/android/app/src/main/res/mipmap-*/ic_launcher*.webp`, `drawable/ic_launcher_*.png`, background colour `@color/ic_launcher_background` |

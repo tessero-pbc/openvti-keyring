@@ -391,7 +391,8 @@ const useBCAgentSetup = () => {
       }
 
       logger.info('Checking for cached ledgers...')
-      const cachedLedgers = await loadCachedLedgers()
+      // A build with no ledgers uses none: an older build's cached list must not bring them back.
+      const cachedLedgers = indyLedgers.length ? await loadCachedLedgers() : undefined
       const ledgers = cachedLedgers ?? indyLedgers
 
       logger.info('Creating new agent...')
@@ -429,8 +430,10 @@ const useBCAgentSetup = () => {
       // Not awaited: an unreachable mailbox mediator must never hold up start-up (a sign-in is several round trips).
       void openWalletMailboxIfConfigured(newAgent, v2MailboxOn(didcommSwitches))
 
-      logger.info('Warming up cache...')
-      await warmUpCache(newAgent, cachedLedgers)
+      if (ledgers.length) {
+        logger.info('Warming up cache...')
+        await warmUpCache(newAgent, cachedLedgers)
+      }
 
       logger.info('Creating link secret if required...')
       await createLinkSecretIfRequired(newAgent)

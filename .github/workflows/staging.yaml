@@ -89,6 +89,12 @@ jobs:
         env:
           MAILBOX_MEDIATOR_DID: ${{ secrets.MAILBOX_MEDIATOR_DID }}
           ALLOW_NO_MAILBOX: ${{ inputs.allow_no_mailbox }}
+      - name: The build names only Tessero's own mediators
+        # A store build must not point testers at anyone else's mediator. The script never prints the values.
+        run: node scripts/ci/endpoint-gate.mjs
+        env:
+          MEDIATOR_URL: ${{ secrets.MEDIATOR_URL }}
+          MAILBOX_MEDIATOR_DID: ${{ secrets.MAILBOX_MEDIATOR_DID }}
       - name: Check required secrets
         shell: bash
         run: |

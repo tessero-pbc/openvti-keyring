@@ -21,7 +21,7 @@ import {
 } from '@bifold/core'
 import messaging from '@react-native-firebase/messaging'
 import { useNavigationContainerRef } from '@react-navigation/native'
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isTablet } from 'react-native-device-info'
 import { KeyboardProvider } from 'react-native-keyboard-controller'
@@ -31,7 +31,7 @@ import Toast from 'react-native-toast-message'
 import { Config } from 'react-native-config'
 
 import Root from '@/Root'
-import { KeyRingThemeNames, surveyMonkeyExitUrl, surveyMonkeyUrl } from '@/constants'
+import { KeyRingThemeNames } from '@/constants'
 import { ErrorAlertProvider } from '@/contexts/ErrorAlertContext'
 import { ErrorBoundaryWrapper } from '@/errors/components/ErrorBoundary'
 import { localization } from '@/localization'
@@ -43,7 +43,6 @@ import { themes } from '@/theme'
 import BCLogger from '@/utils/logger'
 import { configureNetInfo } from '@/utils/net-info-config'
 import tours from '@keyring-theme/features/tours'
-import WebDisplay from '@screens/WebDisplay'
 import { useAppContainer } from './container-compose'
 import { registerDemoProfiles, selectDemoProfiles } from './src/demo-profiles'
 
@@ -73,13 +72,15 @@ registerHiddenVettingModules()
 // applied until this call.
 configureNetInfo()
 
+// Tessero Keyring has no survey; feedback goes through the problem report. The container still takes the callback.
+const noSurvey = () => undefined
+
 const App = () => {
   const { t } = useTranslation()
   const navigationRef = useNavigationContainerRef()
-  const [surveyVisible, setSurveyVisible] = useState(false)
   // Bifold's container with the app's as its child; the app resolves from the child. Once per mount, not per render
   // (container-compose.ts).
-  const bcwContainer = useAppContainer(t, navigationRef.navigate, setSurveyVisible)
+  const bcwContainer = useAppContainer(t, navigationRef.navigate, noSurvey)
   // Demo profiles (demo-profiles/README.md) are opt-in per build: with
   // ACTIVE_DEMO_PROFILE unset this registers none, so a shipped build shows the
   // plain contact list and home header. A demo build sets a profile id, or
@@ -140,12 +141,6 @@ const App = () => {
                   <NetworkProvider>
                     <ErrorModal enableReport />
                     <WitnessErrorDialogContainer />
-                    <WebDisplay
-                      destinationUrl={surveyMonkeyUrl}
-                      exitUrl={surveyMonkeyExitUrl}
-                      visible={surveyVisible}
-                      onClose={() => setSurveyVisible(false)}
-                    />
                     <TourProvider tours={tours} overlayColor={'black'} overlayOpacity={0.7}>
                       {/*
                        * KeyboardProvider is required by react-native-keyboard-controller,

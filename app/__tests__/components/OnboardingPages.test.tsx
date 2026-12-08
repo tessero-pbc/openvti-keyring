@@ -68,7 +68,7 @@ describe('the first-run slides', () => {
       </BasicAppContext>
     )
     fireEvent.press(tree.getByText('Onboarding.LearnMoreLink'))
-    expect(open).toHaveBeenCalledWith('https://www.appliedtechnologylab.org/projects#keyring')
+    expect(open).toHaveBeenCalledWith('https://www.tessero.network')
     open.mockRestore()
   })
 })
