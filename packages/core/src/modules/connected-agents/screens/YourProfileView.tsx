@@ -25,11 +25,12 @@ import { useTheme } from '../../../contexts/theme'
 import { testIdWithKey } from '../../../utils/testable'
 import MemoriesFailed from '../components/MemoriesFailed'
 import { AGENT_COLORS } from '../components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 14, gap: 10, paddingBottom: 24 },
-  heading: { fontFamily: 'SourceSans3-Bold', fontSize: 20, color: AGENT_COLORS.text, marginTop: 8 },
+  heading: { fontFamily: BrandFonts.semiBold, fontSize: 20, color: AGENT_COLORS.text, marginTop: 8 },
   note: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
@@ -37,18 +38,18 @@ const styles = StyleSheet.create({
     borderColor: '#D6D6DA',
     padding: 12,
   },
-  noteText: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
-  empty: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.muted },
+  noteText: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
+  empty: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.muted },
   add: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, alignSelf: 'flex-start' },
-  link: { fontFamily: 'SourceSans3-Bold', fontSize: 16, color: AGENT_COLORS.primary },
-  failed: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  link: { fontFamily: BrandFonts.semiBold, fontSize: 16, color: AGENT_COLORS.primary },
+  failed: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
   tryAgain: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   // A note's own Delete: quiet (muted, not the danger red), right under its text, with a 44 pt target of its own.
   noteDelete: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignSelf: 'flex-end', marginBottom: -8 },
-  noteDeleteText: { fontFamily: 'SourceSans3-Regular', fontSize: 15, color: AGENT_COLORS.muted },
-  deleteFailed: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.text },
+  noteDeleteText: { fontFamily: BrandFonts.regular, fontSize: 15, color: AGENT_COLORS.muted },
+  deleteFailed: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.text },
   deleteAll: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  deleteAllText: { fontFamily: 'SourceSans3-Regular', fontSize: 16, color: AGENT_COLORS.muted },
+  deleteAllText: { fontFamily: BrandFonts.regular, fontSize: 16, color: AGENT_COLORS.muted },
 })
 
 /** One note as the view draws it: its text, absent when it is not a plain text one (then it is not drawn). */

@@ -1,10 +1,11 @@
+import { BrandColors } from '@bifold/core'
 import React from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 const CARD_MARGIN = 20
 const CIRCLE_SIZE = 140
-const CIRCLE_COLOR = 'rgba(163, 73, 164, 0.18)'
+const CIRCLE_COLOR = BrandColors.tint
 const ICON_SIZE = 72
 const ICON_FILL = '#000000'
 

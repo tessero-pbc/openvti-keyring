@@ -8,6 +8,7 @@ import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
 import MemoriesFailed from '../components/MemoriesFailed'
 import { countNotice, ListedMemory, MEMORY_COUNT_WARNING, MemoryCount } from '../memories'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** One of the owner's memories, as the list draws it: no `name` is an unnamed memory (§3.19). */
 export type { ListedMemory }
@@ -44,7 +45,7 @@ const RAW = { interpolation: { escapeValue: false } }
 // line under the count, its own target, no longer red at the right.
 const styles = StyleSheet.create({
   body: { padding: 16, gap: 16 },
-  heading: { fontFamily: 'SourceSans3-Bold', fontSize: 26, lineHeight: 32, color: AGENT_COLORS.text },
+  heading: { fontFamily: BrandFonts.semiBold, fontSize: 26, lineHeight: 32, color: AGENT_COLORS.text },
   group: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
@@ -57,8 +58,8 @@ const styles = StyleSheet.create({
   chevron: { alignSelf: 'center' },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   main: { flex: 1, gap: 4 },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  small: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  small: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   warn: {
     flexDirection: 'row',
     gap: 8,
@@ -69,11 +70,11 @@ const styles = StyleSheet.create({
     padding: 10,
     marginTop: 4,
   },
-  warnText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
+  warnText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
   // Under the name, past the icon (22) and the gap (12); 32 tall with a 6 pt slop each way, a 44 pt target.
   deleteLink: { marginLeft: 34, minHeight: 32, justifyContent: 'center', alignSelf: 'flex-start' },
   delete: {
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 15,
     lineHeight: 20,
     color: AGENT_COLORS.muted,

@@ -6,6 +6,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 const TONES = {
   error: { bg: '#FBEDEF', border: '#E2A3AC', fg: AGENT_COLORS.danger, text: '#5A0D17' },
@@ -14,7 +15,7 @@ const TONES = {
 
 const styles = StyleSheet.create({
   box: { flexDirection: 'row', gap: 10, borderWidth: 1.5, borderRadius: 12, padding: 14, alignItems: 'flex-start' },
-  text: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23 },
+  text: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23 },
 })
 
 export interface ConnectNoticeProps {

@@ -60,6 +60,7 @@ import type { HcpAddMemoryResult } from '../hcp/newMemory'
 
 import { type AddToProfileOutcome, addToProfileOutcome } from './AddToProfileSheet'
 import ReadRequestCard, { type AgentChatViewReadRequest } from './ReadRequestCard'
+import { BrandFonts } from '../../../brand-tokens'
 
 export type { AgentChatViewReadRequest } from './ReadRequestCard'
 
@@ -271,14 +272,14 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#E8B64A',
   },
-  unreachableText: { fontFamily: 'SourceSans3-Bold', fontSize: 16, color: AGENT_COLORS.warnText },
+  unreachableText: { fontFamily: BrandFonts.semiBold, fontSize: 16, color: AGENT_COLORS.warnText },
   unreachableWords: { flexShrink: 1, gap: 2 },
-  unreachableNext: { fontFamily: 'SourceSans3-Regular', fontSize: 15, color: AGENT_COLORS.warnText },
+  unreachableNext: { fontFamily: BrandFonts.regular, fontSize: 15, color: AGENT_COLORS.warnText },
   keyChangedText: { flexShrink: 1 },
   delivery: { flexDirection: 'row', alignSelf: 'flex-end', alignItems: 'center', gap: 4, marginRight: 12 },
   deliveryText: { fontSize: 13, color: AGENT_COLORS.muted },
   deliveryFailed: { color: AGENT_COLORS.danger },
-  deliveryLink: { fontFamily: 'SourceSans3-Bold', fontSize: 13, color: AGENT_COLORS.danger },
+  deliveryLink: { fontFamily: BrandFonts.semiBold, fontSize: 13, color: AGENT_COLORS.danger },
   waiting: {
     alignSelf: 'center',
     marginVertical: 8,
@@ -300,11 +301,11 @@ const styles = StyleSheet.create({
     borderColor: '#D3CCD3',
     backgroundColor: '#FFFFFF',
   },
-  cardTitle: { fontFamily: 'SourceSans3-Bold', fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
-  cardText: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
+  cardTitle: { fontFamily: BrandFonts.semiBold, fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
+  cardText: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
   cardWords: { borderLeftWidth: 3, borderLeftColor: AGENT_COLORS.primary, paddingLeft: 10 },
-  cardBody: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 21, color: AGENT_COLORS.muted },
-  cardOutcome: { fontFamily: 'SourceSans3-Bold', fontSize: 15, lineHeight: 21, color: AGENT_COLORS.text },
+  cardBody: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 21, color: AGENT_COLORS.muted },
+  cardOutcome: { fontFamily: BrandFonts.semiBold, fontSize: 15, lineHeight: 21, color: AGENT_COLORS.text },
   cardButtons: { flexDirection: 'row', gap: 10 },
   cardButton: {
     flex: 1,
@@ -316,9 +317,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   cardAdd: { backgroundColor: AGENT_COLORS.primary },
-  cardAddText: { fontFamily: 'SourceSans3-Bold', fontSize: 16, color: '#FFFFFF' },
+  cardAddText: { fontFamily: BrandFonts.semiBold, fontSize: 16, color: '#FFFFFF' },
   cardKeep: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  cardKeepText: { fontFamily: 'SourceSans3-Bold', fontSize: 16, color: AGENT_COLORS.primary },
+  cardKeepText: { fontFamily: BrandFonts.semiBold, fontSize: 16, color: AGENT_COLORS.primary },
   cardOff: { opacity: 0.4 },
 })
 

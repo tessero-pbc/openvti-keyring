@@ -17,6 +17,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AgentAvatar, AgentTag } from '../../connected-agents/components/AgentMark'
 import { AGENT_COLORS } from '../../connected-agents/components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 export interface AgentPickerSheetProps {
   /** The agents that can be added here (`useRoomAgents`' `addable`), by name. */
@@ -34,7 +35,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingVertical: 8 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   nameLine: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 20, color: AGENT_COLORS.text },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 20, color: AGENT_COLORS.text },
 })
 
 /**

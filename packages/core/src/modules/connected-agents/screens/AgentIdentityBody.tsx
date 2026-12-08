@@ -25,6 +25,7 @@ import { shortDid } from '../../trust-tasks/screens/communityName'
 import { AgentAvatar, AgentTag } from '../components/AgentMark'
 import AnswersOthersRow, { AnswersOthersRowProps } from '../components/AnswersOthersRow'
 import { AGENT_COLORS } from '../components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** What `useAgentIdentity(roomId, did)` returns (backlog 3 Section B, "The result types, exactly"). */
 export type AgentIdentity =
@@ -63,13 +64,13 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   headText: { flex: 1, gap: 2 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
   didHeading: { fontFamily: mono, fontWeight: '700', fontSize: 20, lineHeight: 28, color: AGENT_COLORS.text },
-  owner: { fontFamily: 'SourceSans3-Regular', fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
-  ownerVerified: { fontFamily: 'SourceSans3-Bold' },
-  small: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  owner: { fontFamily: BrandFonts.regular, fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
+  ownerVerified: { fontFamily: BrandFonts.semiBold },
+  small: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   verified: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  verifiedText: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.okText },
+  verifiedText: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.okText },
   revoked: {
     alignSelf: 'flex-start',
     borderRadius: 6,
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     backgroundColor: AGENT_COLORS.quietBg,
   },
-  revokedText: { fontFamily: 'SourceSans3-Bold', fontSize: 14, lineHeight: 18, color: AGENT_COLORS.quietText },
+  revokedText: { fontFamily: BrandFonts.semiBold, fontSize: 14, lineHeight: 18, color: AGENT_COLORS.quietText },
   unknownAvatar: {
     width: 56,
     height: 56,
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: AGENT_COLORS.quietBg,
   },
-  unknownMark: { fontFamily: 'SourceSans3-Bold', fontSize: 26, color: AGENT_COLORS.quietText },
+  unknownMark: { fontFamily: BrandFonts.semiBold, fontSize: 26, color: AGENT_COLORS.quietText },
   notice: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -107,8 +108,8 @@ const styles = StyleSheet.create({
     borderColor: '#E8B64A',
     backgroundColor: AGENT_COLORS.warnBg,
   },
-  noticeText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  warnText: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
+  noticeText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  warnText: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
   facts: {
     borderRadius: 12,
     borderWidth: 1,
@@ -118,7 +119,7 @@ const styles = StyleSheet.create({
   },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingVertical: 8 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
-  factText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  factText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
   copy: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 })
 

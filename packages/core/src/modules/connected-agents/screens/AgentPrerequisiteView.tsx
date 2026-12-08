@@ -7,6 +7,7 @@ import Button, { ButtonType } from '../../../components/buttons/Button'
 import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /**
  * What agent connect needs before it can do anything, when the phone lacks it:
@@ -65,14 +66,14 @@ const styles = StyleSheet.create({
   screen: { flex: 1, padding: 24, gap: 16, justifyContent: 'center' },
   icon: { alignSelf: 'center' },
   title: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 22,
     lineHeight: 28,
     color: AGENT_COLORS.text,
     textAlign: 'center',
   },
   body: {
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     lineHeight: 24,
     color: AGENT_COLORS.text,

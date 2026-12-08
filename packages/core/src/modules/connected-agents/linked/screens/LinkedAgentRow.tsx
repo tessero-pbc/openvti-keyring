@@ -10,6 +10,7 @@ import { AGENT_COLORS } from '../../components/agentStyle'
 import type { LinkedStatus } from '../rows'
 
 import { LinkedHalfLines, LinkedStatusChip, linkedCanRevoke, linkedCanTryAgain, linkedStatusWords } from './LinkedParts'
+import { BrandFonts } from '../../../../brand-tokens'
 
 // Drawn like the base and HCP list rows (screens/AgentListView, hcp/screens/HcpAgentListView): one dashed card, the
 // robot, the name and the status on a chip, the actions under a rule.
@@ -27,11 +28,11 @@ const styles = StyleSheet.create({
   cardEnded: { borderColor: '#B9B9C0' },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
   who: { flex: 1, gap: 4 },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.text },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.text },
   actions: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   action: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  danger: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.danger },
-  link: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  danger: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.danger },
+  link: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
   bottomPad: { height: 12 },
 })
 

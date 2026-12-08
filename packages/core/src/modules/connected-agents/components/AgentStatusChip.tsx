@@ -6,6 +6,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /**
  * The statuses an agent's row can show (§6, "Agent list rows"), in the plan's order, with "accessEnded" (12-05) after
@@ -52,7 +53,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   text: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 14,
     lineHeight: 19,
   },

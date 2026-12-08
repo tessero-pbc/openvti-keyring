@@ -8,6 +8,7 @@ import { AGENT_COLORS } from '../../components/agentStyle'
 import type { HcpNoticeLine as HcpNoticeLineData } from '../status'
 
 import { useHcpCopy } from './useHcpCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 type NoticeKey = HcpNoticeLineData['key']
 /** The two keys of a notice still being sent: each draws a spinner. */
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
   },
   // No box, but the same row as styles.box, so the text's flex: 1 acts along the width as it does in the boxed lines.
   bare: { flexDirection: 'row' },
-  text: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23 },
+  text: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23 },
 })
 
 /**

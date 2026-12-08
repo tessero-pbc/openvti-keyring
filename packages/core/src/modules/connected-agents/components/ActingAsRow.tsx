@@ -9,6 +9,7 @@ import { testIdWithKey } from '../../../utils/testable'
 import { personaCollapsed, personaSpoken, type PersonaDisplay } from '../personaNames'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /**
  * One of the owner's personas, as the connect shows it (283.9, eb): its display name (data, not a word, §7.7), the
@@ -35,18 +36,18 @@ const styles = StyleSheet.create({
   // The label keeps its own width (up to half the row) and the chosen identity takes the rest, right-aligned, on at
   // most two lines. With the label at `flex: 1` (basis 0) beside a value at its natural width, a long value ("Alberto
   // Leon · Keyring Lab 0.17") squeezed the label to one word per line ("Act / ing / as", 283.13).
-  label: { flexShrink: 0, maxWidth: '50%', fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.text },
+  label: { flexShrink: 0, maxWidth: '50%', fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.text },
   chosen: {
     flex: 1,
     textAlign: 'right',
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     color: AGENT_COLORS.muted,
   },
   spacer: { flex: 1 },
   lines: { flex: 1 },
-  name: { fontFamily: 'SourceSans3-Regular', fontSize: 17, color: AGENT_COLORS.text },
-  detail: { fontFamily: 'SourceSans3-Regular', fontSize: 15, color: AGENT_COLORS.muted },
+  name: { fontFamily: BrandFonts.regular, fontSize: 17, color: AGENT_COLORS.text },
+  detail: { fontFamily: BrandFonts.regular, fontSize: 15, color: AGENT_COLORS.muted },
 })
 
 /**

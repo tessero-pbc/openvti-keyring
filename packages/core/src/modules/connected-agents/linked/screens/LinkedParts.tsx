@@ -12,10 +12,11 @@ import { ThemedText } from '../../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../../utils/testable'
 import { AGENT_COLORS } from '../../components/agentStyle'
 import type { HalfState, LinkedStatus } from '../rows'
+import { BrandFonts } from '../../../../brand-tokens'
 
 const styles = StyleSheet.create({
   chip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 },
-  chipText: { fontFamily: 'SourceSans3-Bold', fontSize: 14, lineHeight: 19 },
+  chipText: { fontFamily: BrandFonts.semiBold, fontSize: 14, lineHeight: 19 },
   lines: { gap: 6 },
   line: {
     backgroundColor: '#FFF6E5',
@@ -24,7 +25,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
   },
-  lineText: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
+  lineText: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
 })
 
 /** The chip's words and tone for each status: green while connected, amber while a Revoke is not finished. */

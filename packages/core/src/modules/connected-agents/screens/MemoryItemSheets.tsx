@@ -14,6 +14,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
 import { type MemoryItemSaveResult, memoryTextTooLong } from '../memoryItems'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** A memory's name as typed: i18next's escaping would turn an apostrophe into &#39;. */
 const RAW = { interpolation: { escapeValue: false } }
@@ -60,10 +61,10 @@ const OUTCOME_WORDS: Record<Exclude<MemoryItemSaveOutcome, 'saved'>, string> = {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
-  label: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  body: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
-  helper: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 21, color: AGENT_COLORS.muted },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  label: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  body: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
+  helper: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 21, color: AGENT_COLORS.muted },
   input: {
     borderWidth: 2,
     borderColor: AGENT_COLORS.primary,
@@ -71,13 +72,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     minHeight: 96,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     color: AGENT_COLORS.text,
     backgroundColor: '#FFFFFF',
     textAlignVertical: 'top',
   },
-  warn: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 21, color: AGENT_COLORS.danger },
+  warn: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 21, color: AGENT_COLORS.danger },
   buttons: { gap: 12 },
   button: {
     minHeight: 52,
@@ -88,11 +89,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   filled: { backgroundColor: AGENT_COLORS.primary },
-  filledText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  filledText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   danger: { backgroundColor: AGENT_COLORS.danger },
   off: { opacity: 0.4 },
   outlined: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  outlinedText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  outlinedText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
 })
 
 export interface MemoryItemEditSheetProps {

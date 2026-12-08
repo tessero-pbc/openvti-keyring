@@ -6,6 +6,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
 import RevokeOutcomeNotice, { RevokeViewOutcome } from '../components/RevokeOutcomeNotice'
+import { BrandFonts } from '../../../brand-tokens'
 
 export interface RevokeAgentSheetProps {
   /** The name the owner gave the agent. */
@@ -34,14 +35,14 @@ const RAW = { interpolation: { escapeValue: false } }
 
 const styles = StyleSheet.create({
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
-  body: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  body: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
   buttons: { gap: 12 },
   button: { minHeight: 52, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   revoke: { backgroundColor: AGENT_COLORS.danger },
-  revokeText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  revokeText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   keep: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  keepText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  keepText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
 })
 
 /**

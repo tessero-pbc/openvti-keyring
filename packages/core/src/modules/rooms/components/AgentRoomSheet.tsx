@@ -19,6 +19,7 @@ import { testIdWithKey } from '../../../utils/testable'
 import { AgentAvatar } from '../../connected-agents/components/AgentMark'
 import { AGENT_COLORS } from '../../connected-agents/components/agentStyle'
 import { sameNameKey } from '../publicCardName'
+import { BrandFonts } from '../../../brand-tokens'
 
 // What fb's `useAddAgentToRoom(roomId).add(agentId)` resolves to, exactly as the seam gives it (backlog 3, Section B,
 // "The result types, exactly"). Declared here, once; later tracks import it from this file.
@@ -74,7 +75,7 @@ const styles = StyleSheet.create({
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   titleBox: { flex: 1 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
   notice: {
     flexDirection: 'row',
     gap: 10,
@@ -86,18 +87,18 @@ const styles = StyleSheet.create({
   },
   noticeText: {
     flex: 1,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     lineHeight: 24,
     color: AGENT_COLORS.warnText,
   },
-  outcome: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
+  outcome: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
   buttons: { gap: 12 },
   button: { minHeight: 52, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   primary: { backgroundColor: AGENT_COLORS.primary },
-  primaryText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  primaryText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   secondary: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  secondaryText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  secondaryText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
   disabled: { opacity: 0.5 },
 })
 

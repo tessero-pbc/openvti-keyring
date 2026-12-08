@@ -11,6 +11,7 @@ import type { HcpAnswersChange, HcpAnswersConfirm, HcpAnswersView } from '../ans
 
 import HcpAnswersSheet, { ANSWERS_SHEET_OUTCOMES, answersFailureCase } from './HcpAnswersSheet'
 import { useAnswersCopy } from './useAnswersCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 // Canvas frame 14's setting card: the row's name in bold, its value and the switch on the right, the help line under
 // them. The switch is drawn, not React Native's, so a locked one reads as off and disabled on both platforms alike.
@@ -25,16 +26,16 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
-  label: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 19, color: AGENT_COLORS.text },
-  value: { fontFamily: 'SourceSans3-Regular', fontSize: 19, color: AGENT_COLORS.muted },
+  label: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 19, color: AGENT_COLORS.text },
+  value: { fontFamily: BrandFonts.regular, fontSize: 19, color: AGENT_COLORS.muted },
   track: { width: 52, height: 32, borderRadius: 16, padding: 3, justifyContent: 'center' },
   trackOn: { backgroundColor: AGENT_COLORS.primary, alignItems: 'flex-end' },
   trackOff: { backgroundColor: '#8E8E93', alignItems: 'flex-start' },
   trackLocked: { backgroundColor: '#D5D5DA', alignItems: 'flex-start' },
   thumb: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#FFFFFF' },
-  help: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.muted },
+  help: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.muted },
   retry: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  retryText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  retryText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
   backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(1, 11, 19, 0.45)' },
   sheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 20, borderTopRightRadius: 20 },
 })

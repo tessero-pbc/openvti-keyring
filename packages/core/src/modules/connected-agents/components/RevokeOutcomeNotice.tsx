@@ -7,6 +7,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /**
  * What a revoke came to, as the views show it. `revokeAgentConnection`'s `RevokeOutcome` (revoke.ts) fits it as it
@@ -37,8 +38,8 @@ const styles = StyleSheet.create({
   },
   head: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   words: { flex: 1 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
+  line: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
   button: {
     minHeight: 44,
     borderRadius: 10,
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: AGENT_COLORS.primary,
   },
-  buttonText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: '#FFFFFF' },
+  buttonText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: '#FFFFFF' },
 })
 
 /**

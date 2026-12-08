@@ -75,6 +75,7 @@ import { MyAgentStackParams, Screens } from '../../types/navigators'
 import { testIdWithKey } from '../../utils/testable'
 
 import { askOwner, formatAgentTime } from './AgentDetailsScreen'
+import { BrandFonts } from '../../brand-tokens'
 
 /** Names are shown as typed: i18next's escaping would print an apostrophe as &#39; (as the agent list does). */
 const RAW = { interpolation: { escapeValue: false } }
@@ -84,7 +85,7 @@ type HcpConnectScreenProps = StackScreenProps<MyAgentStackParams, Screens.HcpCon
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 16, gap: 12 },
-  label: { fontFamily: 'SourceSans3-Bold', fontSize: 19, lineHeight: 24 },
+  label: { fontFamily: BrandFonts.semiBold, fontSize: 19, lineHeight: 24 },
   input: {
     borderWidth: 1,
     borderColor: '#B9B9C0',

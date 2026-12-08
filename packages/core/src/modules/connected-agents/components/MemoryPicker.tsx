@@ -8,6 +8,7 @@ import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS } from './agentStyle'
 import MemoriesFailed from './MemoriesFailed'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** One memory as the picker shows it: by its name, never its context id (§6, copy rules for memory). */
 export type PickerMemory = { id: string; name: string; containsOthers: boolean }
@@ -70,24 +71,24 @@ const styles = StyleSheet.create({
   loading: { justifyContent: 'center' },
   failed: { paddingVertical: 12 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
-  name: { fontFamily: 'SourceSans3-Regular', fontSize: 17, color: AGENT_COLORS.text },
+  name: { fontFamily: BrandFonts.regular, fontSize: 17, color: AGENT_COLORS.text },
   nameOff: { color: AGENT_COLORS.disabled },
-  sub: { fontFamily: 'SourceSans3-Regular', fontSize: 14, color: AGENT_COLORS.disabled },
-  newText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.text },
+  sub: { fontFamily: BrandFonts.regular, fontSize: 14, color: AGENT_COLORS.disabled },
+  newText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.text },
   naming: { paddingVertical: 12, gap: 8 },
-  label: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.text },
+  label: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.text },
   input: {
     borderWidth: 1.5,
     borderColor: AGENT_COLORS.primary,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     color: AGENT_COLORS.text,
   },
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  counter: { fontFamily: 'SourceSans3-Regular', fontSize: 14, color: AGENT_COLORS.muted },
+  counter: { fontFamily: BrandFonts.regular, fontSize: 14, color: AGENT_COLORS.muted },
   create: {
     minWidth: 96,
     minHeight: 44,
@@ -98,8 +99,8 @@ const styles = StyleSheet.create({
     backgroundColor: AGENT_COLORS.primary,
   },
   createOff: { backgroundColor: '#D4D4D8' },
-  createText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: '#FFFFFF' },
-  error: { fontFamily: 'SourceSans3-Regular', fontSize: 15, color: AGENT_COLORS.danger },
+  createText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: '#FFFFFF' },
+  error: { fontFamily: BrandFonts.regular, fontSize: 15, color: AGENT_COLORS.danger },
 })
 
 /**

@@ -11,13 +11,14 @@ import type { AnswersCopyKey } from '../answersOn/copy'
 import type { HcpAnswersChange, HcpAnswersConfirm } from '../answersOn/view'
 
 import { useAnswersCopy } from './useAnswersCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 // Canvas frame 15 (the base path's turn-on sheet, which plan §6 gives the HCP row too): 16 pt sides, a 22 pt title,
 // the risk in the warning box, then two full-width 52 pt buttons, "Keep it off" filled in Keyring's purple and "Turn
 // on" outlined. The turn-off sheet has no frame and takes the same layout.
 const styles = StyleSheet.create({
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
   directive: {
     borderWidth: 1.5,
     borderStyle: 'dashed',
@@ -26,13 +27,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
-  directiveText: { fontFamily: 'SourceSans3-Regular', fontSize: 18, lineHeight: 25, color: AGENT_COLORS.text },
+  directiveText: { fontFamily: BrandFonts.regular, fontSize: 18, lineHeight: 25, color: AGENT_COLORS.text },
   buttons: { gap: 12 },
   button: { minHeight: 52, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   keep: { backgroundColor: AGENT_COLORS.primary },
-  keepText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  keepText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   change: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  changeText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  changeText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
   off: { opacity: 0.5 },
 })
 

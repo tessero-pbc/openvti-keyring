@@ -13,19 +13,20 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native'
 import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 // As the other delete sheets (canvas frame 23): 16 pt sides, a 22 pt title, a 17 pt body, and two full-width 52 pt
 // buttons, "Cancel" outlined in Keyring's purple first, then the delete filled in the danger red.
 const styles = StyleSheet.create({
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
-  body: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  body: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
   buttons: { gap: 12 },
   button: { minHeight: 52, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   delete: { backgroundColor: AGENT_COLORS.danger },
-  deleteText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  deleteText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   cancel: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  cancelText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  cancelText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
 })
 
 export interface ProfileNoteDeleteSheetProps {

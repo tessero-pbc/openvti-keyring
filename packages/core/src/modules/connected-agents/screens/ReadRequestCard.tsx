@@ -18,6 +18,7 @@ import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-nat
 import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** One request from the chat's own agent to read part of the profile, as the chat draws it. */
 export interface AgentChatViewReadRequest {
@@ -48,9 +49,9 @@ const styles = StyleSheet.create({
     borderColor: '#D3CCD3',
     backgroundColor: '#FFFFFF',
   },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
-  body: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 21, color: AGENT_COLORS.muted },
-  outcome: { fontFamily: 'SourceSans3-Bold', fontSize: 15, lineHeight: 21, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
+  body: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 21, color: AGENT_COLORS.muted },
+  outcome: { fontFamily: BrandFonts.semiBold, fontSize: 15, lineHeight: 21, color: AGENT_COLORS.text },
   buttons: { flexDirection: 'row', gap: 10 },
   button: {
     flex: 1,
@@ -62,9 +63,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   approve: { backgroundColor: AGENT_COLORS.primary },
-  approveText: { fontFamily: 'SourceSans3-Bold', fontSize: 16, color: '#FFFFFF' },
+  approveText: { fontFamily: BrandFonts.semiBold, fontSize: 16, color: '#FFFFFF' },
   decline: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  declineText: { fontFamily: 'SourceSans3-Bold', fontSize: 16, color: AGENT_COLORS.primary },
+  declineText: { fontFamily: BrandFonts.semiBold, fontSize: 16, color: AGENT_COLORS.primary },
   off: { opacity: 0.4 },
 })
 

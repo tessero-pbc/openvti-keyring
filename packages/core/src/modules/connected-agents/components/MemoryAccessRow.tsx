@@ -14,6 +14,7 @@ import { hcpWhatItSawText } from '../hcp/whatItSaw/view'
 
 import { SiteTag } from './AgentMark'
 import { AGENT_COLORS, SITE_ICON } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 // A plain card with a solid edge: a reader of the profile is not an AI agent, so it has neither the agent's dashed edge
 // nor its mark (Your profile, 12-05).
@@ -39,17 +40,17 @@ const styles = StyleSheet.create({
   },
   who: { flex: 1, gap: 4 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.text },
-  sub: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.text },
+  sub: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   chip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 },
-  chipText: { fontFamily: 'SourceSans3-Bold', fontSize: 14, lineHeight: 19 },
+  chipText: { fontFamily: BrandFonts.semiBold, fontSize: 14, lineHeight: 19 },
   unchecked: { fontSize: 14, lineHeight: 19, color: AGENT_COLORS.text },
   actions: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   action: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   rule: { borderLeftWidth: 1, borderLeftColor: '#E7E7E9' },
   removing: { flex: 1, paddingVertical: 14, textAlign: 'center' },
-  link: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
-  danger: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.danger },
+  link: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
+  danger: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.danger },
 })
 
 export interface MemoryAccessRowProps {

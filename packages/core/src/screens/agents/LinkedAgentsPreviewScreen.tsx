@@ -23,6 +23,7 @@ import LinkedAgentRow from '../../modules/connected-agents/linked/screens/Linked
 import LinkedRevokeSheet from '../../modules/connected-agents/linked/screens/LinkedRevokeSheet'
 import { formatTime as formatAppTime } from '../../utils/helpers'
 import { testIdWithKey } from '../../utils/testable'
+import { BrandFonts } from '../../brand-tokens'
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
@@ -40,8 +41,8 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   bannerWords: { flex: 1, gap: 2 },
-  bannerTitle: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
-  bannerBody: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
+  bannerTitle: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
+  bannerBody: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
@@ -52,10 +53,10 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  name: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.text },
-  note: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  name: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.text },
+  note: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   close: { alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
-  closeText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  closeText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
 })
 
 /** "Example data, for preview only", on the screen and on each sheet it opens. */

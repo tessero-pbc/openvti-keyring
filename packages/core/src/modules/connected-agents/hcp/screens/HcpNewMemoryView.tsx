@@ -13,14 +13,15 @@ import ConnectNotice from '../../components/ConnectNotice'
 import { type HcpAddMemoryResult, HCP_MEMORY_MAX_CHARS, hcpMemoryTextValid } from '../newMemory'
 
 import { useHcpCopy } from './useHcpCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 // Canvas frame 51: 16 pt sides, a 26 pt title, the field's 19 pt label, a white field with Keyring's purple edge, a
 // muted 16 pt helper, and "Save" full width in a bar at the bottom.
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 16, gap: 12, paddingBottom: 28 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 26, lineHeight: 32, color: AGENT_COLORS.text },
-  label: { fontFamily: 'SourceSans3-Bold', fontSize: 19, lineHeight: 24, color: AGENT_COLORS.text, marginTop: 8 },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 26, lineHeight: 32, color: AGENT_COLORS.text },
+  label: { fontFamily: BrandFonts.semiBold, fontSize: 19, lineHeight: 24, color: AGENT_COLORS.text, marginTop: 8 },
   input: {
     borderWidth: 2,
     borderColor: AGENT_COLORS.primary,
@@ -28,13 +29,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     minHeight: 48,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 19,
     color: AGENT_COLORS.text,
     backgroundColor: '#FFFFFF',
     textAlignVertical: 'top',
   },
-  helper: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 21, color: AGENT_COLORS.muted },
+  helper: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 21, color: AGENT_COLORS.muted },
   spinner: { marginRight: 8 },
   bar: { padding: 16, borderTopWidth: 1, borderTopColor: '#E7E7E9' },
 })

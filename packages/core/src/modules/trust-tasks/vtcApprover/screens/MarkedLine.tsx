@@ -13,10 +13,11 @@ import { testIdWithKey } from '../../../../utils/testable'
 
 import { useApprovalCopy } from './copy'
 import { markedText } from './markedText'
+import { BrandFonts } from '../../../../brand-tokens'
 
 const styles = StyleSheet.create({
   tag: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 12,
     color: '#7A4100',
     backgroundColor: '#FFE3B8',

@@ -7,6 +7,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
 import { deleteOffered, editOffered, type MemoryItemView, profileFact } from '../memoryItems'
+import { BrandFonts } from '../../../brand-tokens'
 
 export interface MemoryItemsViewProps {
   /** The memory's items, newest first; undefined while they are read. */
@@ -43,8 +44,8 @@ export interface MemoryItemsViewProps {
 // As "Your memories" (canvas frame 57): one white card with a hairline between rows, the text in 17 pt.
 const styles = StyleSheet.create({
   body: { padding: 16, gap: 16 },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  link: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.primary },
+  line: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  link: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.primary },
   tryAgain: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   main: {
     minHeight: 52,
@@ -54,7 +55,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     backgroundColor: AGENT_COLORS.primary,
   },
-  mainText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  mainText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 20 },
   group: {
     backgroundColor: '#FFFFFF',
@@ -65,10 +66,10 @@ const styles = StyleSheet.create({
   },
   row: { paddingVertical: 12, gap: 4 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
   add: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   added: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
-  addedText: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.okText },
+  addedText: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.okText },
 })
 
 /**

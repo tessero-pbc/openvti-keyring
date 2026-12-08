@@ -16,6 +16,7 @@ import MemoryAccessNotice, { NoticeMemory } from '../components/MemoryAccessNoti
 
 import { AgentRowData, rowActions } from './AgentListView'
 import type { HostClaim } from '../hostClaim'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** One memory's count, read once when the details open (§3.15, step 7.7); never on a timer. */
 export type MemoryCountData = {
@@ -127,8 +128,8 @@ const styles = StyleSheet.create({
   body: { padding: 16, gap: 14, paddingBottom: 28 },
   head: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
+  line: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
   group: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
@@ -138,11 +139,11 @@ const styles = StyleSheet.create({
   },
   fact: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', paddingVertical: 12 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
-  factText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  bold: { fontFamily: 'SourceSans3-Bold' },
-  mention: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  factText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  bold: { fontFamily: BrandFonts.semiBold },
+  mention: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   memory: { paddingLeft: 36, paddingVertical: 10, gap: 4 },
-  small: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  small: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   warn: {
     flexDirection: 'row',
     gap: 8,
@@ -153,8 +154,8 @@ const styles = StyleSheet.create({
     padding: 10,
     marginTop: 4,
   },
-  warnText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
-  link: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  warnText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
+  link: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
   entryText: { flex: 1, gap: 2 },
   two: { flexDirection: 'row', gap: 10 },
   profile: { gap: 8 },

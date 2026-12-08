@@ -9,6 +9,7 @@ import { testIdWithKey } from '../../../utils/testable'
 import type { AnswersOthersSetResult } from '../components/AnswersOthersRow'
 import { AGENT_COLORS } from '../components/agentStyle'
 import OwnerCheckLine, { type OwnerCheckFailure, ownerCheckFailureOf } from '../components/OwnerCheckLine'
+import { BrandFonts } from '../../../brand-tokens'
 
 export interface AnswersOthersConfirmSheetProps {
   /** The agent's name, for the title. */
@@ -31,7 +32,7 @@ const RAW = { interpolation: { escapeValue: false } }
 // on" outlined in it. Keeping it off is the filled, first choice.
 const styles = StyleSheet.create({
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
   warn: {
     flexDirection: 'row',
     gap: 10,
@@ -41,13 +42,13 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 12,
   },
-  warnText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.warnText },
+  warnText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.warnText },
   buttons: { gap: 12 },
   button: { minHeight: 52, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   keep: { backgroundColor: AGENT_COLORS.primary },
-  keepText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  keepText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   turnOn: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  turnOnText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  turnOnText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
   disabled: { opacity: 0.5 },
 })
 

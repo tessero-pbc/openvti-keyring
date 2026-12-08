@@ -7,6 +7,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 export type NoticeMemory = { id: string; name: string }
 
@@ -36,8 +37,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   head: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
+  line: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.warnText },
   buttons: { flexDirection: 'row', gap: 10 },
   button: {
     flex: 1,
@@ -48,9 +49,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   restore: { backgroundColor: AGENT_COLORS.primary },
-  restoreText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: '#FFFFFF' },
+  restoreText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: '#FFFFFF' },
   revoke: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.danger },
-  revokeText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.danger },
+  revokeText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.danger },
 })
 
 /**

@@ -51,6 +51,7 @@ import { AgentScanCamera } from './ConnectAgentScreen'
 import { useOpenJoinCommunity, useOpenMyVta } from './AgentNoVta'
 import { openConnectFor, openWaitingVtaAsk } from './connectRoute'
 import { type AgentCodeRefusal, useAgentCodeArrival } from './useAgentCodeArrival'
+import { BrandFonts } from '../../brand-tokens'
 
 /**
  * How long the list spins with nothing to show before it says it couldn't load. Longer than one VTA ask through the
@@ -177,10 +178,10 @@ const ScanNeedsCommunity: React.FC<{ onJoin: () => void }> = ({ onJoin }) => {
 const noticeStyles = StyleSheet.create({
   box: { gap: 2 },
   refused: { margin: 14, marginBottom: 0, padding: 12, borderRadius: 10, backgroundColor: AGENT_COLORS.warnBg },
-  text: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.text },
+  text: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.text },
   action: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   actionText: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 15,
     color: AGENT_COLORS.primary,
     textDecorationLine: 'underline',

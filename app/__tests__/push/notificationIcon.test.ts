@@ -1,9 +1,9 @@
 /**
  * The small icon and accent colour Android shows on a notification. They were
  * the upstream wallet's (a wallet glyph, its blue) until a notification was
- * first shown on a real phone. The icon is Keyring's mark, white on
+ * first shown on a real phone. The icon is the Tessero mark, white on
  * transparent as Android requires, at the five densities; the colour is the
- * brand colour from the theme.
+ * brand's primary colour (ink) from the brand tokens.
  */
 import fs from 'fs'
 import path from 'path'
@@ -30,9 +30,9 @@ describe('the Android notification icon', () => {
     expect(manifest).toMatch(/default_notification_color"\s+android:resource="@color\/primary"/)
   })
 
-  it('is tinted with the brand colour from the theme', () => {
-    const theme = fs.readFileSync(path.join(APP, 'src', 'keyring-theme', 'theme.ts'), 'utf8')
-    const brand = theme.match(/const BRAND_PURPLE = '(#[0-9A-Fa-f]{6})'/)?.[1]
+  it('is tinted with the brand colour from the brand tokens', () => {
+    const tokens = fs.readFileSync(path.join(APP, '..', 'packages', 'core', 'src', 'brand-tokens.ts'), 'utf8')
+    const brand = tokens.match(/\bink: '(#[0-9A-Fa-f]{6})'/)?.[1]
     expect(brand).toBeDefined()
     const colors = fs.readFileSync(path.join(RES, 'values', 'colors.xml'), 'utf8')
     expect(colors.toUpperCase()).toContain(`<COLOR NAME="PRIMARY">${brand!.toUpperCase()}</COLOR>`)
