@@ -58,6 +58,7 @@ import { RequestCard, requestHandle, shortTask } from './RequestCard'
 import { expiryWords, requestLine } from './requestWords'
 import { requestsView } from './requestsView'
 import { useRoomAboveTabBar } from './aboveTabBar'
+import { BrandFonts } from '../../../brand-tokens'
 
 type Nav = {
   getState: () => { index?: number; routeNames?: string[]; routes?: { name: string }[] } | undefined
@@ -89,10 +90,10 @@ const cardStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   who: { flex: 1, gap: 4 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 18, lineHeight: 23, color: AGENT_COLORS.text },
-  sub: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 18, lineHeight: 23, color: AGENT_COLORS.text },
+  sub: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   chip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 },
-  chipText: { fontFamily: 'SourceSans3-Bold', fontSize: 14, lineHeight: 19 },
+  chipText: { fontFamily: BrandFonts.semiBold, fontSize: 14, lineHeight: 19 },
   details: { paddingLeft: 52 },
 })
 
@@ -393,7 +394,7 @@ const VtaRequests: React.FC = () => {
   const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: ColorPalette.brand.primaryBackground },
     content: { flexGrow: 1, padding: 20, paddingBottom: 20 + roomAboveTabBar, gap: 24 },
-    heading: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: ColorPalette.brand.text },
+    heading: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: ColorPalette.brand.text },
     section: { gap: 12 },
     card: { backgroundColor: ColorPalette.brand.secondaryBackground, borderRadius: 8, padding: 16, gap: 8 },
     row: { flexDirection: 'row', alignItems: 'center', gap: 12 },

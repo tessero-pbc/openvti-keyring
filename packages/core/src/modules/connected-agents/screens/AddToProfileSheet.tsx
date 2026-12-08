@@ -7,6 +7,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AGENT_COLORS } from '../components/agentStyle'
 import { type HcpAddMemoryResult, HCP_MEMORY_MAX_CHARS, hcpMemoryTextValid } from '../hcp/newMemory'
+import { BrandFonts } from '../../../brand-tokens'
 
 export interface AddToProfileSheetProps {
   /** The item's words, as the memory's screen shows them: the field starts with them, and the person may change them. */
@@ -50,9 +51,9 @@ const OUTCOME_WORDS: Record<AddToProfileOutcome, string> = {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
-  body: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
-  helper: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 21, color: AGENT_COLORS.muted },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  body: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
+  helper: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 21, color: AGENT_COLORS.muted },
   input: {
     borderWidth: 2,
     borderColor: AGENT_COLORS.primary,
@@ -60,13 +61,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     minHeight: 96,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     color: AGENT_COLORS.text,
     backgroundColor: '#FFFFFF',
     textAlignVertical: 'top',
   },
-  warn: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 21, color: AGENT_COLORS.danger },
+  warn: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 21, color: AGENT_COLORS.danger },
   buttons: { gap: 12 },
   button: {
     minHeight: 52,
@@ -77,10 +78,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   add: { backgroundColor: AGENT_COLORS.primary },
-  addText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  addText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   off: { opacity: 0.4 },
   keep: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  keepText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  keepText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
 })
 
 /**

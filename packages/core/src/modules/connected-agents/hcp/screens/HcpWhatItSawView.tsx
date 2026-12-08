@@ -19,6 +19,7 @@ import {
 } from '../whatItSaw/view'
 
 import { hcpLanguageOf } from './useHcpCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 // Canvas frame 53: the title as a heading, the summary in a card, the rows in a second card, each with its icon and a
 // rule between rows. The canvas note, the lane band and the "<title>" stand-in are canvas-only.
@@ -26,7 +27,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   loading: { marginTop: 32 },
   body: { padding: 16, gap: 16, paddingBottom: 24 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
@@ -35,7 +36,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   summary: {
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 18,
     lineHeight: 25,
     color: AGENT_COLORS.text,
@@ -44,12 +45,12 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, paddingVertical: 14 },
   rowRule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   rowTexts: { flex: 1, gap: 2 },
-  rowText: { fontFamily: 'SourceSans3-Regular', fontSize: 18, lineHeight: 25, color: AGENT_COLORS.text },
-  quiet: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.muted },
+  rowText: { fontFamily: BrandFonts.regular, fontSize: 18, lineHeight: 25, color: AGENT_COLORS.text },
+  quiet: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.muted },
   retry: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  retryText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  retryText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
   // On a read that looks the same as another (same title, same minute): which one it is, and its note count.
-  rowHint: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.muted },
+  rowHint: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.muted },
   // An opened read's notes, under its row, in from the row's icon: their own muted, quoted block, so they read as what
   // was read and not as more of the row's own words.
   notes: {
@@ -62,13 +63,13 @@ const styles = StyleSheet.create({
     borderLeftWidth: 3,
     borderLeftColor: AGENT_COLORS.edge,
   },
-  notesLabel: { fontFamily: 'SourceSans3-Bold', fontSize: 14, lineHeight: 20, color: AGENT_COLORS.muted },
+  notesLabel: { fontFamily: BrandFonts.semiBold, fontSize: 14, lineHeight: 20, color: AGENT_COLORS.muted },
   note: { gap: 2 },
   noteLoading: { alignSelf: 'flex-start' },
-  noteTitle: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  noteText: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  noteTitle: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  noteText: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
   link: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  linkText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  linkText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
 })
 
 /**

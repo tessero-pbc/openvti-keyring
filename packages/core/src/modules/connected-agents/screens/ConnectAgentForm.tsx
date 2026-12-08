@@ -15,6 +15,7 @@ import { AGENT_PURPOSES, AgentPurpose } from '../pairing'
 
 import AgentPrerequisiteView from './AgentPrerequisiteView'
 import ConnectFailureView from './ConnectFailureView'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** The agent's name: 1 to 64 characters (the pairing machine's `choiceProblem` checks it again). */
 export const AGENT_NAME_MAX = 64
@@ -54,25 +55,25 @@ const RAW = { interpolation: { escapeValue: false } }
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 16, gap: 10, paddingBottom: 28 },
-  section: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.text, marginTop: 8 },
+  section: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.text, marginTop: 8 },
   input: {
     borderWidth: 1.5,
     borderColor: '#8E8E93',
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 11,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     color: AGENT_COLORS.text,
     backgroundColor: '#FFFFFF',
   },
-  helper: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  helper: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   box: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: '#D9D9DE', paddingHorizontal: 14 },
   purpose: { flexDirection: 'row', gap: 12, alignItems: 'center', minHeight: 46, paddingVertical: 8 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
-  purposeText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 17, color: AGENT_COLORS.text },
+  purposeText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 17, color: AGENT_COLORS.text },
   iconLine: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', marginTop: 8 },
-  hours: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.text },
+  hours: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.text },
   center: { padding: 32, alignItems: 'center' },
   bar: { padding: 16, borderTopWidth: 1, borderTopColor: '#E7E7E9' },
 })

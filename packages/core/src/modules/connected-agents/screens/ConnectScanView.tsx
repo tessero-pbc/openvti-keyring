@@ -14,6 +14,7 @@ import { testIdWithKey } from '../../../utils/testable'
 import { useMeasuredKeyboardOffset } from '../../trust-tasks/screens/keyboardOffset'
 import PairCommandRow from '../components/PairCommandRow'
 import { AGENT_COLORS } from '../components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /**
  * The scan screen's own dark ground, behind the camera and behind the pasting step's white heading. Fixed here, not
@@ -31,26 +32,26 @@ const styles = StyleSheet.create({
   icon: { color: '#FFFFFF', padding: 4 },
   title: { color: '#FFFFFF', marginHorizontal: 10, textAlign: 'center' },
   link: { minHeight: 44, justifyContent: 'center', alignSelf: 'center', paddingHorizontal: 8, marginBottom: 60 },
-  linkText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: '#FFFFFF', textDecorationLine: 'underline' },
+  linkText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: '#FFFFFF', textDecorationLine: 'underline' },
   // Above the camera, and above the pasting step's title (eb, 283.x): how to get a code, before any scanner. A light
   // block, so the row's own colours read; it takes its height from the camera's.
   top: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4, gap: 4, backgroundColor: '#F4F4F5' },
   cameraArea: { flex: 1 },
   // Pasting: the title stays at the top, as before; the field below it.
   pasteTitle: { flex: 1, justifyContent: 'center', paddingHorizontal: 16 },
-  pasteTitleText: { fontFamily: 'SourceSans3-Bold', fontSize: 21, color: '#FFFFFF', textAlign: 'center' },
+  pasteTitleText: { fontFamily: BrandFonts.semiBold, fontSize: 21, color: '#FFFFFF', textAlign: 'center' },
   paste: { padding: 16, gap: 12, backgroundColor: '#F4F4F5' },
   // The paste panel scrolls when the keyboard leaves it less room than it needs (a long command, a small phone); it
   // takes only its own height otherwise, so the title above keeps the rest.
   pasteScroll: { flexGrow: 0, flexShrink: 1, backgroundColor: '#F4F4F5' },
-  label: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.text },
+  label: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.text },
   input: {
     borderWidth: 1.5,
     borderColor: AGENT_COLORS.primary,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 16,
     color: AGENT_COLORS.text,
     backgroundColor: '#FFFFFF',

@@ -10,12 +10,13 @@ import { testIdWithKey } from '../../../utils/testable'
 import { useMeasuredKeyboardOffset } from '../../trust-tasks/screens/keyboardOffset'
 import { AGENT_COLORS } from '../components/agentStyle'
 import { MATCH_NUMBER_DIGITS } from '../pairing'
+import { BrandFonts } from '../../../brand-tokens'
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 16, paddingTop: 28, gap: 18 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
+  line: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
   cells: { flexDirection: 'row', gap: 12, paddingHorizontal: 14 },
   cell: {
     width: 56,
@@ -29,7 +30,7 @@ const styles = StyleSheet.create({
   },
   cellCurrent: { borderColor: AGENT_COLORS.primary, borderWidth: 2.5 },
   cellWrong: { borderColor: AGENT_COLORS.danger, backgroundColor: '#FBEDEF' },
-  digit: { fontFamily: 'SourceSans3-Bold', fontSize: 30, color: AGENT_COLORS.text },
+  digit: { fontFamily: BrandFonts.semiBold, fontSize: 30, color: AGENT_COLORS.text },
   digitWrong: { color: '#5A0D17' },
   hidden: { position: 'absolute', opacity: 0, width: 1, height: 1 },
   bar: { padding: 16, gap: 10, borderTopWidth: 1, borderTopColor: '#E7E7E9' },

@@ -6,15 +6,17 @@
  * @module connected-agents/components/agentStyle
  */
 
+import { BrandColors } from '../../../brand-tokens'
+
 export const AGENT_COLORS = {
-  /** Tessero Keyring's purple: links, the agent mark's outline, the selected checkbox. */
-  primary: '#622C62',
+  /** The brand's primary (ink): links, the agent mark's outline, the selected checkbox. */
+  primary: BrandColors.primary,
   /** The avatar circle behind the robot. */
-  avatar: '#EFE6EF',
+  avatar: BrandColors.tint,
   /** The dashed edge an agent's card has where a person's has a solid one (§6, Contacts). */
-  edge: '#8A5A8A',
-  text: '#010B13',
-  muted: '#5C5C66',
+  edge: BrandColors.textMuted,
+  text: BrandColors.text,
+  muted: BrandColors.textMuted,
   disabled: '#9A9AA2',
   danger: '#A5182A',
   /** Status chips: green, amber, grey, always with the word (canvas note o1, item 7). */

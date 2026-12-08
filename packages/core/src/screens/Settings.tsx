@@ -113,7 +113,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
     },
     itemSeparator: {
       borderBottomWidth: 1,
-      borderBottomColor: ColorPalette.brand.primaryBackground,
+      borderBottomColor: ColorPalette.grayscale.lightGrey,
       marginHorizontal: 25,
     },
     footer: {
@@ -192,7 +192,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
           toggle: {
             value: store.preferences.useBiometry,
             onValueChange: () => navigation.navigate(Screens.ToggleBiometry),
-            activeColor: '#A349A4',
+            activeColor: ColorPalette.brand.primary,
           },
         },
         {
@@ -203,7 +203,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
           toggle: {
             value: store.preferences.useHardwareAttestation,
             onValueChange: () => navigation.navigate(Screens.ToggleHardwareAttestation),
-            activeColor: '#A349A4',
+            activeColor: ColorPalette.brand.primary,
           },
         },
         {
@@ -214,7 +214,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
           toggle: {
             value: store.preferences.useLocalityConfirmation,
             onValueChange: () => navigation.navigate(Screens.ToggleLocalityConfirmation),
-            activeColor: '#A349A4',
+            activeColor: ColorPalette.brand.primary,
           },
         },
         // TODO: Re-add witness toggle — users manage witnessing from the witness connection screen icon section
@@ -231,7 +231,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
         //         payload: [!(store.preferences.useWitnessing ?? true)],
         //       })
         //     },
-        //     activeColor: '#A349A4',
+        //     activeColor: ColorPalette.brand.primary,
         //   },
         // },
         {
@@ -242,7 +242,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
           toggle: {
             value: store.witness.enableReporting,
             onValueChange: () => navigation.navigate(Screens.ToggleWitnessReporting),
-            activeColor: '#A349A4',
+            activeColor: ColorPalette.brand.primary,
           },
         },
         {
@@ -327,7 +327,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
                 payload: [!store.tours.enableTours],
               })
             },
-            activeColor: '#A349A4',
+            activeColor: ColorPalette.brand.primary,
           },
         },
       ]
@@ -528,7 +528,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
 
     const trackBg = animVal.interpolate({
       inputRange: [0, 1],
-      outputRange: ['#AAAAAA', '#622C62'],
+      outputRange: ['#AAAAAA', ColorPalette.brand.primary],
     })
 
     return (
@@ -735,7 +735,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
                           paddingVertical: 12,
                           paddingHorizontal: 8,
                           borderTopWidth: 1,
-                          borderTopColor: ColorPalette.brand.primaryBackground,
+                          borderTopColor: ColorPalette.grayscale.lightGrey,
                         }}
                         onPress={async () => {
                           await i18n.changeLanguage(lang)
@@ -773,7 +773,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
                           paddingVertical: 12,
                           paddingHorizontal: 8,
                           borderTopWidth: 1,
-                          borderTopColor: ColorPalette.brand.primaryBackground,
+                          borderTopColor: ColorPalette.grayscale.lightGrey,
                         }}
                         onPress={() => {
                           dispatch({
@@ -812,7 +812,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
                           paddingVertical: 12,
                           paddingHorizontal: 8,
                           borderTopWidth: 1,
-                          borderTopColor: ColorPalette.brand.primaryBackground,
+                          borderTopColor: ColorPalette.grayscale.lightGrey,
                         }}
                         onPress={() => {
                           // A shorter period deletes messages for good, so it is confirmed first; Forever deletes nothing.

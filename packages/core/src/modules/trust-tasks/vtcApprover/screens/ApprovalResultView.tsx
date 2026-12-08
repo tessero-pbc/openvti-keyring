@@ -19,12 +19,13 @@ import { testIdWithKey } from '../../../../utils/testable'
 import { useApprovalCopy } from './copy'
 import MarkedLine from './MarkedLine'
 import type { ApprovalResult, NextStep } from './resultOf'
+import { BrandFonts } from '../../../../brand-tokens'
 
 const styles = StyleSheet.create({
   screen: { flex: 1, padding: 16, gap: 14 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: '#1F1F24' },
-  text: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: '#1F1F24' },
-  note: { fontFamily: 'SourceSans3-Regular', fontSize: 14, lineHeight: 19, color: '#5C5C66' },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: '#1F1F24' },
+  text: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: '#1F1F24' },
+  note: { fontFamily: BrandFonts.regular, fontSize: 14, lineHeight: 19, color: '#5C5C66' },
   buttons: { gap: 12, marginTop: 8 },
 })
 

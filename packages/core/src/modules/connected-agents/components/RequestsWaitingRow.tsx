@@ -17,6 +17,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 const styles = StyleSheet.create({
   row: {
@@ -34,8 +35,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   words: { flex: 1, gap: 2 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.text },
-  count: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.text },
+  count: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   badge: {
     minWidth: 24,
     height: 24,

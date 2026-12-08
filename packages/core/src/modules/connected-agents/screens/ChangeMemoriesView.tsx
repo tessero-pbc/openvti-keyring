@@ -13,6 +13,7 @@ import OwnerCheckLine, {
   type OwnerCheckFailure,
   ownerCheckFailureOf,
 } from '../components/OwnerCheckLine'
+import { BrandFonts } from '../../../brand-tokens'
 
 /**
  * A widen or narrow, as the logic answers it; the view re-reads the agent's memories after either. A failure always
@@ -47,7 +48,7 @@ const RAW = { interpolation: { escapeValue: false } }
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 16, gap: 10, paddingBottom: 24 },
-  section: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.text },
+  section: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.text },
   sheet: {
     backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 18,
@@ -57,9 +58,9 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#E7E7E9',
   },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 21, lineHeight: 27, color: AGENT_COLORS.text },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  helper: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 21, lineHeight: 27, color: AGENT_COLORS.text },
+  line: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  helper: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
 })
 
 /**

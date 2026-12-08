@@ -36,14 +36,15 @@ import { ROOM_MARK_FILL } from './RoomHeader'
 import { initialsOf } from './RoomIdentitySheet'
 import { roomTitle } from './RoomRow'
 import { memberText } from './roomWords'
+import { BrandColors } from '../../../brand-tokens'
 
 const MARK_SIZE = 44
 // The conversation rows' own values (ContactListItem), so the two kinds of row read as one list.
 const NAME_COLOR = '#010B13'
 const PREVIEW_COLOR = '#666666'
-const DIVIDER = '#E3DEE3'
+const DIVIDER = BrandColors.line
 /** The community tag's border: the brand's colour, lighter, so the tag stays quieter than the name. */
-const TAG_BORDER = '#B99BBA'
+const TAG_BORDER = BrandColors.textMuted
 const NO_DIDS: readonly string[] = []
 const asWritten = { interpolation: { escapeValue: false } }
 

@@ -7,6 +7,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS, AGENT_ICON, SITE_ICON } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 const styles = StyleSheet.create({
   avatar: {
@@ -23,7 +24,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   tagText: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 12,
     lineHeight: 16,
     color: AGENT_COLORS.primary,

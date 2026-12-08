@@ -21,6 +21,7 @@ import { testIdWithKey } from '../../../utils/testable'
 import { GETTING_STARTED_URL, pairShareText } from '../pairCommand'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 const styles = StyleSheet.create({
   wrap: { marginTop: 8 },
@@ -28,17 +29,17 @@ const styles = StyleSheet.create({
   line: {
     flex: 1,
     minWidth: 0,
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 15,
     lineHeight: 20,
     color: AGENT_COLORS.muted,
   },
   share: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 4 },
-  shareText: { fontFamily: 'SourceSans3-Bold', fontSize: 15, color: AGENT_COLORS.primary },
+  shareText: { fontFamily: BrandFonts.semiBold, fontSize: 15, color: AGENT_COLORS.primary },
   // Under the line, where its text starts (the icon's 22 and the row's gap of 10).
   howTo: { marginLeft: 32, minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   howToText: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 15,
     color: AGENT_COLORS.primary,
     textDecorationLine: 'underline',

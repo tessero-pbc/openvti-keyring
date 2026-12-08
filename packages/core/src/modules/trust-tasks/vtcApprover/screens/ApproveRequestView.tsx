@@ -22,6 +22,7 @@ import { actionFields, describeAction } from './actionWords'
 import { useApprovalCopy } from './copy'
 import MarkedLine from './MarkedLine'
 import { hasMarks } from './markedText'
+import { BrandFonts } from '../../../../brand-tokens'
 
 const TEXT = '#1F1F24'
 const SOFT = '#5C5C66'
@@ -29,13 +30,13 @@ const SOFT = '#5C5C66'
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 16, gap: 14, paddingBottom: 28 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: TEXT },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: TEXT },
   card: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: '#D9D9DE', paddingHorizontal: 14 },
   row: { paddingVertical: 10, gap: 2 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
-  label: { fontFamily: 'SourceSans3-Bold', fontSize: 12, letterSpacing: 0.6, color: SOFT },
-  value: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: TEXT },
-  strong: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: TEXT },
+  label: { fontFamily: BrandFonts.semiBold, fontSize: 12, letterSpacing: 0.6, color: SOFT },
+  value: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: TEXT },
+  strong: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: TEXT },
   field: { fontFamily: 'Courier', fontSize: 13, lineHeight: 19, color: TEXT },
   warning: {
     backgroundColor: '#FFF6E5',
@@ -47,7 +48,7 @@ const styles = StyleSheet.create({
   reasonBox: { backgroundColor: '#F1F1F3', borderLeftWidth: 4, borderLeftColor: '#B5B5BD', borderRadius: 8 },
   reasonScroll: { maxHeight: 160 },
   reasonBody: { padding: 12, gap: 4 },
-  note: { fontFamily: 'SourceSans3-Regular', fontSize: 14, lineHeight: 19, color: SOFT },
+  note: { fontFamily: BrandFonts.regular, fontSize: 14, lineHeight: 19, color: SOFT },
   buttons: { flexDirection: 'row', gap: 12 },
   button: { flex: 1 },
 })

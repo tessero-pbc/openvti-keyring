@@ -11,6 +11,7 @@ import OwnerCheckLine, {
   type OwnerCheckFailure,
   ownerCheckFailureOf,
 } from '../components/OwnerCheckLine'
+import { BrandFonts } from '../../../brand-tokens'
 
 export interface ExtendSheetProps {
   /** The agent's name, as the title quotes it. */
@@ -41,8 +42,8 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#E7E7E9',
   },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 21, lineHeight: 27, color: AGENT_COLORS.text },
-  body: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 21, lineHeight: 27, color: AGENT_COLORS.text },
+  body: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
 })
 
 /**

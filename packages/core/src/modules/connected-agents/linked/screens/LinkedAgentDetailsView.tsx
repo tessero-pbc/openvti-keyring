@@ -17,6 +17,7 @@ import type { AgentConnection, MemoryRef } from '../../types'
 import type { LinkedStatus } from '../rows'
 
 import { LinkedHalfLines, LinkedStatusChip, linkedCanRevoke, linkedCanTryAgain } from './LinkedParts'
+import { BrandFonts } from '../../../../brand-tokens'
 
 /** Names are shown as typed: i18next's escaping would print an apostrophe as &#39; (as the agent list does). */
 const RAW = { interpolation: { escapeValue: false } }
@@ -28,7 +29,7 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
   who: { flex: 1, gap: 6 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
   halves: { flexDirection: 'row', gap: 10, alignItems: 'stretch' },
   group: {
     flex: 1,
@@ -40,10 +41,10 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     gap: 8,
   },
-  heading: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
+  heading: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  line: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
-  link: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 16, color: AGENT_COLORS.primary },
+  link: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 16, color: AGENT_COLORS.primary },
   button: {
     minHeight: 52,
     borderRadius: 10,
@@ -52,9 +53,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   revoke: { borderColor: AGENT_COLORS.danger },
-  danger: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.danger },
+  danger: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.danger },
   tryAgain: { borderColor: AGENT_COLORS.primary },
-  tryAgainText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  tryAgainText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
 })
 
 export interface LinkedAgentDetailsViewProps {

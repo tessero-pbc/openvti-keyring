@@ -123,6 +123,10 @@
 		<string>SourceSans3-Semibold.ttf</string>
 		<string>SourceSans3-It.ttf</string>
 		<string>SourceSans3-Light.ttf</string>
+		<string>IBMPlexSans.ttf</string>
+		<string>IBMPlexSans-Medm.ttf</string>
+		<string>IBMPlexSans-SmBld.ttf</string>
+		<string>Newsreader16pt-Regular.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

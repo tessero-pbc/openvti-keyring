@@ -20,6 +20,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AgentAvatar, AgentTag } from '../../connected-agents/components/AgentMark'
 import { AGENT_COLORS } from '../../connected-agents/components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** A row of `useMemberListAgents(roomId)` (backlog 3 Section B, "The result types, exactly"). */
 export interface AgentRow {
@@ -43,7 +44,7 @@ export interface AgentsSectionProps {
 const styles = StyleSheet.create({
   section: { gap: 8 },
   heading: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 15,
     letterSpacing: 1,
     textTransform: 'uppercase',
@@ -60,10 +61,10 @@ const styles = StyleSheet.create({
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   text: { flex: 1, gap: 2 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 19, lineHeight: 25, color: AGENT_COLORS.text },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
-  handle: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
-  caption: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 19, lineHeight: 25, color: AGENT_COLORS.text },
+  line: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
+  handle: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  caption: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
 })
 
 // Names are drawn as text, not HTML: the app's i18next escapes values by default (as RoomMembersTab's names do).

@@ -13,6 +13,7 @@ import { Pressable, StyleSheet, type StyleProp, type TextStyle, View } from 'rea
 import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 import { AgentAvatar, AgentTag } from './AgentMark'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** The robot's size in the header: a contact's photo there is 28. */
 export const AGENT_CHAT_HEADER_AVATAR = 28
@@ -21,7 +22,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   words: { flexShrink: 1 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
-  name: { flexShrink: 1, fontFamily: 'SourceSans3-Bold', fontSize: 18 },
+  name: { flexShrink: 1, fontFamily: BrandFonts.semiBold, fontSize: 18 },
   owner: { fontSize: 13, opacity: 0.75 },
   // The tag on the header's dark ground: the white pill the agent chat's own header had (review of #1384, eb), since
   // the tag's purple on the purple header cannot be read.

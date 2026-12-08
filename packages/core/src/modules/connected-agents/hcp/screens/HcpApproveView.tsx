@@ -26,19 +26,20 @@ import {
 } from './approveRows'
 
 import { useHcpCopy } from './useHcpCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { padding: 16, gap: 16, paddingBottom: 28 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  title: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
+  title: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
   card: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: '#D9D9DE', paddingHorizontal: 14 },
   row: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', paddingVertical: 12 },
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   list: { flex: 1, gap: 4 },
-  text: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
-  link: { fontFamily: 'SourceSans3-Bold', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.primary },
-  full: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 21, color: AGENT_COLORS.text },
+  text: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text },
+  link: { fontFamily: BrandFonts.semiBold, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.primary },
+  full: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 21, color: AGENT_COLORS.text },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44 },
   details: { gap: 16 },
   bar: { padding: 16, gap: 10, borderTopWidth: 1, borderTopColor: '#E7E7E9' },

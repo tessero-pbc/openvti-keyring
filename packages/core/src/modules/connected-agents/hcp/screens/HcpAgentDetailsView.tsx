@@ -15,6 +15,7 @@ import { hcpWhatItSawText } from '../whatItSaw/view'
 import { HCP_CHIP_TONE } from './chipTone'
 import HcpNoticeLine from './HcpNoticeLine'
 import { hcpLanguageOf, useHcpCopy } from './useHcpCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 /** Names are shown as typed: i18next's escaping would print an apostrophe as &#39; (as the agent list does). */
 const RAW = { interpolation: { escapeValue: false } }
@@ -27,9 +28,9 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
   who: { flex: 1, gap: 6 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 24, lineHeight: 30, color: AGENT_COLORS.text },
   chip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 },
-  chipText: { fontFamily: 'SourceSans3-Bold', fontSize: 14, lineHeight: 19 },
+  chipText: { fontFamily: BrandFonts.semiBold, fontSize: 14, lineHeight: 19 },
   group: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
@@ -37,9 +38,9 @@ const styles = StyleSheet.create({
     borderColor: '#D9D9DE',
     paddingHorizontal: 14,
   },
-  heading: { fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text, paddingTop: 12 },
+  heading: { fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: AGENT_COLORS.text, paddingTop: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingVertical: 4 },
-  link: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  link: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
   revoke: {
     minHeight: 52,
     borderRadius: 10,
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  danger: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.danger },
+  danger: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.danger },
 })
 
 export interface HcpAgentDetailsViewProps {

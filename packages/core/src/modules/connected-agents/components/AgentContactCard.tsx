@@ -9,6 +9,7 @@ import { testIdWithKey } from '../../../utils/testable'
 
 import { AgentAvatar, AgentTag } from './AgentMark'
 import { AGENT_COLORS } from './agentStyle'
+import { BrandColors, BrandFonts } from '../../../brand-tokens'
 
 /**
  * The default drawing of one connected agent among the contacts (§3.14, §6 "Contacts"; canvas frame 9): the robot in
@@ -19,7 +20,7 @@ import { AGENT_COLORS } from './agentStyle'
  */
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: BrandColors.background,
     marginHorizontal: 14,
     marginVertical: 4,
     paddingHorizontal: 14,
@@ -37,19 +38,19 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, marginLeft: 12 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  name: { fontFamily: 'SourceSans3-Regular', fontSize: 16, color: AGENT_COLORS.text, flexShrink: 1 },
-  subtitle: { fontFamily: 'SourceSans3-Regular', fontSize: 14, lineHeight: 18, color: AGENT_COLORS.muted },
+  name: { fontFamily: BrandFonts.regular, fontSize: 16, color: AGENT_COLORS.text, flexShrink: 1 },
+  subtitle: { fontFamily: BrandFonts.regular, fontSize: 14, lineHeight: 18, color: AGENT_COLORS.muted },
   // In Messages (283.14), as a person's row there: the time at the end of the name's line, and the count after the line.
   when: {
     marginLeft: 'auto',
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 13,
     lineHeight: 18,
     color: AGENT_COLORS.muted,
   },
   bottom: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   line: { flex: 1, minWidth: 0 },
-  bold: { fontFamily: 'SourceSans3-Bold', color: AGENT_COLORS.text },
+  bold: { fontFamily: BrandFonts.semiBold, color: AGENT_COLORS.text },
   badge: {
     minWidth: 20,
     height: 20,
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  badgeText: { color: '#FFFFFF', fontSize: 12, lineHeight: 16, fontFamily: 'SourceSans3-Bold' },
+  badgeText: { color: '#FFFFFF', fontSize: 12, lineHeight: 16, fontFamily: BrandFonts.semiBold },
 })
 
 const AgentContactCard: React.FC<AgentContactCardProps> = ({

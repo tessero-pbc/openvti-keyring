@@ -1,4 +1,4 @@
-import { ITheme, createStyles, GenericFn, Link } from '@bifold/core'
+import { BrandColors, ITheme, createStyles, GenericFn, Link } from '@bifold/core'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native'
@@ -18,7 +18,7 @@ const ICON_SIZE = 88
  */
 const AGENT_ICON_SIZE = 104
 const CIRCLE_SIZE = 180
-const CIRCLE_COLOR = 'rgba(163, 73, 164, 0.18)'
+const CIRCLE_COLOR = BrandColors.tint
 
 const slideStyles = StyleSheet.create({
   scrollView: {

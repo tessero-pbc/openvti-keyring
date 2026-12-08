@@ -6,6 +6,7 @@ import { ThemedText } from '../../../components/texts/ThemedText'
 import { testIdWithKey } from '../../../utils/testable'
 
 import { AGENT_COLORS } from './agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** What `useAnswersOthers(agentId).set(on)` answers (backlog 3 Section B, the seam with fb, T3). */
 export type AnswersOthersSetResult = 'saved' | 'notSaved'
@@ -46,12 +47,12 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 },
-  title: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
-  value: { fontFamily: 'SourceSans3-Regular', fontSize: 17, color: AGENT_COLORS.muted },
-  help: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
-  note: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
+  title: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 18, lineHeight: 24, color: AGENT_COLORS.text },
+  value: { fontFamily: BrandFonts.regular, fontSize: 17, color: AGENT_COLORS.muted },
+  help: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  note: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
   heading: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 13,
     letterSpacing: 1,
     textTransform: 'uppercase',
@@ -66,7 +67,7 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: '#F7F7F8',
   },
-  replyText: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
+  replyText: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
 })
 
 /**

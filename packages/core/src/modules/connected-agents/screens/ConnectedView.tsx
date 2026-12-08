@@ -9,6 +9,7 @@ import { testIdWithKey } from '../../../utils/testable'
 import AgentActionNotice, { AgentActionLine } from '../components/AgentActionNotice'
 import { AgentAvatar, AgentTag, SiteAvatar, SiteTag } from '../components/AgentMark'
 import { AGENT_COLORS } from '../components/agentStyle'
+import { BrandFonts } from '../../../brand-tokens'
 
 /**
  * The robot's size on the connecting and connected steps: the step's one picture, so it leads the screen (run 2 on a
@@ -43,13 +44,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 22,
     lineHeight: 28,
     color: AGENT_COLORS.text,
     textAlign: 'center',
   },
-  line: { fontFamily: 'SourceSans3-Regular', fontSize: 18, color: AGENT_COLORS.text, textAlign: 'center' },
+  line: { fontFamily: BrandFonts.regular, fontSize: 18, color: AGENT_COLORS.text, textAlign: 'center' },
   bar: { padding: 16, gap: 10, borderTopWidth: 1, borderTopColor: '#E7E7E9' },
 })
 

@@ -22,6 +22,7 @@ import { AGENT_STATUSES, AgentStatusChip } from '../components/AgentStatusChip'
 import MemoryAccessNotice from '../components/MemoryAccessNotice'
 import MemoryPicker, { CreateMemoryResult, PickerMemory } from '../components/MemoryPicker'
 import { NO_ROOM_FORMS, PROPOSED_COPY, SETTLED_ELSEWHERE } from '../proposedCopy'
+import { BrandFonts } from '../../../brand-tokens'
 
 jest.mock('@bifold/credo-tsp-adapter', () => ({}))
 
@@ -659,8 +660,8 @@ describe('AgentContactCard', () => {
     const card = tree.getByTestId(id('AgentContactCard'))
     expect(tree.getByText('10:42')).toBeTruthy()
     expect(tree.getByText('3')).toBeTruthy()
-    expect(StyleSheet.flatten(tree.getByText('Notes helper').props.style).fontFamily).toBe('SourceSans3-Bold')
-    expect(StyleSheet.flatten(tree.getByText('Done.').props.style).fontFamily).toBe('SourceSans3-Bold')
+    expect(StyleSheet.flatten(tree.getByText('Notes helper').props.style).fontFamily).toBe(BrandFonts.semiBold)
+    expect(StyleSheet.flatten(tree.getByText('Done.').props.style).fontFamily).toBe(BrandFonts.semiBold)
     expect(card.props.accessibilityLabel).toBe('Notes helper, Rooms.AgentBadge, Done., 10:42, MessagesList.Unread')
     tree.rerender(
       <BasicAppContext>
@@ -676,7 +677,7 @@ describe('AgentContactCard', () => {
     )
     expect(tree.getByText('10:42')).toBeTruthy()
     expect(tree.queryByText('0')).toBeNull()
-    expect(StyleSheet.flatten(tree.getByText('Notes helper').props.style).fontFamily).toBe('SourceSans3-Regular')
+    expect(StyleSheet.flatten(tree.getByText('Notes helper').props.style).fontFamily).toBe(BrandFonts.regular)
     expect(tree.getByTestId(id('AgentContactCard')).props.accessibilityLabel).toBe(
       'Notes helper, Rooms.AgentBadge, Done., 10:42'
     )
@@ -688,7 +689,7 @@ describe('AgentContactCard', () => {
     expect(tree.getByTestId(id('AgentContactCard')).props.accessibilityLabel).toBe(
       'Notes helper, Rooms.AgentBadge, ConnectedAgents.YourAgent'
     )
-    expect(StyleSheet.flatten(tree.getByText('Notes helper').props.style).fontFamily).toBe('SourceSans3-Regular')
+    expect(StyleSheet.flatten(tree.getByText('Notes helper').props.style).fontFamily).toBe(BrandFonts.regular)
     expect(tree.queryByText(/^(\d+|99\+)$/)).toBeNull()
   })
 })

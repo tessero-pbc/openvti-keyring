@@ -14,6 +14,7 @@ import type { HcpApproveState } from '../approveFlow'
 import { connectedForWords } from './approveRows'
 import HcpApproveView from './HcpApproveView'
 import { useHcpCopy } from './useHcpCopy'
+import { BrandFonts } from '../../../../brand-tokens'
 
 /** HCP's match number is four digits (`hcp/matchNumber.ts`), so the base number step draws four cells. */
 const HCP_NUMBER_CELLS = 4
@@ -28,7 +29,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   late: { flex: 1, justifyContent: 'center', padding: 24, gap: 18 },
-  lateText: { fontFamily: 'SourceSans3-Regular', fontSize: 18, lineHeight: 24, textAlign: 'center' },
+  lateText: { fontFamily: BrandFonts.regular, fontSize: 18, lineHeight: 24, textAlign: 'center' },
   body: { padding: 16, gap: 18 },
   bar: { padding: 16, borderTopWidth: 1, borderTopColor: '#E7E7E9' },
 })

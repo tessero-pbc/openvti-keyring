@@ -10,6 +10,7 @@ import ConnectNotice from '../../components/ConnectNotice'
 import type { HalfState } from '../rows'
 
 import { LinkedHalfLines } from './LinkedParts'
+import { BrandFonts } from '../../../../brand-tokens'
 
 const DONE_TEXT = '#1F4A1A'
 
@@ -20,14 +21,14 @@ const RAW = { interpolation: { escapeValue: false } }
 // full-width 52 pt buttons, "Revoke" filled in the danger red and "Keep" outlined in Tessero Keyring's purple.
 const styles = StyleSheet.create({
   sheet: { gap: 16, paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16 },
-  title: { fontFamily: 'SourceSans3-Bold', fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
-  body: { fontFamily: 'SourceSans3-Regular', fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
+  title: { fontFamily: BrandFonts.semiBold, fontSize: 22, lineHeight: 28, color: AGENT_COLORS.text },
+  body: { fontFamily: BrandFonts.regular, fontSize: 17, lineHeight: 24, color: AGENT_COLORS.text },
   buttons: { gap: 12 },
   button: { minHeight: 52, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   revoke: { backgroundColor: AGENT_COLORS.danger },
-  revokeText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: '#FFFFFF' },
+  revokeText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: '#FFFFFF' },
   keep: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: AGENT_COLORS.primary },
-  keepText: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.primary },
+  keepText: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.primary },
   // The green of HcpNoticeLine's "told" (canvas frame 55): both halves ended.
   done: {
     flexDirection: 'row',
@@ -40,7 +41,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EEF6EA',
     borderColor: '#7FB27A',
   },
-  doneText: { flex: 1, fontFamily: 'SourceSans3-Bold', fontSize: 17, lineHeight: 23, color: DONE_TEXT },
+  doneText: { flex: 1, fontFamily: BrandFonts.semiBold, fontSize: 17, lineHeight: 23, color: DONE_TEXT },
 })
 
 /** What one Revoke of both halves came to. */

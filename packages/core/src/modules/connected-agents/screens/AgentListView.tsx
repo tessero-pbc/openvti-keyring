@@ -23,6 +23,7 @@ import MemoryAccessNotice, { NoticeMemory } from '../components/MemoryAccessNoti
 import PairCommandRow from '../components/PairCommandRow'
 
 import AgentPrerequisiteView from './AgentPrerequisiteView'
+import { BrandFonts } from '../../../brand-tokens'
 
 /** One agent as the list draws it. The wiring maps the logic's AgentView onto this. */
 export type AgentRowData = {
@@ -140,8 +141,8 @@ const styles = StyleSheet.create({
   },
   cardEnded: { borderColor: '#B9B9C0' },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
-  name: { fontFamily: 'SourceSans3-Bold', fontSize: 18, color: AGENT_COLORS.text },
-  sub: { fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
+  name: { fontFamily: BrandFonts.semiBold, fontSize: 18, color: AGENT_COLORS.text },
+  sub: { fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.muted },
   warn: {
     flexDirection: 'row',
     gap: 8,
@@ -151,15 +152,15 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
   },
-  warnText: { flex: 1, fontFamily: 'SourceSans3-Regular', fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
+  warnText: { flex: 1, fontFamily: BrandFonts.regular, fontSize: 15, lineHeight: 20, color: AGENT_COLORS.warnText },
   actions: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   action: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  actionText: { fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.primary },
+  actionText: { fontFamily: BrandFonts.semiBold, fontSize: 17, color: AGENT_COLORS.primary },
   danger: { color: AGENT_COLORS.danger },
   running: { flexDirection: 'row', gap: 8 },
   off: { color: AGENT_COLORS.quietText },
   empty: {
-    fontFamily: 'SourceSans3-Regular',
+    fontFamily: BrandFonts.regular,
     fontSize: 17,
     lineHeight: 24,
     color: AGENT_COLORS.muted,
@@ -172,8 +173,8 @@ const styles = StyleSheet.create({
   removeAllPast: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   // The first-time tab (eb, 283.x): what an agent is, then the two steps, before any scanner.
   setup: { gap: 12, marginTop: 16 },
-  setupTitle: { fontFamily: 'SourceSans3-Bold', fontSize: 20, color: AGENT_COLORS.text },
-  setupBody: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
+  setupTitle: { fontFamily: BrandFonts.semiBold, fontSize: 20, color: AGENT_COLORS.text },
+  setupBody: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
   step: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   stepNumber: {
     width: 26,
@@ -183,12 +184,12 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     textAlign: 'center',
     lineHeight: 26,
-    fontFamily: 'SourceSans3-Bold',
+    fontFamily: BrandFonts.semiBold,
     fontSize: 15,
     overflow: 'hidden',
   },
   stepText: { flex: 1, gap: 4 },
-  stepLine: { fontFamily: 'SourceSans3-Regular', fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
+  stepLine: { fontFamily: BrandFonts.regular, fontSize: 16, lineHeight: 22, color: AGENT_COLORS.text },
 })
 
 /**
