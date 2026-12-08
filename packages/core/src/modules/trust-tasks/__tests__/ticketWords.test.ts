@@ -22,20 +22,20 @@ describe('a ticket the app refuses', () => {
   beforeEach(() => communityTarget.clear())
 
   it("another community's: names both, and says using it would show you to them", () => {
-    communityTarget.publishedName(ours, 'Tessero Keyring Lab Community')
+    communityTarget.publishedName(ours, 'Keyring Lab Community')
     const words = ticketRefusalWords(new VettingTicketError('otherCommunity', theirs), ours, t)
     // Theirs published no name: "another community", never its host (IN-26).
     expect(words).toBe(
-      "This ticket is for vetting in another community, not Tessero Keyring Lab Community. Using it would show your identity to another community, so Tessero Keyring won't send it."
+      "This ticket is for vetting in another community, not Keyring Lab Community. Using it would show your identity to another community, so Tessero Keyring won't send it."
     )
     expect(words).not.toMatch(/did:|vtc\.theirs\.example/)
   })
 
   it("another community's that published its name: named", () => {
-    communityTarget.publishedName(ours, 'Tessero Keyring Lab Community')
+    communityTarget.publishedName(ours, 'Keyring Lab Community')
     communityTarget.publishedName(theirs, 'Their Club')
     expect(ticketRefusalWords(new VettingTicketError('otherCommunity', theirs), ours, t)).toBe(
-      "This ticket is for vetting in Their Club, not Tessero Keyring Lab Community. Using it would show your identity to Their Club, so Tessero Keyring won't send it."
+      "This ticket is for vetting in Their Club, not Keyring Lab Community. Using it would show your identity to Their Club, so Tessero Keyring won't send it."
     )
   })
 

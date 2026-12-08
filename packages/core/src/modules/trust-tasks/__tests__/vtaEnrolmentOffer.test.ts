@@ -17,7 +17,7 @@ const offer: EnrolmentOffer = {
   v: 1,
   t: 'vta-enrol',
   vta: 'did:webvh:QmExample:keyring-vti-alice.ngrok.app',
-  label: 'Tessero Keyring lab agent (alice)',
+  label: 'Keyring lab agent (alice)',
   url: 'http://localhost:8190/api/offers/AAAAAAAAAAAAAAAAAAAAAA',
   n: 'AAAAAAAAAAAAAAAAAAAAAA',
   exp: 2_000_000_000,

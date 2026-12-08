@@ -1526,7 +1526,7 @@ async function ensurePage() {
       ...pnmHomeEnv,
       VTA_SLUG,
       ENROL_VTA_DID: runnerVtaDid(),
-      ENROL_LABEL: `Tessero Keyring lab runner (${VTA_SLUG})`,
+      ENROL_LABEL: `Keyring lab runner (${VTA_SLUG})`,
     },
     stdio: ["ignore", "inherit", "inherit"],
   });

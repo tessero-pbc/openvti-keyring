@@ -37,7 +37,7 @@ only Node ≥ 20 and the repo's `qrcode` package (resolved from the repo root
 | `ENROL_PORT` | `8190` |
 | `ENROL_PUBLIC_URL` | `http://localhost:${ENROL_PORT}` — base of every offer `url`, so it must be what the **phone** can reach |
 | `ENROL_VTA_DID` | `ALICE_VTA_DID` from `$STACK_DIR/stack.env` (`STACK_DIR` default `$HOME/vti-stack`) |
-| `ENROL_LABEL` | `Tessero Keyring lab agent (alice)` |
+| `ENROL_LABEL` | `Keyring lab agent (alice)` |
 | `OFFER_TTL` | `300` seconds |
 | `PNM_BIN` | `$HOME/Documents/vti-main/target/debug/pnm` |
 | `PNM_HOME` | `$HOME/vti-stack/pnm-alice` (an existing admin of the VTA) |

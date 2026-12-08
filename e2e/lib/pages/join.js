@@ -228,7 +228,7 @@ export const join = {
    *
    * With `retryNoAnswer`, "Your agent didn't answer. Tap Continue to try
    * again" gets Continue once, as the screen asks, and never a second time
-   * (277.3's Tessero Keyring Lab 0.17 signin-ios: an agent that answered on and off).
+   * (277.3's Keyring Lab 0.17 signin-ios: an agent that answered on and off).
    * The retry is said on a `RETRY join <time> — <the error>` line, which the
    * leg forwards with its agent and counts (lib.sh take_rows, leg_end), and the
    * value's `retry` ({ at, error }, else null) lets the row say it passed only

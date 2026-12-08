@@ -142,7 +142,7 @@ describe('PairCommandRow', () => {
       'https://github.com/tessero-pbc/openvti-keyring/blob/main/docs/AGENT_CONNECT_GETTING_STARTED.md'
     )
     expect(GETTING_STARTED_URL).toMatch(
-      /^https:\/\/github\.com\/berkmancenter\/openvti-keyring\/blob\/.+\/docs\/AGENT_CONNECT_GETTING_STARTED\.md$/
+      /^https:\/\/github\.com\/tessero-pbc\/openvti-keyring\/blob\/.+\/docs\/AGENT_CONNECT_GETTING_STARTED\.md$/
     )
   })
 

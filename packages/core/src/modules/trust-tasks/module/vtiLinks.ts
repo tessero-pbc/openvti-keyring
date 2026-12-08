@@ -168,12 +168,12 @@ const TRIGGER_NAMES = ['_from', '_id', '_exp', '_type']
 
 /**
  * Whether `text` is a trigger link: an `https` (or `http`, or Tessero Keyring's own
- * `keyring:`) URL whose fragment carries one of the reserved names. Only the
+ * `tessero:`) URL whose fragment carries one of the reserved names. Only the
  * fragment is read, as a trigger is never in the query. Nothing is checked
  * beyond that: it is enough to know the code is one Tessero Keyring can't use yet.
  */
 export function isTriggerLink(text: string): boolean {
-  if (!/^(https?|keyring):\/\//i.test(text)) return false
+  if (!/^(https?|tessero):\/\//i.test(text)) return false
   const hash = text.indexOf('#')
   if (hash < 0) return false
   const names = new URLSearchParams(text.slice(hash + 1))

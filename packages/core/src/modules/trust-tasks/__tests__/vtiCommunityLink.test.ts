@@ -24,8 +24,8 @@ describe('the community link', () => {
 
   it('round-trips, with and without a name', () => {
     expect(parseCommunityLink(buildCommunityLink({ communityDid: community }))).toEqual({ communityDid: community })
-    const named = buildCommunityLink({ communityDid: community, name: 'Tessero Keyring Lab & Friends' })
-    expect(parseCommunityLink(named)).toEqual({ communityDid: community, name: 'Tessero Keyring Lab & Friends' })
+    const named = buildCommunityLink({ communityDid: community, name: 'Keyring Lab & Friends' })
+    expect(parseCommunityLink(named)).toEqual({ communityDid: community, name: 'Keyring Lab & Friends' })
     expect(keyringAgentLinkKind(named)).toBe('community')
   })
 
@@ -91,7 +91,7 @@ describe('the community link', () => {
   it("the community's published name survives a launch, wherever the community is named by its DID", async () => {
     communityTarget.clear()
     communityTarget.set({ communityDid: community, name: 'keyring-test' })
-    communityTarget.publishedName(community, 'Tessero Keyring Lab Community')
+    communityTarget.publishedName(community, 'Keyring Lab Community')
     communityTarget.choose(community)
     // A new launch: nothing in memory — not even the published names — only what was kept.
     const target = communityTarget as unknown as { viewing?: unknown; chosen?: unknown; published: Map<string, string> }
@@ -99,8 +99,8 @@ describe('the community link', () => {
     target.chosen = undefined
     target.published.clear()
     await communityTarget.restore()
-    expect(communityTarget.publishedNameOf(community)).toBe('Tessero Keyring Lab Community')
-    expect(communityLabelOf(community, ((key: string) => key) as never)).toBe('Tessero Keyring Lab Community')
+    expect(communityTarget.publishedNameOf(community)).toBe('Keyring Lab Community')
+    expect(communityLabelOf(community, ((key: string) => key) as never)).toBe('Keyring Lab Community')
   })
 
   it("a link's name, kept, is still only a claim after a launch", async () => {

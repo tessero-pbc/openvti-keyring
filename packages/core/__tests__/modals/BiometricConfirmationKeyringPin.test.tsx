@@ -39,7 +39,7 @@ function sheet(opts: {
   mockUseBiometricConfirmation.mockReturnValue({
     ...ctx,
     pendingRequest: {
-      counterpartyName: 'Tessero Keyring Lab Community',
+      counterpartyName: 'Keyring Lab Community',
       connectionId: 'join',
       timestamp: '2026-11-04T12:00:00.000Z',
       skipNativeBiometric: opts.skipNativeBiometric ?? false,

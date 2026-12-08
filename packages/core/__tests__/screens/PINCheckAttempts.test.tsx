@@ -172,7 +172,7 @@ describe('an open confirmation ends when the app locks', () => {
     )
     let answer: { status: string } | undefined
     await act(async () => {
-      void requestBiometricConfirmationUI('Tessero Keyring Lab Community', 'join', false, 'keyringPin').then(
+      void requestBiometricConfirmationUI('Keyring Lab Community', 'join', false, 'keyringPin').then(
         (r) => (answer = r)
       )
     })

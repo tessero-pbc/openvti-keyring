@@ -90,10 +90,10 @@ describe('the words a person reads', () => {
   const t = i18n.t.bind(i18n)
 
   it('names the community by its published name, never by its DID', () => {
-    communityTarget.publishedName(COMMUNITY, 'Tessero Keyring Test Community')
+    communityTarget.publishedName(COMMUNITY, 'Keyring Test Community')
     const words = refusedCardWords('proof', COMMUNITY, t)
     expect(words).toBe(
-      "A card from Tessero Keyring Test Community didn't check out, so Tessero Keyring didn't keep it. Ask the community to send it again."
+      "A card from Keyring Test Community didn't check out, so Tessero Keyring didn't keep it. Ask the community to send it again."
     )
     expect(words).not.toMatch(/did:|vtc\.example/)
   })

@@ -453,7 +453,7 @@ describe('Join, at manifest 0.3', () => {
     const openedByLink = async (state: unknown) => {
       mockReadJoinState.mockImplementation(async () => state)
       mockJoinAsks.mockReturnValue(vettingCommunity)
-      communityTarget.set({ communityDid: community, name: 'Tessero Keyring Lab Community' })
+      communityTarget.set({ communityDid: community, name: 'Keyring Lab Community' })
       const tree = render(
         <BasicAppContext>
           <VtiJoin config={config} />

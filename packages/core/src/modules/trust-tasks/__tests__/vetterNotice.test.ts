@@ -94,9 +94,9 @@ describe('the words', () => {
   const t = i18n.t.bind(i18n)
 
   it('name the community by the name it published, and say where the desk is', () => {
-    communityTarget.publishedName(COMMUNITY, 'Tessero Keyring Lab Community')
+    communityTarget.publishedName(COMMUNITY, 'Keyring Lab Community')
     expect(vetterGrantedWords(COMMUNITY, t)).toEqual({
-      title: 'You can now vet people for Tessero Keyring Lab Community.',
+      title: 'You can now vet people for Keyring Lab Community.',
       hint: 'Open the vetting desk from Your agent.',
     })
   })

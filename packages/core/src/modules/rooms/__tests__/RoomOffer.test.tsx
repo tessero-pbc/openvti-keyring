@@ -96,7 +96,7 @@ describe('RoomOffer', () => {
       undefined,
       'Community.UnnamedRef',
     ],
-    ['a named community is its name (control)', 'Tessero Keyring Lab', 'Tessero Keyring Lab'],
+    ['a named community is its name (control)', 'Keyring Lab', 'Keyring Lab'],
   ])('Join confirms with the community: %s', async (_, communityName, said) => {
     mockService = sample()
     const service = mockService

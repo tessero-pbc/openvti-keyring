@@ -27,7 +27,7 @@ export function directoryStatusText(t: TFunction, status: OperationStatus, commu
 export const directoryRetryable = (status: OperationStatus): boolean =>
   status.reason === 'communityUnreachable' || status.reason === 'keysNotHeld'
 
-/** Who sees a value, in the existing disclosure words ("all members of Tessero Keyring Lab"). */
+/** Who sees a value, in the existing disclosure words ("all members of Keyring Lab"). */
 export function audienceText(t: TFunction, audience: DirectoryAudience, community: string): string {
   return t(`Directory.Audience.${audience}`, { community, interpolation: { escapeValue: false } }) as string
 }
