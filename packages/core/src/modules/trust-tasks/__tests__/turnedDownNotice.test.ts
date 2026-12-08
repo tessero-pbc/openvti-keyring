@@ -143,7 +143,9 @@ describe('the words', () => {
     expect(turnedDownWords(COMMUNITY, 'Not this season', t)).toBe(
       'Your request was turned down by Tessero Keyring Lab Community. The reason given: Not this season'
     )
-    expect(turnedDownWords(COMMUNITY, undefined, t)).toBe('Your request was turned down by Tessero Keyring Lab Community.')
+    expect(turnedDownWords(COMMUNITY, undefined, t)).toBe(
+      'Your request was turned down by Tessero Keyring Lab Community.'
+    )
   })
 
   it('never by its DID or host when no name is known', () => {
