@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Vectors for D63's pairing: the three signed messages, the naming fingerprint, and the link's mediator registry.
 
-docs/plans/agent-connect-plan/2026-12-01-bam-4.md, findings 2, 3, 6 and 8, and 2026-12-02-bam-5.md, R1 to R11. Tessero Keyring
+docs/plans/agent-connect-plan/2026-12-01-bam-4.md, findings 2, 3, 6 and 8, and 2026-12-02-bam-5.md, R1 to R11. Keyring
 publishes these files in packages/core/src/modules/connected-agents/vectors/, and the plugin copies them unchanged
 into its tests/fixtures/agent-connect/, as it did introduction.json.
 
 TEST KEYS ONLY. Every key below comes from a fixed, public seed, so anyone can sign with it. Never use one outside a test.
 
 Independent of both implementations, as control_message_vectors.py is: its Ed25519 (RFC 8032's reference code), JCS
-and base58btc are reused from there, and no library Tessero Keyring or the plugin uses is imported. Deterministic: running it
+and base58btc are reused from there, and no library Keyring or the plugin uses is imported. Deterministic: running it
 again writes the same files.
 
     python3 scripts/agent-connect/pairing_vectors.py --messages > \\
@@ -353,7 +353,7 @@ def main_mediators():
             {"_m": "wm", "outcome": "host", "host": MEDIATOR_HOST},
             {"_m": MEDIATOR_HOST, "outcome": "host", "host": MEDIATOR_HOST},
             {"_m": "zz", "outcome": "unknownId",
-             "shown": "This code uses a mediator your Tessero Keyring doesn't know. Update Tessero Keyring."},
+             "shown": "This code uses a mediator your Keyring doesn't know. Update Keyring."},
             {"_m": "Mailbox.example.org", "outcome": "malformed", "shown": "This code can't be read."},
             {"_m": "mailbox.example.org:443", "outcome": "malformed", "shown": "This code can't be read."},
             {"_m": "mailbox.example.org/inbox", "outcome": "malformed", "shown": "This code can't be read."},
