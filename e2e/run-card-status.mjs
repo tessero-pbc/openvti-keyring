@@ -113,7 +113,7 @@ async function main() {
   const BID = process.env.E2E_APP_ID || "network.tessero.openvti.keyring";
   const UDID = process.env.UDID;
   const C_DID = process.env.C_DID;
-  const C_NAME = process.env.C_NAME || "Tessero Keyring Lab Community";
+  const C_NAME = process.env.C_NAME || "Keyring Lab Community";
   const OBSERVE_MS = Number(process.env.OBSERVE_MS || 180000);
   const strict = process.env.CARD_STATUS_STRICT === "1";
   const host = statusHostOf(process.env.C_REST, process.env.STATUS_LIST_HOST);

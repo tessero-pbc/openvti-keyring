@@ -96,19 +96,19 @@ test("a community label that is, or holds, the DID reads as a DID", () => {
   assert.equal(readsAsDid(DID, DID), true);
   assert.equal(readsAsDid("  did:webvh:Qm…:test-vtc", DID), true);
   assert.equal(readsAsDid(`Community ${DID}`, DID), true);
-  assert.equal(readsAsDid("Tessero Keyring Lab Community", DID), false);
+  assert.equal(readsAsDid("Keyring Lab Community", DID), false);
   assert.equal(readsAsDid("test-vtc (no name published yet)", DID), false);
 });
 
 test("labelForm says which form the label took", () => {
-  assert.equal(labelForm("Tessero Keyring Lab Community", "Tessero Keyring Lab Community"), "its name");
-  assert.equal(labelForm("test-vtc (no name published yet)", "Tessero Keyring Lab Community"), "its handle, unnamed");
-  assert.equal(labelForm("Something else", "Tessero Keyring Lab Community"), "other words");
+  assert.equal(labelForm("Keyring Lab Community", "Keyring Lab Community"), "its name");
+  assert.equal(labelForm("test-vtc (no name published yet)", "Keyring Lab Community"), "its handle, unnamed");
+  assert.equal(labelForm("Something else", "Keyring Lab Community"), "other words");
   assert.equal(labelForm("", "x"), "empty");
   // An unjoined sender with no name on record is shown by its address (bifold #848), which is not its DID either.
-  assert.equal(labelForm("webvh.example.org:8443/test-vtc", "Tessero Keyring Lab Community", DID), "its address");
+  assert.equal(labelForm("webvh.example.org:8443/test-vtc", "Keyring Lab Community", DID), "its address");
   assert.equal(readsAsDid("webvh.example.org:8443/test-vtc", DID), false);
-  assert.equal(labelForm("webvh.example.org:8443/test-vtc", "Tessero Keyring Lab Community"), "other words");
+  assert.equal(labelForm("webvh.example.org:8443/test-vtc", "Keyring Lab Community"), "other words");
   assert.equal(addressOf("did:web:example.org:people:alice"), "example.org/people/alice");
   assert.equal(addressOf("did:key:z6Mk"), undefined);
 });
@@ -135,8 +135,8 @@ test("noticeIn finds the notice's words or a testID naming it, and nothing on an
   assert.match(noticeIn(android("Couldn’t check the status of your card")), /status/);
   assert.match(noticeIn(android("Its status could not be checked right now")), /could not be checked/);
   assert.equal(noticeIn(`<XCUIElementTypeOther name="com.ariesbifold:id/CardStatusUnreadable" label=""/>`), "testID CardStatusUnreadable");
-  assert.equal(noticeIn(android("You're a member of Tessero Keyring Lab Community.")), "");
-  assert.equal(noticeIn(android("Waiting for Tessero Keyring Lab Community to answer")), "");
+  assert.equal(noticeIn(android("You're a member of Keyring Lab Community.")), "");
+  assert.equal(noticeIn(android("Waiting for Keyring Lab Community to answer")), "");
   // "couldn't check" about something else, with no status in reach, is not the notice.
   assert.equal(noticeIn(android("We couldn't check for updates")), "");
   assert.equal(noticeIn(undefined), "");

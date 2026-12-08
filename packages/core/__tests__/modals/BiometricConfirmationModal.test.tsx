@@ -46,7 +46,7 @@ describe('BiometricConfirmationModal', () => {
     mockUseBiometricConfirmation.mockReturnValue({
       ...baseContextValue,
       pendingRequest: {
-        counterpartyName: 'Tessero Keyring Lab Community',
+        counterpartyName: 'Keyring Lab Community',
         connectionId: 'vetting',
         timestamp: '2026-09-23T12:00:00.000Z',
         skipNativeBiometric: false,

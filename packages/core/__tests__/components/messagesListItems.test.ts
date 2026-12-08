@@ -22,8 +22,8 @@ const LAB = 'did:webvh:lab'
 const VTC = 'did:webvh:vtc'
 const people = [person('contact:sam', 'Sam Okafor', '09:41'), person('contact:ana', 'Ana Ribeiro', '08:00')]
 const rooms = [
-  room('r-open', 'Tessero Keyring lab open', LAB, 'Tessero Keyring Lab', '08:30'),
-  room('r-plan', 'Planning', LAB, 'Tessero Keyring Lab', '09:52'),
+  room('r-open', 'Keyring lab open', LAB, 'Keyring Lab', '08:30'),
+  room('r-plan', 'Planning', LAB, 'Keyring Lab', '09:52'),
   room('r-desk', 'Welcome desk', VTC, 'Test VTC', '07:00'),
   room('r-new', 'Fresh room', VTC, 'Test VTC'),
 ]
@@ -67,8 +67,8 @@ describe('communityChips', () => {
   })
 
   test("a community's name is taken from any of its rooms that knows it", () => {
-    const chips = communityChips([room('a', 'A', LAB), room('b', 'B', LAB, 'Tessero Keyring Lab')])
-    expect(chips).toEqual([{ communityDid: LAB, communityName: 'Tessero Keyring Lab' }])
+    const chips = communityChips([room('a', 'A', LAB), room('b', 'B', LAB, 'Keyring Lab')])
+    expect(chips).toEqual([{ communityDid: LAB, communityName: 'Keyring Lab' }])
   })
 
   test('no rooms, no community chips', () => {
@@ -107,7 +107,7 @@ describe('searchItems', () => {
     expect(keys(searchItems(items, name, 'ana'))).toEqual(['contact:ana'])
   })
 
-  test('every word must appear: "lab plan" finds Planning in Tessero Keyring Lab only', () => {
+  test('every word must appear: "lab plan" finds Planning in Keyring Lab only', () => {
     expect(keys(searchItems(items, name, 'lab plan'))).toEqual(['room:r-plan'])
   })
 

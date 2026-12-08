@@ -151,7 +151,7 @@ describe('mapCredentialTypeToCard', () => {
   test("gives a W3C card without a logo its issuer's name for the tile letter, as AnonCreds cards get", async () => {
     mockGetCredentialForDisplay.mockReturnValue({
       id: 'credential-id',
-      display: { issuer: { name: 'Tessero Keyring Lab Community' }, name: 'Member of Tessero Keyring Lab Community' },
+      display: { issuer: { name: 'Keyring Lab Community' }, name: 'Member of Keyring Lab Community' },
       metadata: { type: 'MembershipCredential' },
       credentialSubject: {},
     })
@@ -162,6 +162,6 @@ describe('mapCredentialTypeToCard', () => {
       unknownIssuerName: 'Unknown Contact',
       brandingOverlay: { brandingOverlay: {}, bundle: {} } as any,
     })
-    expect(result?.branding.logoText).toBe('Tessero Keyring Lab Community')
+    expect(result?.branding.logoText).toBe('Keyring Lab Community')
   })
 })

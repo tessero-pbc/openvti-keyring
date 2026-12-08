@@ -78,11 +78,11 @@ const post = (key: string, body: string, author: { did: string }): Note => ({
 const service = (extra: Note[] = [], tier: 'open' | 'attributed' = 'open') => {
   const room: RoomRecord = {
     roomId: 'did:webvh:r:one',
-    name: toInertText('Tessero Keyring lab open'),
+    name: toInertText('Keyring lab open'),
     nameFrom: 'community',
     source: 'community',
     communityDid: 'did:webvh:lab',
-    communityName: toInertText('Tessero Keyring Lab'),
+    communityName: toInertText('Keyring Lab'),
     tier,
     verbs: ['read', 'write'],
     validUntil: '2027-01-26T00:00:00Z',
@@ -147,13 +147,13 @@ describe("a room's header", () => {
   test('its name in the bar, its community and its kind under it, and no card below; who the member is, not said here', async () => {
     const tree = await show()
     const bar = drawBar()
-    expect(bar.getByTestId(id('RoomBarName'))).toHaveTextContent('Tessero Keyring lab open')
-    expect(bar.getByTestId(id('RoomBarWhere'))).toHaveTextContent('Tessero Keyring Lab · Rooms.TierOpen')
+    expect(bar.getByTestId(id('RoomBarName'))).toHaveTextContent('Keyring lab open')
+    expect(bar.getByTestId(id('RoomBarWhere'))).toHaveTextContent('Keyring Lab · Rooms.TierOpen')
     // Until when is in the details, not here.
     expect(bar.queryByText(/RoomInUntil|Rooms\.Until/)).toBeNull()
     expect(tree.queryByTestId(id('RoomHeader'))).toBeNull()
     expect(tree.queryByTestId(id('RoomActingAs'))).toBeNull()
-    expect(initialsOf('Tessero Keyring lab open')).toBe('KL')
+    expect(initialsOf('Keyring lab open')).toBe('KL')
     expect(initialsOf('  ')).toBe('?')
   })
 })

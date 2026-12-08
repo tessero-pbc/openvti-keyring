@@ -451,7 +451,7 @@ try {
       let steadySince = 0;
       for (const until = Date.now() + 20000; Date.now() < until; await sleep(200)) {
         const empty = (await existsTestId(d, "NoCredentials", 100).catch(() => false)) || (await existsTestId(d, "AddFirstCredential", 100).catch(() => false));
-        const card = await d.$(walletCardSelector("Tessero Keyring Lab Community")).isExisting().catch(() => false);
+        const card = await d.$(walletCardSelector("Keyring Lab Community")).isExisting().catch(() => false);
         if (empty) emptySeen = true;
         if (card && !empty) {
           steadySince ||= Date.now();
@@ -470,7 +470,7 @@ try {
       log(`R7: Wallet open; first-visit tour was up: ${tour}`);
       // The card by its name line (a pass's title, or an older build's CredentialName), not by any text naming C: the first text match can be
       // something else on the page (236 gate, 05:27Z: the run ended on Wallet behind "Add credentials").
-      const cardEl = await d.$(walletCardSelector("Tessero Keyring Lab Community"));
+      const cardEl = await d.$(walletCardSelector("Keyring Lab Community"));
       if (!(await cardEl.isExisting().catch(() => false))) {
         await dumpSource(d, "agents-r7-wallet").catch(() => undefined);
         throw new Error("R7: no Wallet card for C (R2 makes A a member first)");
@@ -723,7 +723,7 @@ try {
       await tapTestId(d, "Wallet", 10000).catch(() => undefined);
       await sleep(3000);
       const texts = [];
-      for (const el of await d.$$('//*[contains(@text,"Tessero Keyring Lab Community") or contains(@content-desc,"Tessero Keyring Lab Community")]')) {
+      for (const el of await d.$$('//*[contains(@text,"Keyring Lab Community") or contains(@content-desc,"Keyring Lab Community")]')) {
         texts.push(String((await el.getAttribute("text").catch(() => "")) || (await el.getAttribute("content-desc").catch(() => ""))));
       }
       await shot(d, "agents-r6-wallet");

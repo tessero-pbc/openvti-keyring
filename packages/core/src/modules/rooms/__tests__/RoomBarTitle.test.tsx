@@ -27,7 +27,7 @@ const room = (over: Partial<RoomSummary> = {}): RoomSummary =>
     roomId: 'r1',
     name: toInertText('Lab open'),
     nameFrom: 'name',
-    communityName: toInertText('Tessero Keyring Lab 0.17'),
+    communityName: toInertText('Keyring Lab 0.17'),
     tier: 'open',
     ...over,
   }) as RoomSummary
@@ -45,12 +45,12 @@ describe("a room's title in the bar", () => {
   test('says the name, then the community and the kind of room', () => {
     const tree = draw()
     expect(tree.getByTestId(id('RoomBarName'))).toHaveTextContent('Lab open')
-    expect(tree.getByTestId(id('RoomBarWhere'))).toHaveTextContent('Tessero Keyring Lab 0.17 · Rooms.TierOpen')
+    expect(tree.getByTestId(id('RoomBarWhere'))).toHaveTextContent('Keyring Lab 0.17 · Rooms.TierOpen')
   })
 
   test.each([
     ['no community known', { communityName: undefined }, 'Rooms.TierOpen'],
-    ['a kind not known', { tier: 'unknown' as const }, 'Tessero Keyring Lab 0.17'],
+    ['a kind not known', { tier: 'unknown' as const }, 'Keyring Lab 0.17'],
   ])('%s: the line says the other alone, with no stray dot', (_, over, line) => {
     expect(draw({ room: room(over) }).getByTestId(id('RoomBarWhere'))).toHaveTextContent(line)
     // Exactly: no dot before or after it.
@@ -73,7 +73,7 @@ describe("a room's title in the bar", () => {
   test('is spoken as the name, the community and the kind, as a button that opens the details', () => {
     const { accessibilityRole, accessibilityLabel, accessibilityHint } = draw().getByTestId(id('RoomDetailsOpen')).props
     expect(accessibilityRole).toBe('button')
-    expect(accessibilityLabel).toBe('Lab open, Tessero Keyring Lab 0.17, Rooms.TierOpen')
+    expect(accessibilityLabel).toBe('Lab open, Keyring Lab 0.17, Rooms.TierOpen')
     expect(accessibilityHint).toBe('Rooms.DetailsHint')
   })
 

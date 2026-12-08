@@ -105,7 +105,7 @@ export type TriggerConfig = {
   /** Allowance for the phone's clock, in seconds. */
   skew?: number
   maxLinkLength?: number
-  /** Schemes besides https that are this wallet's own (`keyring`). */
+  /** Schemes besides https that are this wallet's own (`tessero`). */
   aliasSchemes?: string[]
   flows?: TriggerFlow[]
 }
@@ -211,13 +211,13 @@ export function utf8ByteLength(text: string): number {
 /**
  * What Tessero Keyring reads. Sign-in is the one flow it carries through; an agent
  * claim is known, so it is read and then answered `update` rather than
- * "can't be used". `keyring:` is the app's own scheme, which `isTriggerLink`
+ * "can't be used". `tessero:` is the app's own scheme, which `isTriggerLink`
  * already claims.
  */
 export const KEYRING_TRIGGER_CONFIG: TriggerConfig = {
   skew: 60,
   maxLinkLength: 1536,
-  aliasSchemes: ['keyring'],
+  aliasSchemes: ['tessero'],
   flows: [
     {
       flow: 'sign-in',

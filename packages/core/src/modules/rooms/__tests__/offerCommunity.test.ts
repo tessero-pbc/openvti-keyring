@@ -36,11 +36,11 @@ describe('offerCommunity', () => {
 
   test('standing alone (the offers row, the biometric prompt) it says the community has published no name', () => {
     expect(offerCommunityAlone(offer(), t as never)).toBe('community-a-vtc (no name published yet)')
-    expect(offerCommunityAlone(offer('Tessero Keyring Lab'), t as never)).toBe('Tessero Keyring Lab')
+    expect(offerCommunityAlone(offer('Keyring Lab'), t as never)).toBe('Keyring Lab')
   })
 
   test('the name the offer came with, when it has one (control)', () => {
-    expect(offerCommunity(offer('Tessero Keyring Lab'), t as never)).toBe('Tessero Keyring Lab')
+    expect(offerCommunity(offer('Keyring Lab'), t as never)).toBe('Keyring Lab')
   })
 
   test('the notice names it the same way: "You\'ve been offered a room in community-a-vtc."', () => {
