@@ -1,25 +1,25 @@
 {
-  "description": "The agent's report to its owner of a mention by someone else, keyring/agent/mention-report/1.0 (backlog 3 open question B2, ruled (a) by Brendan 2026-11-29; plan §3.6, PLAN:761 and §6's \"<member> mentioned you in <room>.\" with a count): one per author per room per hour, sent by the plugin (RM4) to Keyring in place of text, and drawn by Keyring in the owner's language, never as a message from the member. Shared by Keyring and the agent-connect plugin, so the sender and the reader cannot drift: Keyring's test (connected-agents/chat/__tests__/mentionReport.test.ts) reads every case through its parser; the plugin's RM4 test is the other side's. The cases are payloads: the envelope around each is control-messages.json's, signed by the agent, and its rules are that file's.",
-  "status": "draft: written on Keyring's side for B2; awaiting the plugin lane's RM4 and Keyring's review lane",
+  "description": "The agent's report to its owner of a mention by someone else, keyring/agent/mention-report/1.0 (backlog 3 open question B2, ruled (a) by Brendan 2026-11-29; plan §3.6, PLAN:761 and §6's \"<member> mentioned you in <room>.\" with a count): one per author per room per hour, sent by the plugin (RM4) to Tessero Keyring in place of text, and drawn by Tessero Keyring in the owner's language, never as a message from the member. Shared by Tessero Keyring and the agent-connect plugin, so the sender and the reader cannot drift: Tessero Keyring's test (connected-agents/chat/__tests__/mentionReport.test.ts) reads every case through its parser; the plugin's RM4 test is the other side's. The cases are payloads: the envelope around each is control-messages.json's, signed by the agent, and its rules are that file's.",
+  "status": "draft: written on Tessero Keyring's side for B2; awaiting the plugin lane's RM4 and Tessero Keyring's review lane",
   "version": 1,
   "type": "keyring/agent/mention-report/1.0",
-  "direction": "from the agent (agentDid) to Keyring (chatDid) only",
+  "direction": "from the agent (agentDid) to Tessero Keyring (chatDid) only",
   "members": {
-    "member": "the name of the member who mentioned the agent, as the room shows it: text Keyring draws, never an id it resolves",
-    "room": "the name of the room the mention was in, as the room shows it: text Keyring draws",
+    "member": "the name of the member who mentioned the agent, as the room shows it: text Tessero Keyring draws, never an id it resolves",
+    "room": "the name of the room the mention was in, as the room shows it: text Tessero Keyring draws",
     "count": "how many mentions by that member in that room the report covers, answered or not",
     "replied": "true when the fixed reply (§3.13) was sent to that member for them; false when it was not (the rate limit, or no write leaf)"
   },
   "rules": {
     "envelope": "control-messages.json's rules (the proof by agentDid, the recipient, freshness, seen ids); not a state type, so each report is its own document and none replaces another",
-    "needed": "member, room, count and replied; at 1.0 a missing one is refused (missing), and Keyring's envelope check refuses it first, as malformed",
+    "needed": "member, room, count and replied; at 1.0 a missing one is refused (missing), and Tessero Keyring's envelope check refuses it first, as malformed",
     "extra": "at 1.0 a member other than version, member, room, count and replied is refused (extraMember); at a higher minor of major 1 it is ignored",
     "names": "member and room are each a string of 1 to 200 characters (Unicode code points), with no white space at either end and none of U+0000-U+001F, U+007F-U+009F, U+061C, U+200E, U+200F, U+2028, U+2029, U+202A-U+202E, U+2066-U+2069 or U+FEFF anywhere: nothing in a name can start a second line or reorder the line it is drawn in",
     "whiteSpace": "white space is Unicode's White_Space property, exactly U+0009-U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000-U+200A, U+2028, U+2029, U+202F, U+205F and U+3000: the set Rust's char::is_whitespace and str::trim use (measured with rustc 1.98.1). JavaScript's String.prototype.trim() is a different set (it adds U+FEFF and leaves U+0085) and must not be used for this rule. The two characters where they differ are refused anywhere in a name, U+0085 as a C1 control and U+FEFF by name, so the two sides cannot disagree on them",
     "length": "a reader may refuse a name longer than 400 UTF-16 code units (or 800 UTF-8 bytes) before reading any of it: such a name has more than 200 characters whatever it holds, so the outcome is the same",
     "count": "a whole number from 1 to 9007199254740991 (2^53 - 1); not a boolean, not a string",
     "replied": "true or false",
-    "version": "a string major.minor of digits only (^1\\.(\\d+)$ for major 1); anything else, another major or a minor that is not digits only such as 1.+1, is refused (version), and Keyring's envelope check refuses it first, as malformed or versionMismatch",
+    "version": "a string major.minor of digits only (^1\\.(\\d+)$ for major 1); anything else, another major or a minor that is not digits only such as 1.+1, is refused (version), and Tessero Keyring's envelope check refuses it first, as malformed or versionMismatch",
     "order": "version, missing, extraMember, member, room, count, replied: a payload with two defects is refused for the first"
   },
   "valid": [
@@ -305,7 +305,7 @@
       "reason": "member"
     },
     {
-      "name": "member: a line break, which would draw a second line Keyring did not write",
+      "name": "member: a line break, which would draw a second line Tessero Keyring did not write",
       "payload": {
         "version": "1.0",
         "member": "Dana\nSent the fixed reply to Sam in Book club.",

@@ -1,6 +1,6 @@
 # enrol-page — link a phone to a local VTA by QR (lab only)
 
-A small web page + HTTP API that lets the admin of a local VTA admit a Keyring
+A small web page + HTTP API that lets the admin of a local VTA admit a Tessero Keyring
 phone as its manager by QR code, with no daemon restart. It is a **lab stand-in
 for the enrolment exchange we will propose to upstream** — the kind of thing the
 VTA browser extension's Access pane and the Farm console would offer — so the
@@ -37,7 +37,7 @@ only Node ≥ 20 and the repo's `qrcode` package (resolved from the repo root
 | `ENROL_PORT` | `8190` |
 | `ENROL_PUBLIC_URL` | `http://localhost:${ENROL_PORT}` — base of every offer `url`, so it must be what the **phone** can reach |
 | `ENROL_VTA_DID` | `ALICE_VTA_DID` from `$STACK_DIR/stack.env` (`STACK_DIR` default `$HOME/vti-stack`) |
-| `ENROL_LABEL` | `Keyring lab agent (alice)` |
+| `ENROL_LABEL` | `Tessero Keyring lab agent (alice)` |
 | `OFFER_TTL` | `300` seconds |
 | `PNM_BIN` | `$HOME/Documents/vti-main/target/debug/pnm` |
 | `PNM_HOME` | `$HOME/vti-stack/pnm-alice` (an existing admin of the VTA) |
@@ -59,7 +59,7 @@ dependencies; `pnm` is replaced by a stub script).
 
 - `n`: 16 random bytes, base64url without padding. It is also the offer id.
 - `exp`: now + `OFFER_TTL`.
-- **Link** = `keyring://vta/enrol?o=` + base64url-no-pad(UTF-8 of
+- **Link** = `tessero://vta/enrol?o=` + base64url-no-pad(UTF-8 of
   `JSON.stringify(offer)`). The QR encodes exactly the link string.
 
 ### Submit (phone)

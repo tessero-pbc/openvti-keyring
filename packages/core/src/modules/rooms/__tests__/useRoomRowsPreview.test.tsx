@@ -47,7 +47,7 @@ const summary: RoomSummary = {
   nameFrom: 'community',
   source: 'community',
   communityDid: LAB,
-  communityName: toInertText('Keyring Lab'),
+  communityName: toInertText('Tessero Keyring Lab'),
   tier: 'open',
   standing: 'member',
 }

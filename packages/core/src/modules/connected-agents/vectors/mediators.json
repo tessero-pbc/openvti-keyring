@@ -19,7 +19,7 @@
     {
       "_m": "zz",
       "outcome": "unknownId",
-      "shown": "This code uses a mediator your Keyring doesn't know. Update Keyring."
+      "shown": "This code uses a mediator your Tessero Keyring doesn't know. Update Tessero Keyring."
     },
     {
       "_m": "Mailbox.example.org",

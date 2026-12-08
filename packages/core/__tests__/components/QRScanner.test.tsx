@@ -666,7 +666,7 @@ describe('QRScanner — the invitation as a link', () => {
 
   // Build 265: a ~950-character link was cut on its way. A short one, when the links service makes it.
   test('the short link is shared when the links service makes one, for the new invitation', async () => {
-    const SHORT = 'https://wallet.asml.berkmancenter.org/i/AbCdEfGhIjKlMnOpQrStUv'
+    const SHORT = 'https://invite.keyring.tessero.network/i/AbCdEfGhIjKlMnOpQrStUv'
     shorten.mockResolvedValue(SHORT)
     const tree = await renderInvite()
     await act(async () => fireEvent.press(tree.getByTestId(testIdWithKey('MyQRShareLink'))))

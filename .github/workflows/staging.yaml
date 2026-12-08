@@ -184,7 +184,7 @@ jobs:
     env:
       APP_VERSION: ${{ needs.extract-version.outputs.app_version }}
       APP_BUILD_NUMBER: ${{ needs.calculate-build-number.outputs.build_number }}
-      ANDROID_PACKAGE_NAME: "asml.bkc.harvard.wallet"
+      ANDROID_PACKAGE_NAME: "network.tessero.openvti.keyring"
     outputs:
       ota_fingerprint: ${{ steps.fingerprint.outputs.hash }}
     steps:
@@ -1130,14 +1130,14 @@ jobs:
       - name: Check the build refuses older updates (OTA builds only)
         if: ${{ vars.OTA_UPDATE_URL != '' }}
         run: |
-          node scripts/ota/check-min-bundle-id.mjs ios export/KeyRing.ipa \
+          node scripts/ota/check-min-bundle-id.mjs ios export/TesseroKeyring.ipa \
             "${OTA_MIN_BUNDLE_ID:?native-config.mjs --build-timestamp did not run}"
 
       - name: Upload iOS artifact
         uses: actions/upload-artifact@v4
         with:
           name: ios-staging-${{ env.APP_BUILD_NUMBER }}
-          path: export/KeyRing.ipa
+          path: export/TesseroKeyring.ipa
           retention-days: 30
 
       # Runs on every event. It once ran on a push only, so a build run by hand
@@ -1242,8 +1242,8 @@ jobs:
           app_store_connect_key_id: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           app_store_connect_issuer_id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           app_store_connect_private_key: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
-          ipa_path: export/KeyRing.ipa
-          bundle_id: ${{ steps.identity.outputs.ios_bundle_id || 'asml.bkc.harvard.wallet' }}
+          ipa_path: export/TesseroKeyring.ipa
+          bundle_id: ${{ steps.identity.outputs.ios_bundle_id || 'network.tessero.openvti.keyring' }}
           version_code: ${{ env.APP_BUILD_NUMBER }}
           version_name: ${{ steps.ios-version.outputs.version }}
           release_notes: ${{ steps.commit-msg-ios.outputs.release_notes }}

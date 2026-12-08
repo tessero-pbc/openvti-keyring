@@ -26,7 +26,7 @@ async function generateQRCodeDataUrl(url: string): Promise<string> {
 
 export async function generateInvitationPage(config: WebServerConfig): Promise<string> {
   const qrCodeDataUrl = await generateQRCodeDataUrl(config.invitationUrl)
-  const eventName = config.witnessService.config?.eventName || 'Keyring'
+  const eventName = config.witnessService.config?.eventName || 'Tessero Keyring'
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -180,7 +180,7 @@ export async function generateInvitationPage(config: WebServerConfig): Promise<s
 </head>
 <body>
   <div class="card">
-    <img src="/logo.png" alt="Applied Social Media Lab" class="logo" />
+    <img src="/logo.png" alt="Tessero Keyring" class="logo" />
     <img src="${qrCodeDataUrl}" alt="Scan to connect" class="qr-code" />
 
     <div class="copy-row">
@@ -222,7 +222,7 @@ export async function generateInvitationPage(config: WebServerConfig): Promise<s
         })
       })()
     </script>
-    <p class="subtitle">Scan with the Keyring to connect to the witness</p>
+    <p class="subtitle">Scan with the Tessero Keyring to connect to the witness</p>
     <div class="accent-bar"></div>
     <div class="button-row">
       <a href="/log" class="nav-button">📊 Activity Log</a>

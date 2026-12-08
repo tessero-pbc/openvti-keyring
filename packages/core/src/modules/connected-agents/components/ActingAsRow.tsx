@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   rule: { borderTopWidth: 1, borderTopColor: '#E7E7E9' },
   // The label keeps its own width (up to half the row) and the chosen identity takes the rest, right-aligned, on at
   // most two lines. With the label at `flex: 1` (basis 0) beside a value at its natural width, a long value ("Alberto
-  // Leon · Keyring Lab 0.17") squeezed the label to one word per line ("Act / ing / as", 283.13).
+  // Leon · Tessero Keyring Lab 0.17") squeezed the label to one word per line ("Act / ing / as", 283.13).
   label: { flexShrink: 0, maxWidth: '50%', fontFamily: 'SourceSans3-Bold', fontSize: 17, color: AGENT_COLORS.text },
   chosen: {
     flex: 1,

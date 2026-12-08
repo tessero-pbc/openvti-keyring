@@ -230,9 +230,9 @@ describe('AgentRoomsService offers', () => {
     const [unnamed] = await service.listOffers()
     expect(unnamed.communityName).toBeUndefined()
 
-    b.communities = async () => [{ ...COMMUNITY, name: 'Keyring Lab' }]
+    b.communities = async () => [{ ...COMMUNITY, name: 'Tessero Keyring Lab' }]
     const [named] = await service.listOffers()
-    expect(String(named.communityName)).toBe('Keyring Lab')
+    expect(String(named.communityName)).toBe('Tessero Keyring Lab')
   })
 
   it("leaves out an accepted sealed offer while the agent can't say which rooms it holds: never offered as new (276.9)", async () => {
