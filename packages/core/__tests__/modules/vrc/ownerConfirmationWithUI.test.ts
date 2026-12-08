@@ -56,7 +56,7 @@ jest.spyOn(Toast, 'show').mockImplementation(() => undefined)
 
 const agent = { config: { logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn() } } } as never
 const copy = { title: 'Join.ConfirmTitle', description: 'Join.ConfirmBody' }
-const ask = () => requestOwnerConfirmationWithUI(agent, 'Keyring Lab Community', 'join', copy)
+const ask = () => requestOwnerConfirmationWithUI(agent, 'Tessero Keyring Lab Community', 'join', copy)
 const sheetSays = (status: string) => mockSheet.mockResolvedValue({ status, timestamp: '2026-12-02T12:00:00.000Z' })
 
 beforeEach(() => {
@@ -83,7 +83,7 @@ describe("approves only on the owner check's ok", () => {
   it('the sheet first, saying what is approved; its confirm only closes it, and the lock is asked next', async () => {
     mockOwnerRead.mockResolvedValue({ username: 'owner', password: 'confirm' })
     await ask()
-    expect(mockSheet).toHaveBeenCalledWith('Keyring Lab Community', 'join', true, 'biometric', copy)
+    expect(mockSheet).toHaveBeenCalledWith('Tessero Keyring Lab Community', 'join', true, 'biometric', copy)
     expect(mockSheet.mock.invocationCallOrder[0]).toBeLessThan(mockOwnerRead.mock.invocationCallOrder[0])
   })
 
@@ -110,7 +110,7 @@ describe("approves only on the owner check's ok", () => {
     // The sheet is chosen on one answer; the owner check asks again, and its own "unavailable" is not an ok.
     mockPasscodeAvailable.mockResolvedValueOnce(true).mockResolvedValueOnce(false)
     expect(await ask()).toMatchObject({ success: false, reason: 'not_available' })
-    expect(mockSheet).toHaveBeenCalledWith('Keyring Lab Community', 'join', true, 'biometric', copy)
+    expect(mockSheet).toHaveBeenCalledWith('Tessero Keyring Lab Community', 'join', true, 'biometric', copy)
     expect(mockOwnerRead).not.toHaveBeenCalled()
     expect(Toast.show).toHaveBeenCalledWith(expect.objectContaining({ text1: 'Biometry.ConfirmNobodyAsked' }))
   })
@@ -126,10 +126,10 @@ describe("approves only on the owner check's ok", () => {
 describe('a phone that cannot ask for its lock', () => {
   beforeEach(() => mockPasscodeAvailable.mockResolvedValue(false))
 
-  it('the sheet asks for the Keyring PIN (typed there), and nothing else is read', async () => {
+  it('the sheet asks for the Tessero Keyring PIN (typed there), and nothing else is read', async () => {
     mockWalletKeyRead.mockResolvedValue({ username: 'wallet', password: 'k' })
     expect(await ask()).toMatchObject({ success: true })
-    expect(mockSheet).toHaveBeenCalledWith('Keyring Lab Community', 'join', false, 'keyringPinFallback', copy)
+    expect(mockSheet).toHaveBeenCalledWith('Tessero Keyring Lab Community', 'join', false, 'keyringPinFallback', copy)
     expect(mockOwnerRead).not.toHaveBeenCalled()
     expect(mockWalletKeyRead).not.toHaveBeenCalled()
   })

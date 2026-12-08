@@ -10,7 +10,7 @@
  * on the VTA this phone is connected to, and the newest binding wins. With no VTA known, nothing matches.
  *
  * Never a name, a label or anything the request says of itself: a request has nothing but its key here. The name shown
- * is the one the person gave the agent in Keyring.
+ * is the one the person gave the agent in Tessero Keyring.
  *
  * Read only: the records are listed and nothing is written.
  *

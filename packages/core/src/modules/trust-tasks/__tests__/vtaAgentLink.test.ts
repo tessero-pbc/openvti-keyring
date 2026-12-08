@@ -153,7 +153,7 @@ describe("a community's own agent", () => {
   it("a person's own agent, holding their identities, links as before", async () => {
     mockClient.listContexts.mockResolvedValue([
       { id: 'vta', name: 'Verifiable Trust Agent', did: offer.vta },
-      { id: 'p1', name: 'Keyring Lab Community', did: 'did:webvh:QmP:dids.ic3.dev:p1' },
+      { id: 'p1', name: 'Tessero Keyring Lab Community', did: 'did:webvh:QmP:dids.ic3.dev:p1' },
     ])
     const { vta, saved } = controller()
     vta.scanOffer(offer)

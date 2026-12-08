@@ -21,7 +21,7 @@ const preview = (over: Partial<OfferPreview['offer']> = {}, token = 't'): OfferP
       roomId: 'planning',
       roomName: 'Planning',
       communityDid: 'did:webvh:lab',
-      communityName: 'Keyring Lab',
+      communityName: 'Tessero Keyring Lab',
       tier: 'open',
       verbs: ['read', 'write'],
       ...over,

@@ -118,7 +118,7 @@ jobs:
     needs: docs
     if: ${{ !cancelled() && needs.docs.outputs.docs_only != 'true' }}
     steps:
-      - name: Checkout KeyRing
+      - name: Checkout Tessero Keyring
         uses: actions/checkout@v4
 
       - uses: actions/setup-python@v4
@@ -231,7 +231,7 @@ jobs:
     needs: docs
     if: ${{ !cancelled() && needs.docs.outputs.docs_only != 'true' }}
     steps:
-      - name: Checkout KeyRing
+      - name: Checkout Tessero Keyring
         uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5

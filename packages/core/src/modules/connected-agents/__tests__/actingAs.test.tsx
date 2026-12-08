@@ -133,8 +133,16 @@ describe('ActingAsRow', () => {
     // zero basis, and no shrink), capped at half the row; the value takes the rest on at most two lines, right-aligned.
     // control: putting the label back to `flex: 1`, or the value back to `flexShrink: 1` with no line cap, fails this.
     it('with a long chosen value, the label keeps its width and the value takes the rest on two lines', () => {
-      const LONG_A: ActingAsPersona = { did: 'did:example:l1', name: 'Alberto Leon', community: 'Keyring Lab 0.17' }
-      const LONG_B: ActingAsPersona = { did: 'did:example:l2', name: 'Alberto Leon', community: 'Keyring Lab 0.18' }
+      const LONG_A: ActingAsPersona = {
+        did: 'did:example:l1',
+        name: 'Alberto Leon',
+        community: 'Tessero Keyring Lab 0.17',
+      }
+      const LONG_B: ActingAsPersona = {
+        did: 'did:example:l2',
+        name: 'Alberto Leon',
+        community: 'Tessero Keyring Lab 0.18',
+      }
       const { tree } = row([LONG_A, LONG_B], LONG_A.did)
       const flat = (node: { props: { style?: StyleProp<TextStyle> } }): TextStyle =>
         StyleSheet.flatten(node.props.style) ?? {}
@@ -142,7 +150,7 @@ describe('ActingAsRow', () => {
       expect(label.flex).toBeUndefined()
       expect(label.flexShrink).toBe(0)
       expect(label.maxWidth).toBe('50%')
-      const value = tree.getByText('Alberto Leon · Keyring Lab 0.17')
+      const value = tree.getByText('Alberto Leon · Tessero Keyring Lab 0.17')
       expect(flat(value)).toMatchObject({ flex: 1, textAlign: 'right' })
       expect(value.props.numberOfLines).toBe(2)
     })

@@ -18,8 +18,8 @@ const other = 'did:webvh:QmSomethingElse:another.example'
 
 describe('naming a community', () => {
   it('shows a published name plainly', () => {
-    expect(communityName(did, { communityDid: did, name: 'Keyring Lab Community', published: true })).toEqual({
-      name: 'Keyring Lab Community',
+    expect(communityName(did, { communityDid: did, name: 'Tessero Keyring Lab Community', published: true })).toEqual({
+      name: 'Tessero Keyring Lab Community',
       claimed: false,
       technical: '…QeMPJB',
     })
@@ -52,18 +52,18 @@ describe('a name the community published itself', () => {
 
   it('replaces the one a link claimed, and is then shown plainly', () => {
     communityTarget.set({ communityDid: did, name: 'What The Link Said' })
-    communityTarget.publishedName(did, 'Keyring Lab Community')
+    communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
     expect(communityName(did, communityTarget.get())).toMatchObject({
-      name: 'Keyring Lab Community',
+      name: 'Tessero Keyring Lab Community',
       claimed: false,
     })
   })
 
   it('is not overwritten by a later link claiming something else', () => {
     communityTarget.set({ communityDid: did, name: 'What The Link Said' })
-    communityTarget.publishedName(did, 'Keyring Lab Community')
+    communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
     communityTarget.set({ communityDid: did, name: 'A Second Link Disagrees' })
-    expect(communityTarget.get()).toMatchObject({ name: 'Keyring Lab Community', published: true })
+    expect(communityTarget.get()).toMatchObject({ name: 'Tessero Keyring Lab Community', published: true })
   })
 
   it('does nothing for a community that publishes none', () => {
@@ -102,7 +102,7 @@ describe("the store's snapshots are stable to read", () => {
   it('returns the same object when nothing has changed, named or not', () => {
     communityTarget.set({ communityDid: did })
     expect(communityTarget.get()).toBe(communityTarget.get())
-    communityTarget.publishedName(did, 'Keyring Lab Community')
+    communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
     expect(communityTarget.get()).toBe(communityTarget.get())
     expect(communityTarget.getViewing()).toBe(communityTarget.getViewing())
   })
@@ -110,22 +110,22 @@ describe("the store's snapshots are stable to read", () => {
   it('holds for the chosen community too, which outlives the join screens', () => {
     communityTarget.set({ communityDid: did })
     communityTarget.choose(did)
-    communityTarget.publishedName(did, 'Keyring Lab Community')
+    communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
     expect(communityTarget.getChosen()).toBe(communityTarget.getChosen())
-    expect(communityTarget.getChosen()?.name).toBe('Keyring Lab Community')
+    expect(communityTarget.getChosen()?.name).toBe('Tessero Keyring Lab Community')
   })
 
   it('still changes identity when something actually changed', () => {
     communityTarget.set({ communityDid: did })
     const before = communityTarget.get()
-    communityTarget.publishedName(did, 'Keyring Lab Community')
+    communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
     expect(communityTarget.get()).not.toBe(before)
   })
 
   it('a name learned before the link is applied when the link arrives', () => {
-    communityTarget.publishedName(did, 'Keyring Lab Community')
+    communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
     communityTarget.set({ communityDid: did, name: 'What The Link Said' })
-    expect(communityTarget.get()).toMatchObject({ name: 'Keyring Lab Community', published: true })
+    expect(communityTarget.get()).toMatchObject({ name: 'Tessero Keyring Lab Community', published: true })
     expect(communityTarget.get()).toBe(communityTarget.get())
   })
 })
@@ -142,8 +142,8 @@ describe('naming a community that has just answered (the Leave toast)', () => {
 
   test('its published name, as everywhere', () => {
     communityTarget.set({ communityDid: did, name: 'What The Link Said' })
-    communityTarget.publishedName(did, 'Keyring Lab Community')
-    expect(communityLabelAnsweredOf(did, t)).toBe('Keyring Lab Community')
+    communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
+    expect(communityLabelAnsweredOf(did, t)).toBe('Tessero Keyring Lab Community')
   })
 
   test("the link's name without the qualifier, which stays everywhere else", () => {

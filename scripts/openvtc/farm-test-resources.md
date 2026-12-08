@@ -1,6 +1,6 @@
-# Keyring's test resources on the VTA Farm
+# Tessero Keyring's test resources on the VTA Farm
 
-What Keyring's harness runs against on the VTA Farm, so that a run can name
+What Tessero Keyring's harness runs against on the VTA Farm, so that a run can name
 what it used and nobody "fixes" a resource that is deliberately odd. **Public
 identifiers only.** Admin keys live in `pnm` profiles and credential files on the
 machine that runs the harness, never here.
@@ -69,7 +69,7 @@ only once the new community's DID and REST base replace them here.
 
 | VTC | DID | REST | Admission | Mediator |
 |---|---|---|---|---|
-| `keyring-test-vtc` (published name *Keyring Lab Community*) | `did:webvh:QmdervYcngPtJnKGuZSzH2tvDe8q274cty8324G4finFnV:dids-keyring-stack.ic3.dev:keyring-test-vtc` | `https://vtc-keyring-test.ic3.dev/v1` | **one vetter's statement** (it also publishes an invitation criterion, which does not admit on its own — see below) | its stack's own (`keyring-stack-mediator`), so a runner reaches it **across mediators** |
+| `keyring-test-vtc` (published name *Tessero Keyring Lab Community*) | `did:webvh:QmdervYcngPtJnKGuZSzH2tvDe8q274cty8324G4finFnV:dids-keyring-stack.ic3.dev:keyring-test-vtc` | `https://vtc-keyring-test.ic3.dev/v1` | **one vetter's statement** (it also publishes an invitation criterion, which does not admit on its own — see below) | its stack's own (`keyring-stack-mediator`), so a runner reaches it **across mediators** |
 
 **An invitation does not admit to `keyring-test-vtc`.** It publishes two
 criteria, `invited-member` and `vetted-member`. On VTI a community that
@@ -153,7 +153,7 @@ and the ACL entry. An invitation issued to `…:pattern-useful` stays unused on
   - one ACL entry, role `admin`, label `openvtc`: the TUI's long-lived key,
     which the wizard rotated to from its one-hour setup key, with
     `persona-holder`;
-  - the TUI's persona, *Keyring Harness Vetter*, minted by the TUI at 06:18Z:
+  - the TUI's persona, *Tessero Keyring Harness Vetter*, minted by the TUI at 06:18Z:
     `did:webvh:QmebJi2vMYhdevi3y2hLRD8yEyEcXu7MHRG5RAYn6z8v5T:dids.ic3.dev:diagram-process`.
     An invitation for it to `keyring-test-vtc` was issued at 06:18Z (valid until
     2026-10-25). Its join did not reach the community: openvtc sends a join over
@@ -239,7 +239,7 @@ a `429` (`limiter: unauth`, with `Retry-After`). Run one at a time.
   - `did:webvh:Qmb97Mk6YoB95cLBxeX2zJ8LoKQh6ypipgMpKJB6DeuPW1:keyring-vti-dids.ngrok.app:hope-recycle`
     ("Harness Vetter Two"), **the vetter the runs use**;
   - `did:webvh:Qma92JAy69UxYmcc7dwDhX1Gpk3mFaSfWTrJXFrmYKrNqS:keyring-vti-dids.ngrok.app:draft-ugly`
-    ("Keyring Harness Vetter"), **unusable**: see below.
+    ("Tessero Keyring Harness Vetter"), **unusable**: see below.
 - **In the lab community `keyring-vti-vtc`:** `hope-recycle` is a member,
   joined by invitation during an announced criteria window
   (06:53:03–06:53:58Z, restore verified), and holds a vetter grant

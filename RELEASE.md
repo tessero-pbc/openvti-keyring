@@ -1,6 +1,6 @@
-# Releasing Keyring
+# Releasing Tessero Keyring
 
-How a change reaches testers. Testers install Keyring through TestFlight (iOS)
+How a change reaches testers. Testers install Tessero Keyring through TestFlight (iOS)
 and Google Play open testing (Android). There is no public store listing.
 
 What changed in each release is in [CHANGELOG.md](CHANGELOG.md).

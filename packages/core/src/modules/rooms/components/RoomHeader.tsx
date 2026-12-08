@@ -38,7 +38,7 @@ export const roomCommunity = (
   (room.communityDid ? communityTarget.publishedNameOf(room.communityDid) : undefined)
 
 /**
- * "in Keyring Lab · until 26 Jan 2027": either part alone when the other is not known. A room whose record names no
+ * "in Tessero Keyring Lab · until 26 Jan 2027": either part alone when the other is not known. A room whose record names no
  * community is said to be in the community's published name, when this phone knows it.
  */
 export const roomWhere = (

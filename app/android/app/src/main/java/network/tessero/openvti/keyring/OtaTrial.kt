@@ -1,4 +1,4 @@
-package asml.bkc.harvard.wallet
+package network.tessero.openvti.keyring
 
 import org.json.JSONObject
 

@@ -1,5 +1,5 @@
 {
-  "_note": "Room offer 1.2 `recordMembers` vector. Written by the vta-agent-memory plugin, which owns it; Keyring copies this file unchanged and holds its own writer to the `expect` of every case (what the plugin takes from an offer is what Keyring should send). Each case applies the offer `base` plus `recordMembers` (omitted when the case has none) as the room offer of `from`, and `expect.recordMembers` is the listing the plugin keeps for the room: null for none (the agent then asks its VTA), a list for a listing. `from` is `owner` (the paired Keyring chat) or `other`.",
+  "_note": "Room offer 1.2 `recordMembers` vector. Written by the vta-agent-memory plugin, which owns it; Tessero Keyring copies this file unchanged and holds its own writer to the `expect` of every case (what the plugin takes from an offer is what Tessero Keyring should send). Each case applies the offer `base` plus `recordMembers` (omitted when the case has none) as the room offer of `from`, and `expect.recordMembers` is the listing the plugin keeps for the room: null for none (the agent then asks its VTA), a list for a listing. `from` is `owner` (the paired Tessero Keyring chat) or `other`.",
   "chatDid": "did:key:z6MkmYfXi4nM8PKsWHzYSta1cwf4pXwXwFWjc8SpqEoRC8XA",
   "otherDid": "did:key:z6MkpTHR8VNsBxYAAWHut2Geadd9jSwuBJ1Az8cn4vkQWjvq",
   "base": {
@@ -355,7 +355,7 @@
       }
     },
     {
-      "name": "a listing from a sender that is not the paired Keyring chat is not read",
+      "name": "a listing from a sender that is not the paired Tessero Keyring chat is not read",
       "from": "other",
       "recordMembers": [
         "kind",

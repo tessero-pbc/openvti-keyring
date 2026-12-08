@@ -11,7 +11,7 @@ import {
   recordIdOfChatConnection,
 } from '../chatIdentity'
 
-// fb-C1 (§3.5, §3.2 step 13): Keyring's pairwise chat key K_c, made once per agent and never moved.
+// fb-C1 (§3.5, §3.2 step 13): Tessero Keyring's pairwise chat key K_c, made once per agent and never moved.
 
 function setup() {
   const genericRecords = memoryGenericRecords()

@@ -29,7 +29,7 @@ export const colors = {
   secondaryButtonBackground: '#FFFFFF',
   secondaryButtonBorder: BrandColors.primary,
   secondaryButtonText: BrandColors.primary,
-  destructiveButton: '#D21E30', // Keyring bright crimson
+  destructiveButton: '#D21E30', // bright crimson (status colour, kept)
   destructiveButtonText: '#FFFFFF',
 }
 

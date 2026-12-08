@@ -121,7 +121,7 @@ describe('I want to join a community', () => {
   }
 
   // A community's code can arrive before any agent is linked — the phone's
-  // camera opens Keyring on it. Join says what is missing and offers the way.
+  // camera opens Tessero Keyring on it. Join says what is missing and offers the way.
   it('with no agent linked: says so and offers to link one, as "I was invited" does', async () => {
     const controller = vtaAgent as unknown as Setter
     controller.set({ link: { kind: 'notLinked' } })
@@ -241,11 +241,11 @@ describe('I want to join a community', () => {
    * A fresh phone has read nothing about the community yet. The card must ask
    * the community on its own first step, and show its published name — not
    * "hasn't published a name" (Farm gate, 2026-09-23: keyring-test-vtc
-   * publishes "Keyring Lab Community" and a fresh phone was told it had none).
+   * publishes "Tessero Keyring Lab Community" and a fresh phone was told it had none).
    */
   it('on a fresh phone, learns the published name on the first step and offers it', async () => {
     jest.spyOn(vtiAgent, 'fetchManifest').mockImplementation(async (did: string) => {
-      communityTarget.publishedName(did, 'Keyring Lab Community')
+      communityTarget.publishedName(did, 'Tessero Keyring Lab Community')
       return { criteria: [] } as never
     })
     const tree = await renderJoin()
@@ -254,7 +254,7 @@ describe('I want to join a community', () => {
       suggested,
       expect.objectContaining({ config: expect.anything() })
     )
-    expect(tree.getByTestId(testIdWithKey('JoinSuggestedName'))).toHaveTextContent('Keyring Lab Community')
+    expect(tree.getByTestId(testIdWithKey('JoinSuggestedName'))).toHaveTextContent('Tessero Keyring Lab Community')
   })
 
   it('says it is checking, not "unnamed", while the community has not answered', async () => {
@@ -265,9 +265,9 @@ describe('I want to join a community', () => {
   })
 
   it('offers the suggestion by the name the community published, with no caveat', async () => {
-    communityTarget.publishedName(suggested, 'Keyring Lab Community')
+    communityTarget.publishedName(suggested, 'Tessero Keyring Lab Community')
     const tree = await renderJoin()
-    expect(tree.getByTestId(testIdWithKey('JoinSuggestedName'))).toHaveTextContent('Keyring Lab Community')
+    expect(tree.getByTestId(testIdWithKey('JoinSuggestedName'))).toHaveTextContent('Tessero Keyring Lab Community')
     expect(tree.queryByTestId(testIdWithKey('JoinNameClaimed'))).toBeNull()
   })
 
