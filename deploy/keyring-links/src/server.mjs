@@ -1,5 +1,5 @@
 /**
- * Keyring short invitation links, behind Caddy at <wallet host>/i.
+ * Tessero Keyring short invitation links, behind Caddy at <wallet host>/i.
  *
  *   POST /i         {"invitation": <out-of-band invitation>} → 201 {"url", "expiresAt"}
  *   GET|HEAD /i/<id>  Accept: application/json → 200 the invitation (what Credo's
@@ -17,7 +17,7 @@
  * bytes, so that the browser's long link (/invite/?oob=<base64url>, about 4/3 of
  * that) stays under the ~8 KB that browsers and intermediaries reliably carry.
  *
- * Environment: PORT (3090), PUBLIC_URL (https://wallet.asml.berkmancenter.org),
+ * Environment: PORT (3090), PUBLIC_URL (https://invite.keyring.tessero.network),
  * LINKS_DATA_DIR (./data), LINKS_UNFETCHED_TTL_SECONDS (86400), LINKS_FETCHED_TTL_SECONDS
  * (604800), LINKS_MAX_BODY_BYTES (8192),
  * LINKS_MAX_INVITATION_BYTES (6000),
@@ -88,7 +88,7 @@ export const createLinksServer = (options = {}) => {
   const env = process.env
   const num = (value, fallback) => (value === undefined || value === '' ? fallback : Number(value))
   const config = {
-    publicUrl: (options.publicUrl ?? env.PUBLIC_URL ?? 'https://wallet.asml.berkmancenter.org').replace(/\/+$/, ''),
+    publicUrl: (options.publicUrl ?? env.PUBLIC_URL ?? 'https://invite.keyring.tessero.network').replace(/\/+$/, ''),
     dataDir: options.dataDir ?? env.LINKS_DATA_DIR ?? './data',
     unfetchedTtlMs: (options.unfetchedTtlSeconds ?? num(env.LINKS_UNFETCHED_TTL_SECONDS, 86400)) * 1000,
     fetchedTtlMs: (options.fetchedTtlSeconds ?? num(env.LINKS_FETCHED_TTL_SECONDS, 604800)) * 1000,

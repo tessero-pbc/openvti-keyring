@@ -137,7 +137,7 @@ export const ANSWERS_COPY: Record<AnswersCopyKey, { en: string; fr: string; ptBr
     source: 'PROPOSED',
   },
   /**
-   * Not the brief's "…so nothing changed.": a directive sent with no answer may have been set, and Keyring holds the
+   * Not the brief's "…so nothing changed.": a directive sent with no answer may have been set, and Tessero Keyring holds the
    * switch as if it had been (`./store.ts`), so the copy cannot say nothing changed.
    */
   AnswersUnreachable: {
@@ -148,9 +148,9 @@ export const ANSWERS_COPY: Record<AnswersCopyKey, { en: string; fr: string; ptBr
   },
   /** The intent could not be written before the send, so nothing was sent (`./view.ts`). */
   AnswersNotSaved: {
-    en: "Keyring couldn't save this change, so it wasn't sent.",
-    fr: 'Keyring n’a pas pu enregistrer ce changement : il n’a pas été envoyé.',
-    ptBr: 'O Keyring não conseguiu salvar esta mudança, então ela não foi enviada.',
+    en: "Tessero Keyring couldn't save this change, so it wasn't sent.",
+    fr: 'Tessero Keyring n’a pas pu enregistrer ce changement : il n’a pas été envoyé.',
+    ptBr: 'O Tessero Keyring não conseguiu salvar esta mudança, então ela não foi enviada.',
     source: 'PROPOSED',
   },
 }
