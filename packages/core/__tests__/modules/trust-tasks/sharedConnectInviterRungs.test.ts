@@ -45,6 +45,7 @@ import {
   type InviterRelay,
   type SharedConnectInviter,
 } from '../../../src/modules/trust-tasks/module/sharedConnectInvite'
+import { SHARED_CONNECT_REMOTE_OFF } from '../../../src/modules/trust-tasks/module/sharedConnectRemoteOff'
 import type { VtiMediatorEndpoints } from '../../../src/modules/trust-tasks/module/VtiMediatorTransport'
 import { createVrcDocumentLoader } from '../../../src/modules/vrc/createVrcDocumentLoader'
 import { RelationshipDidModule } from '../../../src/modules/vrc/module/RelationshipDidModule'
@@ -67,6 +68,11 @@ type Shown = {
   pump: (scanner: Scanner) => Promise<void>
   relay: InviterRelay & { stopped: number }
 }
+
+// Tessero Keyring ships the inviter remotely off (sharedConnectRemoteOff); these tests cover the flow itself.
+beforeAll(() => {
+  SHARED_CONNECT_REMOTE_OFF.invite = false
+})
 
 describe('shared-connect inviter rungs: Tessero Keyring as shipped vs an independent spec scanner', () => {
   let agent: Agent
