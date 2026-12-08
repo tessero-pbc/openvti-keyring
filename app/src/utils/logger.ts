@@ -8,12 +8,12 @@ import {
   getSystemVersion,
   getVersion,
 } from 'react-native-device-info'
-import { autoDisableRemoteLoggingIntervalInMinutes } from '../constants'
+import { autoDisableRemoteLoggingIntervalInMinutes, isRemoteLoggingAvailable } from '../constants'
 import { offerProblemReport } from './problemReport'
 import { generateReferenceCode } from './reference-code'
 
 const logOptions: RemoteLoggerOptions = {
-  lokiUrl: Config.REMOTE_LOGGING_URL,
+  lokiUrl: isRemoteLoggingAvailable() ? Config.REMOTE_LOGGING_URL : undefined,
   lokiLabels: {
     application: getApplicationName().toLowerCase(),
     version: `${getVersion()}-${getBuildNumber()}`,

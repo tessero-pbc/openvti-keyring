@@ -8,12 +8,12 @@
 | # | Question | Affects |
 |---|---|---|
 | 1 | Controller, joint controller or processor status for the mediator when we run it versus a community, and for push-token storage? | `records-of-processing-and-dpia-screening.md` §1; `privacy-notice.md` §1; plan A7 |
-| 2 | Are push tokens and DIDs in our hands data we must support rights requests for; can we rely on Art. 11 and 12(2)? | `privacy-notice.md` §10; `children-and-age-policy.md` §3 |
-| 3 | Does the ePrivacy "strictly necessary" exemption cover push tokens, and does Art. 5(1) apply to us as an OTT service? | `privacy-notice.md` §4, §7; `data-map-and-retention.md` §4 |
+| 2 | Are push tokens and DIDs in our hands data we must support rights requests for; can we rely on Art. 11 and 12(2)? | `privacy-notice.md` §9; `children-and-age-policy.md` §3 |
+| 3 | Does the ePrivacy "strictly necessary" exemption cover push tokens, and does Art. 5(1) apply to us as an OTT service? | `privacy-notice.md` §4, §6; `data-map-and-retention.md` §4 |
 | 4 | Is mere-conduit available given store-and-forward; does a hosted data room become hosting? | `terms-of-use.md` §5; `law-enforcement-requests-policy.md` §2 |
 | 5 | Which of EU, UK and DSA representatives are required, and who acts? | `privacy-notice.md` §1; `breach-runbook.md` §4; plan D5 |
 | 6 | DPIA and DPO needed at expected scale? | `records-of-processing-and-dpia-screening.md` §1, §2 |
-| 7 | DPF versus SCCs while C-703/25 P is pending? | `privacy-notice.md` §9; `records-of-processing-and-dpia-screening.md` §4 |
+| 7 | DPF versus SCCs while C-703/25 P is pending? | `privacy-notice.md` §8; `records-of-processing-and-dpia-screening.md` §4 |
 | 8 | Does an app-store age signal create COPPA "actual knowledge"; what do TX, UT, LA require of a no-account developer? | `children-and-age-policy.md` §2; `store-and-distribution-posture.md` §4 |
 | 9 | Which US state laws reach us at our size; does Washington MHMDA reach credential data? | `privacy-notice.md` (add US-state section); `store-and-distribution-posture.md` §1 |
 | 10 | Law-enforcement policy: what we hold, notice policy, handling TOLA and IPA notices? | `law-enforcement-requests-policy.md` §2 to §3 |
@@ -36,4 +36,4 @@ Utah and Louisiana status; California AADC; KOSA; DUAA commencement; India and A
 
 ## 4. Decisions asked of Brendan (not counsel)
 
-Token retention (D3), delivered-mail expiry (D4), EU/UK representatives (D5), pilot gating (D6), token encryption at rest (D7), pilot end date and user cap (A10).
+Delivered-mail expiry (D4), EU/UK representatives (D5), pilot gating (D6), token encryption at rest (D7), dormant-account period. Decided: token retention 30 days idle (D3), pilot end date December 31, 2027 and user cap 2,000 (A10).

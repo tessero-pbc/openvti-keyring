@@ -1,4 +1,7 @@
 export const autoDisableRemoteLoggingIntervalInMinutes = 60
+// Remote logging is a developer's tool. A release build gets no endpoint and no switch: the legal texts and the
+// store forms say nothing is sent (docs/legal/data-map-and-retention.md, section 6).
+export const isRemoteLoggingAvailable = (): boolean => __DEV__
 export const surveyMonkeyUrl = 'https://www.surveymonkey.com/r/7BMHJL8'
 export const surveyMonkeyExitUrl = 'https://www.surveymonkey.com/survey-thanks'
 export const hitSlop = { top: 44, bottom: 44, left: 44, right: 44 }

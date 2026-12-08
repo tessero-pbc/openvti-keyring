@@ -94,7 +94,6 @@ describe('PrivacyInfo.xcprivacy', () => {
   it('declares what the privacy notice says is collected, none linked to identity or used for tracking', () => {
     expect(collected.map((c) => c.NSPrivacyCollectedDataType).sort()).toEqual([
       'NSPrivacyCollectedDataTypeDeviceID',
-      'NSPrivacyCollectedDataTypeOtherDiagnosticData',
       'NSPrivacyCollectedDataTypeOtherUserContent',
     ])
     for (const c of collected) {

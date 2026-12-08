@@ -71,6 +71,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import Icon from 'react-native-vector-icons/MaterialIcons'
 
+import { isRemoteLoggingAvailable } from '@/constants'
 import { configureMessagePickup } from '@/hooks/useBCAgentSetup'
 import OtaDeveloperSection from '@/ota/OtaDeveloperSection'
 import { setLivePickupEnabled } from '@/utils/livePickup'
@@ -1455,44 +1456,48 @@ const Developer: React.FC = () => {
             )}
           </>
         )}
-        <View style={styles.sectionSeparator}></View>
-        <SectionHeader icon={'bug-report'} title={'Diagnostics'} />
-        <SectionRow
-          title={'Remote Logging'}
-          accessibilityLabel={'Remote Logging'}
-          testID={testIdWithKey('ToggleRemoteLoggingSwitch')}
-          subContent={
-            remoteLoggingEnabled ? (
-              <View style={styles.valueLine}>
-                <Text numberOfLines={1} ellipsizeMode="middle" style={[styles.rowTitle, { flexShrink: 1 }]}>
-                  {`${t('RemoteLogging.SessionID')}: `}
-                  <Text style={[styles.rowTitle, { fontWeight: 'bold' }]}>{logger.sessionId.toString()}</Text>
-                </Text>
-                <Pressable
-                  onPress={() => copyValue('session', logger.sessionId.toString())}
-                  accessibilityRole="button"
-                  accessibilityLabel={t('Developer.CopyValue')}
-                  testID={testIdWithKey('RemoteLoggingSessionIdCopy')}
-                  hitSlop={8}
-                >
-                  <Text style={styles.copy}>
-                    {copied === 'session' ? t('Developer.Copied') : t('Developer.CopyValue')}
-                  </Text>
-                </Pressable>
-              </View>
-            ) : (
-              <></>
-            )
-          }
-        >
-          <Switch
-            trackColor={{ false: ColorPalette.grayscale.lightGrey, true: ColorPalette.brand.primaryDisabled }}
-            thumbColor={remoteLoggingEnabled ? ColorPalette.brand.primary : ColorPalette.grayscale.mediumGrey}
-            ios_backgroundColor={ColorPalette.grayscale.lightGrey}
-            onValueChange={toggleRemoteLoggingSwitch}
-            value={remoteLoggingEnabled}
-          />
-        </SectionRow>
+        {isRemoteLoggingAvailable() && (
+          <>
+            <View style={styles.sectionSeparator}></View>
+            <SectionHeader icon={'bug-report'} title={'Diagnostics'} />
+            <SectionRow
+              title={'Remote Logging'}
+              accessibilityLabel={'Remote Logging'}
+              testID={testIdWithKey('ToggleRemoteLoggingSwitch')}
+              subContent={
+                remoteLoggingEnabled ? (
+                  <View style={styles.valueLine}>
+                    <Text numberOfLines={1} ellipsizeMode="middle" style={[styles.rowTitle, { flexShrink: 1 }]}>
+                      {`${t('RemoteLogging.SessionID')}: `}
+                      <Text style={[styles.rowTitle, { fontWeight: 'bold' }]}>{logger.sessionId.toString()}</Text>
+                    </Text>
+                    <Pressable
+                      onPress={() => copyValue('session', logger.sessionId.toString())}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('Developer.CopyValue')}
+                      testID={testIdWithKey('RemoteLoggingSessionIdCopy')}
+                      hitSlop={8}
+                    >
+                      <Text style={styles.copy}>
+                        {copied === 'session' ? t('Developer.Copied') : t('Developer.CopyValue')}
+                      </Text>
+                    </Pressable>
+                  </View>
+                ) : (
+                  <></>
+                )
+              }
+            >
+              <Switch
+                trackColor={{ false: ColorPalette.grayscale.lightGrey, true: ColorPalette.brand.primaryDisabled }}
+                thumbColor={remoteLoggingEnabled ? ColorPalette.brand.primary : ColorPalette.grayscale.mediumGrey}
+                ios_backgroundColor={ColorPalette.grayscale.lightGrey}
+                onValueChange={toggleRemoteLoggingSwitch}
+                value={remoteLoggingEnabled}
+              />
+            </SectionRow>
+          </>
+        )}
         <View style={styles.sectionSeparator}></View>
         <SectionHeader icon={'build'} title={'Agent tools (test)'} />
         <View style={styles.section}>

@@ -7,9 +7,10 @@
 ## Conventions in every file
 
 - `[to verify]` marks a statement not confirmed in code or a primary source.
-- `[privacy contact email]`, `[abuse contact email]`, `[end date]`, `[user cap]`, `[token retention TBD]` and similar are placeholders. Nothing was invented to fill them; a default is proposed with its reason where one exists.
+- Bracketed tokens such as `[date of publication]`, `[name]` or `[period]` are placeholders. Nothing was invented to fill them; a default is proposed with its reason where one exists. The publication date is set at publication; the liability cap and the transfer mechanism are counsel's.
+- Decided figures: privacy contact privacy@tessero.network, abuse contact abuse@tessero.network, push tokens kept 30 days without activity, logs 30 days, hosting on Amazon Web Services in US East (N. Virginia), pilot to December 31, 2027 unless extended in the app, at most 2,000 users, California law and Los Angeles County courts. These are commitments: check each against the deployed systems before publication.
 - Facts about our systems cite a file and line in this repository at commit `01d5e6f0`, or the research notes ("R": `/srv/dev/scratch/2026-12-03-bam-privacy-compliance-research.md` and `2026-12-03-bam-privacy-gap-closure-plan.md`), or an upstream clone at a stated commit (gateway `e542a9d`, mailbox source v0.53.0 `f6ed815`).
-- The documents assume the entity is **Tessero PBC** (plan §5.2 A1) and a minimum age of **18** (A2). Both are assumptions for counsel to confirm.
+- The operator is **Tessero PBC, Inc.**, a Delaware public benefit corporation headquartered in California. The minimum age of **18** (plan §5.2 A2) is an assumption for counsel to confirm.
 - A statement describing a feature a later step builds carries a marker `[ships with step X]`. (Step C's and step D's markers were removed when they shipped; what still depends on the deployed gateway is marked `[to verify at publication]`.) Do not publish such a statement before that step has shipped.
 
 ## Index

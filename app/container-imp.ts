@@ -64,6 +64,7 @@ import {
   // appHelpUrl,
   appleAppStoreUrl,
   autoDisableRemoteLoggingIntervalInMinutes,
+  isRemoteLoggingAvailable,
   googlePlayStoreUrl,
 } from './src/constants'
 import { useNotifications } from './src/hooks/notifications'
@@ -528,7 +529,7 @@ export class AppContainer implements Container {
       setSediDemoSide(state.developer.sediDemoSide || null)
 
       const { enabledAt, sessionId } = state.developer.remoteDebugging
-      if (enabledAt && sessionId) {
+      if (isRemoteLoggingAvailable() && enabledAt && sessionId) {
         const override = expirationOverrideInMinutes(enabledAt, autoDisableRemoteLoggingIntervalInMinutes)
 
         if (override > 0) {

@@ -1,19 +1,19 @@
 # Records of processing (Art. 30) and DPIA screening
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** the small-organisation exemption from Art. 30 rarely applies to ongoing processing (M), so a record is kept. Roles assumed (A7). Open: controller details, DPO decision (counsel Q6), whether the screening result needs a full DPIA at the expected scale, hosting provider details. Fields are detailed in `data-map-and-retention.md`.
+> **Status / open items:** the small-organisation exemption from Art. 30 rarely applies to ongoing processing (M), so a record is kept. Roles assumed (A7). Open: DPO decision (counsel Q6), whether the screening result needs a full DPIA at the expected scale, the host agreement. Fields are detailed in `data-map-and-retention.md`.
 
 ## 1. Record of processing
 
 | Field | Entry |
 |---|---|
-| Controller | Tessero PBC `[address]`; contact `[privacy contact email]`; representative: none (A3); DPO: none `[counsel]` |
+| Controller | Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California; contact privacy@tessero.network; representative: none (A3); DPO: none `[counsel]` |
 | Purposes | Relay encrypted messages; wake devices that opted into notifications; secure and troubleshoot the service; respond to legal requests |
 | Data subjects | App users (pseudonymous addresses); their contacts' addresses as recipients |
-| Categories of data | DIDs, session data, encrypted messages with timestamps and sizes, IP addresses (transient), push tokens and handles, operational logs, opt-in remote logs |
-| Recipients | Apple (APNs), Google (FCM), hosting provider `[name]`, the other party in a conversation, authorities under `law-enforcement-requests-policy.md` |
-| Transfers | `[hosting region]`; Apple and Google global; mechanism `[DPF/SCC, counsel Q7]` |
-| Retention | Queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token `[TBD]`; logs `[TBD]` |
+| Categories of data | DIDs, session data, encrypted messages with timestamps and sizes, IP addresses (transient), push tokens and handles, operational logs |
+| Recipients | Apple (APNs), Google (FCM), hosting provider Amazon Web Services, the other party in a conversation, authorities under `law-enforcement-requests-policy.md` |
+| Transfers | Hosted in US East (N. Virginia); Apple and Google global; mechanism `[DPF/SCC, counsel Q7]` |
+| Retention | Queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 30 days |
 | Security | `security-programme.md` |
 
 ## 2. DPIA screening (Art. 35)
@@ -24,7 +24,7 @@
 | Automated decisions with legal effect | No | None |
 | Systematic monitoring | Partly | Relay sees connection timing; no profiling |
 | Sensitive data or highly personal | No for us | Content is opaque to us; credentials may contain such data, held on the phone |
-| Large scale | No for the pilot `[user cap TBD]` | Re-screen when scale is known |
+| Large scale | No for the pilot (at most 2,000 users) | Re-screen before raising the cap |
 | Matching or combining datasets | No | |
 | Vulnerable subjects (children) | Risk managed | 18+ (A2); `children-and-age-policy.md` |
 | Innovative technology | Yes | Decentralised identifiers, hardware attestation |
