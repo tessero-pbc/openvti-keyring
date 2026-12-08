@@ -1,13 +1,13 @@
 # Terms of Use (demonstration app)
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** drafted conservatively. Counsel to settle: the named entity (A1), governing law and venue (left blank), the liability limitation and consumer-law carve-outs, whether any indemnity is appropriate for a free pilot, and the minimum age (A2). `[end date]` and the contact placeholders are not filled.
+> **Status / open items:** drafted conservatively. Counsel to settle: the governing-law and venue wording in section 11 (California; courts in Los Angeles County), the liability limitation and consumer-law carve-outs, whether any indemnity is appropriate for a free pilot, and the minimum age (A2). The liability cap is not set.
 
-**Version:** `[TermsVersion, set in step B]`. **Operator:** Tessero PBC `[to verify: registered name and address]`. **Contact:** `[privacy contact email]`.
+**Version:** 4. **Operator:** Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California. **Contact:** privacy@tessero.network.
 
 ## 1. What this is
 
-OpenVTI Client is a demonstration reference app for decentralised identity and verifiable credentials, provided for testing and evaluation. It is not a production service. There is no promise of availability, continuity or fitness for any purpose.
+Tessero Keyring is a demonstration reference app for decentralised identity and verifiable credentials, provided for testing and evaluation. It is not a production service. There is no promise of availability, continuity or fitness for any purpose.
 
 ## 2. Test data only
 
@@ -23,7 +23,7 @@ Messages are end-to-end encrypted between the people in a conversation. The rela
 
 ## 5. Acceptable use and reporting
 
-Do not use the app to break the law, harass or abuse anyone, share content that exploits children, spread malware, or interfere with the service. Because messages are end-to-end encrypted we cannot see content and cannot moderate it; you can block or remove a contact in the app. Report abuse to `[abuse contact email]`. We may stop serving an address that abuses the relay itself. `[Counsel: user-generated-content duties (Apple 1.2, DSA, Online Safety Act); data rooms are outside this notice unless Tessero hosts them.]`
+Do not use the app to break the law, harass or abuse anyone, share content that exploits children, spread malware, or interfere with the service. Because messages are end-to-end encrypted we cannot see content and cannot moderate it; you can block or remove a contact in the app. Report abuse to abuse@tessero.network. We may stop serving an address that abuses the relay itself. `[Counsel: user-generated-content duties (Apple 1.2, DSA, Online Safety Act); data rooms are outside this notice unless Tessero hosts them.]`
 
 ## 6. Deletion
 
@@ -31,7 +31,7 @@ You can delete a contact, clear a chat or wipe the app on your phone. You can al
 
 ## 7. End of the pilot, and changes
 
-The pilot is planned to end on `[end date]`. On that date, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did `[to verify: where it is announced]`. We may change these Terms. Material changes are shown in the app and need a new acknowledgement.
+The pilot is planned to end on December 31, 2027, unless we extend it and tell you in the app. When it ends, or earlier if we stop the service, we will delete the data held on the relay and the push gateway and record that we did `[to verify: where it is announced]`. We may change these Terms. Material changes are shown in the app and need a new acknowledgement.
 
 ## 8. No warranty
 
@@ -47,4 +47,4 @@ The app talks to services we do not run, including the personal agent (VTA) you 
 
 ## 11. Governing law
 
-`[For counsel. Not drafted.]`
+These Terms are governed by the laws of the State of California. Disputes about these Terms or the app are heard in the courts located in Los Angeles County, California, to the extent the law allows.

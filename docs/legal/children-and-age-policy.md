@@ -5,7 +5,7 @@
 
 ## 1. Posture
 
-OpenVTI Client is a general-audience demonstration app for adults. It is not directed to children, is not marketed to schools or teens, and the Terms require users to be 18 or older. The store rating is set to the highest available `[to verify]`. The app has no age field, date of birth or parental feature and we do not add one: collecting age would create knowledge we are trying not to hold.
+Tessero Keyring is a general-audience demonstration app for adults. It is not directed to children, is not marketed to schools or teens, and the Terms require users to be 18 or older. The store rating is set to the highest available `[to verify]`. The app has no age field, date of birth or parental feature and we do not add one: collecting age would create knowledge we are trying not to hold.
 
 ## 2. Frameworks
 

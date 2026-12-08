@@ -22,9 +22,9 @@ Territories: restrict storefront availability in each console `[to configure]`. 
 | Contact info, financial, health, location, contacts, browsing, search | Not collected | Manifest permissions have no location/contacts (`AndroidManifest.xml:7-24`); the iOS location purpose string is kept only because a bundled camera library contains location-tagging code the app never turns on; nothing requests location (plan step F) |
 | Identifiers: Device ID | Collected (push token), linked to a handle, not used for tracking; only if the user enables notifications | Gateway store |
 | User content: other user content | Message ciphertext, processed on our servers, not linked to identity we hold | Mailbox |
-| Usage data, diagnostics | Only if remote logging is enabled by the user: error reports no longer go to the endpoint without it (step F) | Remote logs |
-| Privacy manifest | `app/ios/PrivacyInfo.xcprivacy` (step F): `NSPrivacyTracking` false, no tracking domains; collected types Device ID (push token, only if notifications are on), Other User Content (relay mailbox, ciphertext) and Other Diagnostic Data (only if remote logging is on), each not linked to identity, not for tracking, purpose app functionality; required-reason APIs as before, minus the app-group reason `1C8F.1` (the app has no app group). Other reasons are inherited from dependencies and not individually verified `[to verify in an Xcode privacy report]` | Plan §2.5 |
-| Reviewer notes | No account exists; 5.1.1(v) account deletion: "Delete my data on the relay" and "Wipe this phone" (both in Settings); UGC 1.2: block/remove contact; abuse contact `[abuse contact email]` | |
+| Usage data, diagnostics | Not collected: release builds cannot send remote logs | `data-map-and-retention.md` section 6 |
+| Privacy manifest | `app/ios/PrivacyInfo.xcprivacy` (step F): `NSPrivacyTracking` false, no tracking domains; collected types Device ID (push token, only if notifications are on), Other User Content (relay mailbox, ciphertext), each not linked to identity, not for tracking, purpose app functionality; required-reason APIs as before, minus the app-group reason `1C8F.1` (the app has no app group). Other reasons are inherited from dependencies and not individually verified `[to verify in an Xcode privacy report]` | Plan §2.5 |
+| Reviewer notes | No account exists; 5.1.1(v) account deletion: "Delete my data on the relay" and "Wipe this phone" (both in Settings); UGC 1.2: block/remove contact; abuse contact abuse@tessero.network | |
 
 ## 3. Google Data safety (drafted)
 
@@ -40,4 +40,4 @@ Must name Tessero PBC (A1), link the privacy notice and Terms, state "test data 
 
 ## 6. Commitments to store reviewers
 
-An end date (`[end date]`) and deletion at the end of the pilot; a way to contact us; a way to report abuse.
+An end date (December 31, 2027, unless extended and announced in the app) and deletion at the end of the pilot; at most 2,000 users; a way to contact us; a way to report abuse.

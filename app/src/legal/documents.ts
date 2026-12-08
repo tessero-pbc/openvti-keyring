@@ -19,7 +19,6 @@ export const PRIVACY_SECTIONS = [
   'Relay',
   'Gateway',
   'NotCollect',
-  'RemoteLogs',
   'Bases',
   'Recipients',
   'Transfers',

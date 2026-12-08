@@ -5,7 +5,7 @@
 
 ## 1. Scope and ownership
 
-Systems: the wallet mailbox (Affinidi mediator, Redis, Caddy), the push gateway and its mediator, remote logging if enabled, and the CI that builds them. Security lead: `[name]`. Reviewed at least every `[12 months]` and after any incident.
+Systems: the wallet mailbox (Affinidi mediator, Redis, Caddy), the push gateway and its mediator, and the CI that builds them. Security lead: `[name]`. Reviewed at least every `[12 months]` and after any incident.
 
 ## 2. Design measures (in place, from the code)
 
@@ -21,11 +21,11 @@ Systems: the wallet mailbox (Affinidi mediator, Redis, Caddy), the push gateway 
 
 ## 3. Planned measures (this plan)
 
-Log level `warn`; Redis AOF rewrite and backup retention at most 7 days; dormant-account removal; gateway unregister and idle expiry; remote-log redaction (plan steps D, E, F).
+Log level `warn`; Redis AOF rewrite and backup retention at most 7 days; dormant-account removal; gateway unregister and idle expiry (plan steps D, E).
 
 ## 4. Operational measures `[to verify for production]`
 
-Access limited to named operators with key-based login; disk encryption on the hosts; host patching routine; uptime checks (R: infrastructure repo `keyring-push-gateway-infra`); backups with retention and encryption; restore test. Each needs a date and an owner before publication.
+Access limited to named operators with key-based login; disk encryption on the hosts; host patching routine; uptime checks (R: infrastructure repo `keyring-push-gateway-infra`); backups with retention and encryption; restore test. The AWS port (`openvti-infra`, Terraform not yet applied) declares encrypted EBS volumes, no SSH rule (Session Manager only), daily data-volume snapshots with 14 kept and 30-day log retention. Each needs a date and an owner before publication.
 
 ## 5. Incident response
 

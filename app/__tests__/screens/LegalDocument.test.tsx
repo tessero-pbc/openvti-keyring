@@ -18,8 +18,8 @@ describe('Terms of Use screen', () => {
   test('renders every section, the version and the age requirement', () => {
     const { getByText, queryByText } = renderIn(<TermsOfUse />)
     expect(getByText('Terms of Use (demonstration app)')).toBeTruthy()
-    expect(getByText(/Version 3\. Operator: Tessero PBC/)).toBeTruthy()
-    expect(TERMS_VERSION).toBe('3')
+    expect(getByText(/Version 4\. Operator: Tessero PBC, Inc\./)).toBeTruthy()
+    expect(TERMS_VERSION).toBe('4')
     expect(getByText('1. What this is')).toBeTruthy()
     expect(getByText('11. Governing law')).toBeTruthy()
     expect(
@@ -31,22 +31,24 @@ describe('Terms of Use screen', () => {
     expect(queryByText(/^Legal\./)).toBeNull()
   })
 
-  test('shows the counsel placeholders as obvious tokens', () => {
+  test('names the abuse contact, the California forum and the open liability cap', () => {
     const { getByText } = renderIn(<TermsOfUse />)
-    expect(
-      getByText(new RegExp(LEGAL_PLACEHOLDERS.abuseContact.replace(/[[\]]/g, '\\$&')), { exact: false })
-    ).toBeTruthy()
+    expect(getByText(/Report abuse to abuse@tessero\.network/)).toBeTruthy()
+    expect(getByText(/courts located in Los Angeles County, California/)).toBeTruthy()
+    // Counsel's items stay as obvious tokens.
+    expect(getByText(LEGAL_PLACEHOLDERS.liabilityCap, { exact: false })).toBeTruthy()
   })
 })
 
 describe('Privacy Notice screen', () => {
   test('renders every section with the relay and push gateway data', () => {
     const { getByText, queryByText } = renderIn(<PrivacyNotice />)
-    expect(getByText('Privacy Notice (OpenVTI Client demonstration app)')).toBeTruthy()
+    expect(getByText('Privacy Notice (Tessero Keyring demonstration app)')).toBeTruthy()
     expect(getByText('3. What the relay sees')).toBeTruthy()
     expect(getByText(/Your IP address\./)).toBeTruthy()
     expect(getByText('4. What the push gateway sees (only if you turn on notifications)')).toBeTruthy()
-    expect(PRIVACY_SECTIONS).toHaveLength(13)
+    expect(PRIVACY_SECTIONS).toHaveLength(12)
+    expect(queryByText(/remote logging|status page/i)).toBeNull()
     expect(queryByText(/\{\{/)).toBeNull()
     expect(queryByText(/^Legal\./)).toBeNull()
   })
@@ -61,7 +63,7 @@ describe('Privacy Notice screen', () => {
 
 describe('legal placeholders', () => {
   test('are listed in one place, and unresolvedLegalPlaceholders finds the `[…]` ones', () => {
-    expect(unresolvedLegalPlaceholders()).toEqual(Object.keys(LEGAL_PLACEHOLDERS))
+    expect(unresolvedLegalPlaceholders()).toEqual(['lastUpdated', 'transferMechanism', 'liabilityCap'])
     expect(unresolvedLegalPlaceholders({ privacyContact: 'privacy@example.org', endDate: '[end date]' })).toEqual([
       'endDate',
     ])

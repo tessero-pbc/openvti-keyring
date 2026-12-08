@@ -88,7 +88,7 @@ describe('Terms: the first-run notice', () => {
     expect(queryByTestId('com.ariesbifold:id/Accept')).toBeNull()
     fireEvent.press(getByTestId('com.ariesbifold:id/BackToNotice'))
     fireEvent.press(getByTestId('com.ariesbifold:id/ReadPrivacy'))
-    expect(getByText('Privacy Notice (OpenVTI Client demonstration app)')).toBeTruthy()
+    expect(getByText('Privacy Notice (Tessero Keyring demonstration app)')).toBeTruthy()
     fireEvent.press(getByTestId('com.ariesbifold:id/BackToNotice'))
     expect(getByTestId('com.ariesbifold:id/Accept')).toBeTruthy()
   })
