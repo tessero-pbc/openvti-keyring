@@ -897,6 +897,7 @@
     "RequestPurpose": " • {{requestPurpose}} (FR)"
   },
   "Settings": {
+    "YourData": "Vos données",
     "Version": "Version",
     "VersionString": "0.0.0-0",
     "AppSettings": "Réglage de l'application",
@@ -1151,6 +1152,8 @@
     "Zoom": "Agrandir"
   },
   "Screens": {
+    "TermsOfUse": "Conditions d'utilisation",
+    "PrivacyNotice": "Avis de confidentialité",
     "CommunityMemberCard": "Carte de membre",
     "CommunityMembers": "Membres",
     "CommunityCard": "Votre carte",
@@ -4529,5 +4532,48 @@
     "PreviewBanner": "Données d'exemple, pour l'aperçu seulement",
     "PreviewBannerBody": "Ces agents ne sont pas réels. Rien de ce que vous touchez ici ne change quoi que ce soit.",
     "PreviewNotLinked": "Non lié : il apparaît sur sa propre ligne."
+  },
+  "About": {
+    "DemoHeading": "Démo",
+    "DemoBody": "Tessero Keyring est une application de démonstration. Utilisez-la uniquement pour des tests.",
+    "TermsOfUseLink": "Conditions d'utilisation",
+    "PrivacyNoticeLink": "Avis de confidentialité"
+  },
+  "DeleteMyData": {
+    "Title": "Supprimer les données de ma boîte aux lettres",
+    "Body": "Ceci supprime de notre serveur de boîtes aux lettres la boîte de ce téléphone, ainsi que les messages qui y attendent ou que vous avez envoyés par elle. Cela ne supprime pas les messages en attente sur notre relais de messages, les messages déjà sur les téléphones d'autres personnes, ni quoi que ce soit sur ce téléphone. L'avis de confidentialité explique comment nous demander de supprimer ce que le relais conserve.",
+    "BodyContacts": "Ensuite, les contacts qui vous joignent par la boîte aux lettres devront se reconnecter avec vous.",
+    "Confirm": "Supprimer les données",
+    "Cancel": "Annuler",
+    "Working": "Suppression des données de votre boîte aux lettres...",
+    "Success": "Les données de votre boîte aux lettres ont été supprimées.",
+    "Nothing": "Ce téléphone n'a pas de boîte aux lettres : il n'y a rien à supprimer ici. Notre relais de messages peut encore conserver des messages en attente pour vous. L'avis de confidentialité explique comment nous demander de les supprimer.",
+    "NotRemovedHeading": "Ce qui n'est pas supprimé",
+    "NotRemoved": "Les messages en attente sur notre relais de messages, les messages déjà récupérés par d'autres personnes, les copies sur leurs téléphones, et tout ce qui se trouve chez votre agent ou sur les hôtes de salons. Les données de ce téléphone restent jusqu'à ce que vous l'effaciez.",
+    "Failed": "Impossible de joindre le serveur de boîtes aux lettres. Rien n'a été supprimé. Réessayez.",
+    "FailedRefused": "Le serveur de boîtes aux lettres a refusé la demande. Rien n'a été supprimé. Réessayez.",
+    "PartialPurge": "Une partie de vos messages en attente a été supprimée, mais pas toutes les données de votre boîte aux lettres. Réessayez.",
+    "PartialRemove": "Vos messages en attente ont été supprimés, mais votre boîte aux lettres n'a pas pu l'être. Réessayez.",
+    "PartialLocal": "Les données de votre boîte aux lettres ont été supprimées, mais ce téléphone n'a pas pu effacer la trace qu'il en garde. Réessayez.",
+    "TryAgain": "Réessayer",
+    "Done": "Terminé"
+  },
+  "WipePhone": {
+    "Title": "Effacer ce téléphone",
+    "Body": "Ceci supprime tout ce que l'application conserve sur ce téléphone, y compris vos contacts, conversations et attestations. Cette action est irréversible.",
+    "BodyRelay": "Si ce téléphone a une boîte aux lettres sur notre serveur, l'application demande d'abord au serveur de la supprimer, puis efface ce téléphone. Les messages en attente pour vous sur notre relais de messages ne sont pas supprimés.",
+    "Confirm": "Effacer ce téléphone",
+    "Cancel": "Annuler",
+    "Working": "Effacement du téléphone...",
+    "RelayProblem": "Les données de votre boîte aux lettres n'ont pas pu être supprimées.",
+    "RelayProblemHint": "Vous pouvez réessayer, ou effacer ce téléphone quand même. Dans ce cas, votre boîte aux lettres reste sur le serveur, et les messages qui y attendent sont supprimés après 7 jours.",
+    "TryAgain": "Réessayer",
+    "WipeAnyway": "Effacer quand même",
+    "Wiped": "Ce téléphone a été effacé. Fermez puis rouvrez l'application pour recommencer.",
+    "WipedRelay": "Les données de votre boîte aux lettres ont aussi été supprimées.",
+    "WipedNoRelay": "Les données de votre boîte aux lettres n'ont pas été supprimées.",
+    "WipeFailed": "L'effacement n'a pas abouti. Des données peuvent rester sur ce téléphone. Fermez l'application, rouvrez-la et réessayez.",
+    "Close": "Fermer l'application",
+    "Done": "Terminé"
   }
 }

@@ -7,12 +7,12 @@
  * permission watch instead. In a build with no push path it only withdraws a
  * token an earlier relay-native build left at the relay.
  */
-import { useStore, vtaAgent } from '@bifold/core'
+import { useStore, vtaAgent, VTA_UNLINKING_EVENT } from '@bifold/core'
 import { useAgent } from '@bifold/react-hooks'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import messaging from '@react-native-firebase/messaging'
 import React, { useEffect, useRef } from 'react'
-import { AppState } from 'react-native'
+import { AppState, DeviceEventEmitter } from 'react-native'
 import { Config } from 'react-native-config'
 
 import BCLogger from '@/utils/logger'
@@ -27,9 +27,11 @@ import {
   notificationsAllowedNow,
   showHandleLimit,
   stopRelayPush,
+  unregisterPhoneFromGateway,
   whenPlatformTokenArrives,
 } from './pushDefaults'
 import { pushMode } from './pushMode'
+import { watchUnlinkForUnregister } from './pushOnUnlink'
 import { watchPushPermission } from './pushPermissionWatch'
 import { enablePushWake } from './pushWake'
 import { watchRelayPush, withdrawLeftoverRelayToken } from './relayPush'
@@ -63,6 +65,12 @@ const PushLinkListener: React.FC = () => {
       unwakeableAgents: () => linkedAgentsWithoutWake(agent),
     })
   }, [agent])
+
+  // An agent removed from this phone: the gateway forgets the handle kept for it (the agent is told in core).
+  useEffect(() => {
+    if (!Config.PUSH_GATEWAY_URL?.trim()) return
+    return watchUnlinkForUnregister(DeviceEventEmitter, VTA_UNLINKING_EVENT, unregisterPhoneFromGateway)
+  }, [])
 
   useEffect(() => {
     if (!agent || !Config.PUSH_GATEWAY_URL?.trim()) return

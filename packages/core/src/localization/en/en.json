@@ -938,7 +938,45 @@
     "ProofRequestErrorMessage": "Something went wrong with the proof request.",
     "PleaseAddress": " Please address them before continuing."
   },
+  "DeleteMyData": {
+    "Title": "Delete my mailbox data",
+    "Body": "This removes this phone's mailbox, and any messages waiting in it or sent by you through it, from our mailbox server. It does not delete messages waiting on our message relay, messages already on other people's phones, or anything on this phone. The Privacy Notice says how to ask us to delete what the relay holds.",
+    "BodyContacts": "After this, contacts who reach you through the mailbox must connect with you again.",
+    "Confirm": "Delete mailbox data",
+    "Cancel": "Cancel",
+    "Working": "Deleting your mailbox data...",
+    "Success": "Your mailbox data was deleted.",
+    "Nothing": "This phone has no mailbox, so there is nothing this can delete. Our message relay may still hold messages waiting for you. The Privacy Notice says how to ask us to delete them.",
+    "NotRemovedHeading": "What is not removed",
+    "NotRemoved": "Messages waiting on our message relay, messages other people already collected, copies on other people's phones, and anything on your own agent or on room hosts. This phone's own data stays until you wipe it.",
+    "Failed": "We could not reach the mailbox server. Nothing was deleted. Try again.",
+    "FailedRefused": "The mailbox server refused the request. Nothing was deleted. Try again.",
+    "PartialPurge": "Some of your waiting messages were deleted, but not all of your mailbox data. Try again.",
+    "PartialRemove": "Your waiting messages were deleted but your mailbox could not be removed. Try again.",
+    "PartialLocal": "Your mailbox data was deleted, but this phone could not clear its own record of the mailbox. Try again.",
+    "TryAgain": "Try again",
+    "Done": "Done"
+  },
+  "WipePhone": {
+    "Title": "Wipe this phone",
+    "Body": "This deletes everything stored in this app on this phone, including your contacts, chats and credentials. It cannot be undone.",
+    "BodyRelay": "If this phone has a mailbox on our mailbox server, the app first asks the server to delete it, then wipes this phone. Messages waiting for you on our message relay are not deleted.",
+    "Confirm": "Wipe this phone",
+    "Cancel": "Cancel",
+    "Working": "Wiping this phone...",
+    "RelayProblem": "Your mailbox data could not be deleted.",
+    "RelayProblemHint": "You can try again, or wipe this phone anyway. If you do, your mailbox stays on the server, and messages waiting in it are deleted after 7 days.",
+    "TryAgain": "Try again",
+    "WipeAnyway": "Wipe this phone anyway",
+    "Wiped": "This phone was wiped. Close and reopen the app to start again.",
+    "WipedRelay": "Your mailbox data was deleted too.",
+    "WipedNoRelay": "Your mailbox data was not deleted.",
+    "WipeFailed": "The wipe did not finish. Some data may remain on this phone. Close the app, reopen it and try again.",
+    "Close": "Close the app",
+    "Done": "Done"
+  },
   "Settings": {
+    "YourData": "Your data",
     "Version": "Version",
     "VersionString": "0.0.0-0",
     "AppSettings": "App Settings",
@@ -1206,7 +1244,15 @@
     "InvalidDate": "Invalid Date: ",
     "Zoom": "Zoom"
   },
+  "About": {
+    "DemoHeading": "Demo",
+    "DemoBody": "Tessero Keyring is a demonstration app. Use it for testing only.",
+    "TermsOfUseLink": "Terms of Use",
+    "PrivacyNoticeLink": "Privacy Notice"
+  },
   "Screens": {
+    "TermsOfUse": "Terms of Use",
+    "PrivacyNotice": "Privacy Notice",
     "CommunityMemberCard": "Member card",
     "CommunityMembers": "Members",
     "CommunityCard": "Your card",

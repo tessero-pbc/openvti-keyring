@@ -844,6 +844,7 @@
     "PleaseAddress": " Please address them before continuing. (PT-BR)"
   },
   "Settings": {
+    "YourData": "Seus dados",
     "Version": "Versão",
     "Update": "Atualização",
     "VersionString": "0.0.0-0",
@@ -1091,6 +1092,8 @@
     "Zoom": "Zoom"
   },
   "Screens": {
+    "TermsOfUse": "Termos de uso",
+    "PrivacyNotice": "Aviso de Privacidade",
     "CommunityMemberCard": "Cartão de membro",
     "CommunityMembers": "Membros",
     "CommunityCard": "Seu cartão",
@@ -4444,5 +4447,48 @@
     "PreviewBanner": "Dados de exemplo, só para prévia",
     "PreviewBannerBody": "Esses agentes não são reais. Nada que você tocar aqui muda alguma coisa.",
     "PreviewNotLinked": "Não vinculado: aparece em sua própria linha."
+  },
+  "About": {
+    "DemoHeading": "Demonstração",
+    "DemoBody": "Tessero Keyring é um aplicativo de demonstração. Use-o apenas para testes.",
+    "TermsOfUseLink": "Termos de uso",
+    "PrivacyNoticeLink": "Aviso de Privacidade"
+  },
+  "DeleteMyData": {
+    "Title": "Excluir os dados da minha caixa de correio",
+    "Body": "Isto remove do nosso servidor de caixas de correio a caixa deste telefone e as mensagens que aguardam nela ou que você enviou por ela. Não exclui as mensagens que aguardam no nosso retransmissor de mensagens, as mensagens que já estão nos telefones de outras pessoas, nem nada neste telefone. O Aviso de Privacidade explica como nos pedir para excluir o que o retransmissor guarda.",
+    "BodyContacts": "Depois disso, os contatos que falam com você pela caixa de correio precisarão se conectar com você novamente.",
+    "Confirm": "Excluir os dados",
+    "Cancel": "Cancelar",
+    "Working": "Excluindo os dados da sua caixa de correio...",
+    "Success": "Os dados da sua caixa de correio foram excluídos.",
+    "Nothing": "Este telefone não tem caixa de correio, então não há nada que isto possa excluir. Nosso retransmissor de mensagens ainda pode guardar mensagens aguardando por você. O Aviso de Privacidade explica como nos pedir para excluí-las.",
+    "NotRemovedHeading": "O que não é removido",
+    "NotRemoved": "As mensagens que aguardam no nosso retransmissor, as mensagens que outras pessoas já receberam, as cópias nos telefones delas e tudo o que está com seu agente ou nos servidores de salas. Os dados deste telefone permanecem até você apagá-lo.",
+    "Failed": "Não foi possível acessar o servidor de caixas de correio. Nada foi excluído. Tente novamente.",
+    "FailedRefused": "O servidor de caixas de correio recusou o pedido. Nada foi excluído. Tente novamente.",
+    "PartialPurge": "Algumas mensagens em espera foram excluídas, mas não todos os dados da sua caixa de correio. Tente novamente.",
+    "PartialRemove": "Suas mensagens em espera foram excluídas, mas a caixa de correio não pôde ser removida. Tente novamente.",
+    "PartialLocal": "Os dados da sua caixa de correio foram excluídos, mas este telefone não conseguiu apagar o registro que guarda dela. Tente novamente.",
+    "TryAgain": "Tentar novamente",
+    "Done": "Concluído"
+  },
+  "WipePhone": {
+    "Title": "Apagar este telefone",
+    "Body": "Isto exclui tudo o que o aplicativo guarda neste telefone, incluindo seus contatos, conversas e credenciais. Não é possível desfazer.",
+    "BodyRelay": "Se este telefone tiver uma caixa de correio no nosso servidor, o aplicativo primeiro pede ao servidor que a exclua e depois apaga este telefone. As mensagens que aguardam por você no nosso retransmissor de mensagens não são excluídas.",
+    "Confirm": "Apagar este telefone",
+    "Cancel": "Cancelar",
+    "Working": "Apagando este telefone...",
+    "RelayProblem": "Não foi possível excluir os dados da sua caixa de correio.",
+    "RelayProblemHint": "Você pode tentar novamente ou apagar este telefone mesmo assim. Se fizer isso, sua caixa de correio permanece no servidor, e as mensagens que aguardam nela são excluídas após 7 dias.",
+    "TryAgain": "Tentar novamente",
+    "WipeAnyway": "Apagar mesmo assim",
+    "Wiped": "Este telefone foi apagado. Feche e reabra o aplicativo para começar de novo.",
+    "WipedRelay": "Os dados da sua caixa de correio também foram excluídos.",
+    "WipedNoRelay": "Os dados da sua caixa de correio não foram excluídos.",
+    "WipeFailed": "A limpeza não foi concluída. Alguns dados podem permanecer neste telefone. Feche o aplicativo, reabra-o e tente novamente.",
+    "Close": "Fechar o aplicativo",
+    "Done": "Concluído"
   }
 }
