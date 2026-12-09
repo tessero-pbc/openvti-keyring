@@ -1,8 +1,8 @@
 /**
  * The operator details and the figures the legal texts quote, in ONE place.
  *
- * Any value still reading `[…]` is shown to people verbatim until it is supplied: the publication date at
- * publication, the transfer mechanism and the liability cap are decided
+ * Any value still reading `[…]` is shown to people verbatim until it is supplied. The publication date
+ * (December 9, 2026), the transfer mechanism and the liability cap are decided
  * (docs/legal/counsel-review-checklist.md; plan docs/plans/privacy-compliance-plan.md, 5.2 A1, A2, A8, A10).
  * The texts take them as interpolation values (`{{privacyContact}}` and so on), so nothing else in the app
  * repeats them. `unresolvedLegalPlaceholders()` lists what is left.
@@ -22,7 +22,7 @@ export const LEGAL_PLACEHOLDERS = {
   privacyContact: 'privacy@tessero.network',
   abuseContact: 'abuse@tessero.network',
   endDate: 'December 31, 2027',
-  lastUpdated: '[date of publication]',
+  lastUpdated: 'December 9, 2026',
   tokenRetention: '30 days without activity',
   logRetention: '14 days',
   hostingProvider: 'Amazon Web Services',
