@@ -129,6 +129,19 @@ holds your community identities and acts for you when your phone is asleep.
 - **Sign in to a community's website.** Scan the site's QR code or open its link,
   then approve on your phone.
 
+### AI agent connections
+
+- **Connect your own AI agent.** Pair an AI agent that runs on your computer (for
+  example the Claude Code plugin) by scanning a code and typing a number. Chat with it,
+  add it to a room, and revoke it at any time. It needs a linked agent (VTA) and
+  community membership.
+- **Human context protocol (HCP) controls.** The
+  [human context protocol](https://github.com/loyalagents/hcp-spec) is an open draft
+  standard for how an AI agent asks a person's agent for personal context, for a stated
+  purpose and a limited time. Where your agent supports it, Tessero Keyring lets you
+  approve a grant ("For 4 hours" by default), add a memory, see what the AI agent saw,
+  and revoke. Tessero Keyring makes no HCP conformance claim, and the standard is a draft.
+
 ### Rooms
 
 Rooms are a community's shared spaces. Tessero Keyring is a member of a room, through
@@ -153,11 +166,11 @@ Browse a community's members, see your own card, and tap a member to see theirs.
 These screens are merged in the framework and not yet in the app. Today the app
 uses the directory only to show names in rooms.
 
-### Notifications
+### Notifications — *on the way*
 
-- If you allow it, your phone gets a wake-up when your agent needs an approval or
-  a contact sends you a message. The notification has no message content. The
-  phone writes it itself.
+Push notifications are not on in the builds testers use today, so open the app to
+see new approvals and messages. They are in development: when on, a notification will
+say only that something is waiting, with no message content.
 
 ### Languages
 
