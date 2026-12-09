@@ -5,7 +5,7 @@
 <h1 align="center">Tessero Keyring</h1>
 
 <p align="center">
-  An open-source phone wallet for your own identity, your relationships, and the communities you belong to.
+  Your identity, your relationships and your AI agents, in a phone wallet built on open trust standards.
 </p>
 
 <p align="center">
@@ -17,20 +17,24 @@
 
 ---
 
-Tessero Keyring is a mobile wallet for iOS and Android. You keep your identity and your
-credentials on your phone. You meet people and record those relationships as
-signed credentials. You manage your own verifiable trust agent (VTA), and through
-it join and interact with verifiable trust communities (VTCs): you chat and share
-in community rooms.
+Tessero Keyring is an open-source phone wallet for iOS and Android. It is a demo, in beta, for testing
+with fake data. You keep your credentials on your phone, meet people and record the relationship as a
+signed credential, and join communities. It is built on verifiable trust infrastructure (VTI): software
+that holds keys and credentials for you, and communities that decide who belongs. Through AI agent
+connections you link your phone to your own verifiable trust agent (VTA), connect your own AI agent, and
+approve what each may do. In communities (verifiable trust communities, VTCs) you chat and share in rooms.
 
-Tessero Keyring was built at the [Applied Social Media Lab](https://asml.cyber.harvard.edu/)
-of Harvard's [Berkman Klein Center for Internet & Society](https://cyber.harvard.edu/),
-and its development continues at the [Applied Technology Lab](https://www.appliedtechnologylab.org)
-at the Harvard John A. Paulson School of Engineering and Applied Sciences (SEAS).
-It is built as a reference mobile app for the
+Keyring began at the [Applied Social Media Lab](https://asml.cyber.harvard.edu/) of Harvard's
+[Berkman Klein Center for Internet & Society](https://cyber.harvard.edu/). Its authors, formerly with that
+lab and the [Applied Technology Lab](https://www.appliedtechnologylab.org), now maintain it as Tessero
+Keyring at Tessero PBC, and we are grateful to both labs for their support. Tessero PBC is independent:
+Harvard University and these labs do not operate or endorse these builds.
+
+Tessero Keyring is built as a reference mobile app for the
 [OpenVTC](https://github.com/OpenVTC) / First Person Project ecosystem, and builds
 on the Trust over IP [Decentralized Trust Graph (DTG)](https://github.com/trustoverip/dtgwg-cred-spec)
-specifications.
+specifications. Members of the Tessero team are contributors to the Decentralized Trust Graph Working
+Group's credential, trust task and VTI specifications, and Keyring is a working implementation of them.
 
 > **Beta.** Tessero Keyring is in active development and is not ready for production use.
 > Testers get new builds every few days, and data or behaviour may change between
