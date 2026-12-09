@@ -3,7 +3,7 @@
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
 > **Status / open items:** Art. 13-style draft, corrected on 2026-12-08 against the deployed servers (`data-map-and-retention.md`, section 10). Open: publication date, whether production matches this text (A4, A8, the 30-day idle and log periods, hosting). Decided by the owner: no EU/UK representative and no EU transfer mechanism (the app is not directed at the EU or UK), and the legal bases stand as drafted. Still open: the DPO decision (counsel Q6). Steps C and D have shipped in the app; the push sentences depend on the gateway version and idle setting deployed, which stay `[to verify at publication]`. Field-level detail and evidence are in `data-map-and-retention.md`.
 
-**Last updated:** `[date of publication]`. **Applies to:** the Tessero Keyring app and the servers Tessero PBC operates for it.
+**Last updated:** December 9, 2026. **Applies to:** the Tessero Keyring app and the servers Tessero PBC operates for it.
 
 ## 1. Who is responsible
 
