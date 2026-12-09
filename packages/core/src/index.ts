@@ -75,6 +75,8 @@ import Splash from './screens/Splash'
 import Terms from './screens/Terms'
 import UpdateAvailable from './screens/UpdateAvailable'
 import ExportWallet from './screens/ExportWallet'
+import DeleteMyData from './screens/DeleteMyData'
+import WipePhone from './screens/WipePhone'
 import ImportWallet from './screens/ImportWallet'
 import { AbstractBifoldLogger } from './services/AbstractBifoldLogger'
 import { AgentBridge } from './services/AgentBridge'
@@ -97,6 +99,7 @@ export { defaultState, mergeReducers, StoreContext, StoreProvider, useStore } fr
 export { ThemeProvider, useTheme } from './contexts/theme'
 export { openAppLink, useDeepLinks } from './hooks/deep-links'
 export { APPROVALS_LINK, MESSAGES_LINK } from './modules/trust-tasks/module/vtiLinks'
+export { VTA_UNLINKING_EVENT } from './modules/trust-tasks/module/unlinkEvent'
 export { roomsSwitchAvailable } from './modules/rooms/useRoomsService'
 export { useConnectionDisplayName } from './hooks/connections'
 export { useRCardCredential } from './modules/vrc/hooks/useRCardCredential'
@@ -151,6 +154,9 @@ export { isProtocolMessage } from './utils/protocolMessage'
 export type { CacheDataFile } from './utils/fileCache'
 export { defaultMessagePickupLifecycle } from './utils/messagePickupLifecycle'
 export type { MessagePickupLifecycle } from './utils/messagePickupLifecycle'
+export { acknowledgeAfterStorage } from './utils/pickupAckAfterStore'
+export { wipeThisPhone } from './utils/wipePhone'
+export type { WipeResult, WipeStep } from './utils/wipePhone'
 export { seedTestContacts, clearTestContacts } from './utils/seedTestCredentials'
 export {
   DTG_CONTEXT,
@@ -616,6 +622,8 @@ export {
   ErrorBoundaryWrapper,
   ErrorModal,
   ExportWallet,
+  DeleteMyData,
+  WipePhone,
   FauxHeader,
   ImportWallet,
   HomeFooterView as HomeContentView,
