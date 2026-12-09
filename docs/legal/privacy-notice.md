@@ -1,13 +1,13 @@
 # Privacy Notice (Tessero Keyring demonstration app)
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** Art. 13-style draft, corrected on 2026-12-08 against the deployed servers (`data-map-and-retention.md`, section 10). Open: publication date, whether production matches this text (A4, A8, the 30-day idle and log periods, hosting). Decided by the owner: no EU/UK representative and no EU transfer mechanism (the app is not directed at the EU or UK), and the legal bases stand as drafted. Still open: the DPO decision (counsel Q6). Steps C and D have shipped in the app; the push sentences depend on the gateway version and idle setting deployed, which stay `[to verify at publication]`. Field-level detail and evidence are in `data-map-and-retention.md`.
+> **Status / open items:** Art. 13-style draft, corrected on 2026-12-08 against the deployed servers (`data-map-and-retention.md`, section 10). Open: publication date, whether production matches this text (A4, A8, the 30-day idle and log periods, hosting). Decided by the owner: no EU/UK representative and no EU transfer mechanism (the app is not directed at the EU or UK), and the legal bases stand as drafted. The wording of sections 1, 3, 4, 5 and 9 now matches the public web pages. Still open: counsel's confirmation of the DPO decision (counsel Q6) and of the draft as a whole; whether the message relay's own logs ever include IP addresses (not confirmed); the gateway version and idle setting deployed behind the push sentences (no build uses a gateway yet); counsel's review of how control of an address is shown (email to privacy@tessero.network and a fresh invitation link). Steps C and D have shipped in the app. Field-level detail and evidence are in `data-map-and-retention.md`.
 
 **Last updated:** December 9, 2026. **Applies to:** the Tessero Keyring app and the servers Tessero PBC operates for it.
 
 ## 1. Who is responsible
 
-Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California, is the controller of the data described in sections 3 and 4. Contact: privacy@tessero.network. EU/UK representative: none appointed, because the app is not offered to or directed at people in the EU or UK. Data protection officer: none appointed `[counsel Q6]`.
+Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California, is the controller of the data described in sections 3 and 4. Contact: privacy@tessero.network. EU/UK representative: none appointed, because the app is not offered to or directed at people in the EU or UK. No data protection officer is appointed.
 
 ## 2. What this app is
 
@@ -25,7 +25,7 @@ Messages are end-to-end encrypted. Our servers cannot read them. They can see:
 |---|---|---|
 | Your messaging addresses (DIDs, pseudonymous identifiers) and connection records | To connect you and deliver mail | Message relay: no automatic deletion yet. Mailbox server: until you delete the mailbox; sign-in sessions up to 24 hours. Unused accounts are not yet removed automatically |
 | The encrypted message, its recipient's address, timestamps and size | To deliver it | Message relay: until your phone collects it, and up to 7 days if it does not. Mailbox server: until your phone acknowledges it, and up to 7 days if it does not |
-| Your IP address | Inherent to a network connection | We keep no access log, but an error entry from the web server in front of our message servers can include it, and is kept like the other logs. It is also held in memory to limit abuse `[to verify: whether the message relay's own logs ever include IP addresses]` |
+| Your IP address | Inherent to a network connection | We keep no access log, but an error entry from the web server in front of our message servers can include it, and is kept like the other logs. It is also held in memory to limit abuse. We have not confirmed whether the message relay's own logs ever include IP addresses; the web server's error log can. |
 | Operational logs. The message relay's normal logs hold no message content and no notification tokens; its warning and error entries can include identifiers such as a connection or messaging-address (DID) identifier | Security and fault finding | Up to 14 days in our logging service, and up to 14 days on each server |
 | Backups of the server disks, taken daily | Recovery | The last 7 daily backups are kept. A deleted backup can be recovered for up to 30 more days, so deleted data can persist in backups for about 37 days |
 
@@ -41,13 +41,13 @@ The relay keeps the token until you turn notifications off. The app then tells t
 
 No build is connected to a push gateway yet. When one is and you turn notifications on, this applies instead.
 
-Your push token from Apple or Google, a random handle we create for it, which agent may trigger a wake, and when it was registered. The token is stored unencrypted on the gateway's disk, which is encrypted and where the file has restricted permissions. Our message relay also keeps a random code, not the token, so it can ask for your phone to be woken. Notifications carry no message content. Retention: 30 days without activity. When you switch notifications off or wipe the app, the app asks the gateway to delete every token and handle it holds for you; when you remove an agent from the app, it asks for the one kept for that agent. This works only where the gateway runs a version that supports it `[to verify at publication: deployed gateway version]`, and only if your phone can reach the gateway at that moment. Otherwise, or if you just uninstall the app, the registration stays until the gateway drops it after 30 days without activity `[to verify at publication: GATEWAY_IDLE_TTL_SECS]`. Apple and Google learn that a notification for this app was sent to your device at a certain time.
+The gateway holds your push token from Apple or Google, a random handle we create for it, which agent may trigger a wake, and when it was registered. The token is stored unencrypted on the gateway's disk, which is encrypted and where the file has restricted permissions. Our message relay also keeps a random code, not the token, so it can ask for your phone to be woken. Notifications carry no message content. Retention: 30 days without activity. When you switch notifications off or wipe the app, the app asks the gateway to delete every token and handle it holds for you; when you remove an agent from the app, it asks for the one kept for that agent. This works only where the gateway runs a version that supports it, and only if your phone can reach the gateway at that moment. Otherwise, or if you just uninstall the app, the registration stays until the gateway drops it after 30 days without activity. Apple and Google learn that a notification for this app was sent to your device at a certain time.
 
 ## 5. Problem reports, and what we do not collect
 
 If you choose to send a problem report or feedback, it contains what went wrong, your app version and device, and the app's recent activity log, which can include names and cards exchanged with your contacts. You choose where it goes, through your phone's email or share screen. If you send it to us, we use it to fix problems.
 
-No name, phone number or email address is needed to use the app. The app does not include an analytics service `[to verify at publication; plan §7.2]`, and does not use your location or record audio. We do not sell data and do not use it for advertising.
+No name, phone number or email address is needed to use the app. The app contains no analytics or advertising service, and does not use your location or record audio. We do not sell data and do not use it for advertising.
 
 ## 6. Why we may use it (legal bases)
 
@@ -69,8 +69,8 @@ Our servers are hosted by Amazon Web Services in US East (N. Virginia). Apple an
 Access, correction, erasure, restriction, objection and portability apply where we can identify you. We hold no name or email, so we can identify you only by what the app can prove: control of your messaging address. For that reason the main route is in the app:
 
 - **Delete my mailbox data** (Settings) removes your mailbox, if you have one, and the messages waiting in it or sent by you from our mailbox server. Contacts who reached you through it must connect with you again. What our message relay holds cannot yet be deleted from the app: write to privacy@tessero.network and send a new invitation link made in your app, which is how we find your records.
-- In a build where the message relay sends notifications, switching them off tells the relay to forget your token. With a push gateway, switching off notifications, wiping the app or removing an agent asks the gateway to remove the matching push registration, where the deployed gateway supports it `[to verify at publication: deployed gateway version]`. If it could not be asked, it is removed after 30 days without activity `[to verify at publication: GATEWAY_IDLE_TTL_SECS]`.
-- To ask what we hold about an address, write to privacy@tessero.network, quoting the address; we can act on it only if you can prove control of that address `[mechanism to be designed; plan Q4]`.
+- In a build where the message relay sends notifications, switching them off tells the relay to forget your token. With a push gateway, switching off notifications, wiping the app or removing an agent asks the gateway to remove the matching push registration, where the gateway supports it. If it could not be asked, the registration is removed after 30 days without activity.
+- To ask what we hold about an address, write to privacy@tessero.network, quoting the address; we can act on it only if you can prove control of that address. To show it, contact privacy@tessero.network; we may ask you to create a fresh invitation link in the app so we can find your records.
 
 Deleting does not remove copies already delivered to other people's phones or queues. Your address can sign up again unless we block it. You can complain to your data protection authority; in the UK, the ICO.
 
