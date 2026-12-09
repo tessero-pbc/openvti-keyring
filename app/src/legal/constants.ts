@@ -2,7 +2,7 @@
  * The operator details and the figures the legal texts quote, in ONE place.
  *
  * Any value still reading `[…]` is shown to people verbatim until it is supplied: the publication date at
- * publication, the transfer mechanism and the liability cap by counsel
+ * publication, the transfer mechanism and the liability cap are decided
  * (docs/legal/counsel-review-checklist.md; plan docs/plans/privacy-compliance-plan.md, 5.2 A1, A2, A8, A10).
  * The texts take them as interpolation values (`{{privacyContact}}` and so on), so nothing else in the app
  * repeats them. `unresolvedLegalPlaceholders()` lists what is left.
@@ -28,8 +28,8 @@ export const LEGAL_PLACEHOLDERS = {
   hostingProvider: 'Amazon Web Services',
   hostingRegion: 'US East (N. Virginia)',
   transferMechanism:
-    '[Data Privacy Framework certification and/or standard contractual clauses; to be confirmed, counsel Q7]',
-  liabilityCap: '[amount for counsel; proposed default: a nominal sum]',
+    'Our servers process data in the United States. The service is not directed at people in the EU or UK, so we do not rely on any EU or UK transfer mechanism, and we do not claim Data Privacy Framework certification.',
+  liabilityCap: 'US$100',
 } as const
 
 export type LegalPlaceholderKey = keyof typeof LEGAL_PLACEHOLDERS

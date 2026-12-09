@@ -1,7 +1,7 @@
 # Terms of Use (demonstration app)
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** drafted conservatively. Counsel to settle: the governing-law and venue wording in section 11 (California; courts in Los Angeles County), the liability limitation and consumer-law carve-outs, whether any indemnity is appropriate for a free pilot, and the minimum age (A2). The liability cap is not set.
+> **Status / open items:** drafted conservatively. Counsel to settle: the governing-law and venue wording in section 11 (California; courts in Los Angeles County), the consumer-law carve-outs to the liability limitation, whether any indemnity is appropriate for a free pilot, and the minimum age (A2). The liability cap is decided: US$100 in total for all claims (section 9).
 
 **Version:** 4. **Operator:** Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California. **Contact:** privacy@tessero.network.
 
@@ -39,7 +39,7 @@ The app and relay are provided "as is" and "as available", without warranties of
 
 ## 9. Limitation of liability
 
-`[Counsel: drafted conservatively; check consumer-law limits per jurisdiction.]` To the extent the law allows, Tessero PBC is not liable for indirect or consequential loss, or loss of data or profit, arising from use of the demonstration app. Nothing here limits liability that cannot be limited by law, for example for death or personal injury caused by negligence, or for fraud. Where the app is free, our total liability for a claim is limited to `[amount for counsel; proposed default: a nominal sum]`.
+To the extent the law allows, Tessero PBC is not liable for indirect or consequential loss, or loss of data or profit, arising from use of the demonstration app. Nothing here limits liability that cannot be limited by law, for example for death or personal injury caused by negligence, or for fraud. To the extent the law allows, our total liability for all claims relating to the demonstration app is limited to US$100.
 
 ## 10. Third-party components
 

@@ -65,7 +65,7 @@ describe('Privacy Notice screen', () => {
 
 describe('legal placeholders', () => {
   test('are listed in one place, and unresolvedLegalPlaceholders finds the `[…]` ones', () => {
-    expect(unresolvedLegalPlaceholders()).toEqual(['lastUpdated', 'transferMechanism', 'liabilityCap'])
+    expect(unresolvedLegalPlaceholders()).toEqual(['lastUpdated'])
     expect(unresolvedLegalPlaceholders({ privacyContact: 'privacy@example.org', endDate: '[end date]' })).toEqual([
       'endDate',
     ])

@@ -64,7 +64,7 @@ const legal = {
     },
     "Liability": {
       "Heading": "9. Limitation of liability",
-      "Body": "To the extent the law allows, Tessero PBC is not liable for indirect or consequential loss, or loss of data or profit, arising from use of the demonstration app. Nothing here limits liability that cannot be limited by law, for example for death or personal injury caused by negligence, or for fraud. Where the app is free, our total liability for a claim is limited to {{liabilityCap}}.",
+      "Body": "To the extent the law allows, Tessero PBC is not liable for indirect or consequential loss, or loss of data or profit, arising from use of the demonstration app. Nothing here limits liability that cannot be limited by law, for example for death or personal injury caused by negligence, or for fraud. To the extent the law allows, our total liability for all claims relating to the demonstration app is limited to {{liabilityCap}}.",
     },
     "Third": {
       "Heading": "10. Third-party components",
@@ -81,7 +81,7 @@ const legal = {
     "Meta": "Last updated: {{lastUpdated}}. Applies to the Tessero Keyring app and the servers Tessero PBC operates for it.",
     "Who": {
       "Heading": "1. Who is responsible",
-      "Body": "{{operatorDetails}}, is the controller of the data described in sections 3 and 4. Contact: {{privacyContact}}. EU/UK representative: none appointed, because the app is not offered or marketed in the EU or UK [Assumption A3; to verify with counsel]. Data protection officer: none appointed [counsel Q6].",
+      "Body": "{{operatorDetails}}, is the controller of the data described in sections 3 and 4. Contact: {{privacyContact}}. EU/UK representative: none appointed, because the app is not offered to or directed at people in the EU or UK. Data protection officer: none appointed [counsel Q6].",
     },
     "App": {
       "Heading": "2. What this app is",
@@ -100,7 +100,7 @@ const legal = {
       "Body": "If you choose to send a problem report or feedback, it contains what went wrong, your app version and device, and the app's recent activity log, which can include names and cards exchanged with your contacts. You choose where it goes, through your phone's email or share screen. If you send it to us, we use it to fix problems.\n\nNo name, phone number or email address is needed to use the app. The app does not include an analytics service [to verify at publication; plan 7.2], and does not use your location or record audio. We do not sell data and do not use it for advertising.",
     },
     "Bases": {
-      "Heading": "6. Why we may use it (legal bases) [for counsel]",
+      "Heading": "6. Why we may use it (legal bases)",
       "Body": "• Relaying your messages and keeping your mailbox: performance of the service you asked for (Art. 6(1)(b) GDPR).\n\n• Security logs and abuse prevention: legitimate interests (Art. 6(1)(f)).\n\n• Push token: storing it is strictly necessary to deliver the notification you enabled (ePrivacy Art. 5(3) exemption), with the operating-system permission as your choice.\n\n• The tap that acknowledges the first-run notice is not consent in the GDPR sense; it records that you were told.",
     },
     "Recipients": {
@@ -109,7 +109,7 @@ const legal = {
     },
     "Transfers": {
       "Heading": "8. Transfers",
-      "Body": "Our servers are hosted by {{hostingProvider}} in {{hostingRegion}}. Apple and Google process push data in their own locations. Where data leaves the UK or EU we rely on {{transferMechanism}}.",
+      "Body": "Our servers are hosted by {{hostingProvider}} in {{hostingRegion}}. Apple and Google process push data in their own locations. {{transferMechanism}}",
     },
     "Rights": {
       "Heading": "9. Your rights, and how to use them",

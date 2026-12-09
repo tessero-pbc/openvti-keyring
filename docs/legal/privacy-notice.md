@@ -1,13 +1,13 @@
 # Privacy Notice (Tessero Keyring demonstration app)
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** Art. 13-style draft, corrected on 2026-12-08 against the deployed servers (`data-map-and-retention.md`, section 10). Open: publication date, whether production matches this text (A4, A8, the 30-day idle and log periods, hosting), transfer mechanism and representatives (counsel Q5, Q7), legal bases (counsel Q3). Steps C and D have shipped in the app; the push sentences depend on the gateway version and idle setting deployed, which stay `[to verify at publication]`. Field-level detail and evidence are in `data-map-and-retention.md`.
+> **Status / open items:** Art. 13-style draft, corrected on 2026-12-08 against the deployed servers (`data-map-and-retention.md`, section 10). Open: publication date, whether production matches this text (A4, A8, the 30-day idle and log periods, hosting). Decided by the owner: no EU/UK representative and no EU transfer mechanism (the app is not directed at the EU or UK), and the legal bases stand as drafted. Still open: the DPO decision (counsel Q6). Steps C and D have shipped in the app; the push sentences depend on the gateway version and idle setting deployed, which stay `[to verify at publication]`. Field-level detail and evidence are in `data-map-and-retention.md`.
 
 **Last updated:** `[date of publication]`. **Applies to:** the Tessero Keyring app and the servers Tessero PBC operates for it.
 
 ## 1. Who is responsible
 
-Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California, is the controller of the data described in sections 3 and 4. Contact: privacy@tessero.network. EU/UK representative: none appointed, because the app is not offered or marketed in the EU or UK `[Assumption A3; to verify with counsel]`. Data protection officer: none appointed `[counsel Q6]`.
+Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California, is the controller of the data described in sections 3 and 4. Contact: privacy@tessero.network. EU/UK representative: none appointed, because the app is not offered to or directed at people in the EU or UK. Data protection officer: none appointed `[counsel Q6]`.
 
 ## 2. What this app is
 
@@ -43,7 +43,7 @@ If you choose to send a problem report or feedback, it contains what went wrong,
 
 No name, phone number or email address is needed to use the app. The app does not include an analytics service `[to verify at publication; plan §7.2]`, and does not use your location or record audio. We do not sell data and do not use it for advertising.
 
-## 6. Why we may use it (legal bases) `[for counsel]`
+## 6. Why we may use it (legal bases)
 
 - Relaying your messages and keeping your mailbox: performance of the service you asked for (Art. 6(1)(b) GDPR).
 - Security logs and abuse prevention: legitimate interests (Art. 6(1)(f)); the balancing note is in `records-of-processing-and-dpia-screening.md`.
@@ -56,7 +56,7 @@ Apple (APNs) and Google (FCM) for push; our hosting provider Amazon Web Services
 
 ## 8. Transfers
 
-Our servers are hosted by Amazon Web Services in US East (N. Virginia). Apple and Google process push data in their own locations. Where data leaves the UK or EU we rely on `[Data Privacy Framework certification and/or standard contractual clauses; to be confirmed, counsel Q7]`.
+Our servers are hosted by Amazon Web Services in US East (N. Virginia). Apple and Google process push data in their own locations. Our servers process data in the United States. The service is not directed at people in the EU or UK, so we do not rely on any EU or UK transfer mechanism, and we do not claim Data Privacy Framework certification.
 
 ## 9. Your rights, and how to use them
 

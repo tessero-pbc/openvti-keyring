@@ -7,12 +7,12 @@
 
 | Field | Entry |
 |---|---|
-| Controller | Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California; contact privacy@tessero.network; representative: none (A3); DPO: none `[counsel]` |
+| Controller | Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California; contact privacy@tessero.network; representative: none appointed, as the app is not offered to or directed at people in the EU or UK; DPO: none `[counsel]` |
 | Purposes | Relay encrypted messages; wake devices that opted into notifications; secure and troubleshoot the service; respond to legal requests |
 | Data subjects | App users (pseudonymous addresses); their contacts' addresses as recipients |
 | Categories of data | DIDs, session data, encrypted messages with timestamps and sizes, IP addresses (transient), push tokens and handles, operational logs |
 | Recipients | Apple (APNs), Google (FCM), hosting provider Amazon Web Services, the other party in a conversation, authorities under `law-enforcement-requests-policy.md` |
-| Transfers | Hosted in US East (N. Virginia); Apple and Google global; mechanism `[DPF/SCC, counsel Q7]` |
+| Transfers | Hosted in US East (N. Virginia); Apple and Google global; processed in the United States; not directed at the EU or UK, so no EU transfer mechanism is relied on |
 | Retention | Message relay: queue until collected and connection records indefinitely (no expiry yet); backups 14 days plus 30; mailbox queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 30 days |
 | Security | `security-programme.md` |
 
@@ -38,4 +38,4 @@ Purpose: detect abuse and faults. Necessity: warn-level logs without IPs or cont
 
 ## 4. Transfer impact
 
-Not assessed. `[Open; depends on hosting location and counsel Q7: DPF adequacy stands after Latombe T-553/23 (3 Sep 2025); appeal C-703/25 P pending (R §4.2).]`
+Data is processed in the United States (Amazon Web Services, US East (N. Virginia), `us-east-1`). The service is not directed at people in the EU or UK, so no EU or UK transfer mechanism (Data Privacy Framework, standard contractual clauses) is relied on, and Data Privacy Framework certification is not claimed. No transfer impact assessment is needed on that basis; revisit if the app is ever offered to people in the EU or UK.

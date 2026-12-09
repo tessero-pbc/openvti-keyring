@@ -1,7 +1,7 @@
 # Personal-data breach runbook
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
-> **Status / open items:** the 72-hour clock is GDPR Art. 33 (M). Open: the supervisory authority to notify (depends on A1 and A3; none if no EU/UK presence, counsel Q5), the incident lead and deputy `[names]`, US state breach-law thresholds (not researched).
+> **Status / open items:** the 72-hour clock is GDPR Art. 33 (M). Open: the supervisory authority to notify (depends on A1 and A3; none, as no EU/UK representative is appointed and the app is not directed at the EU or UK), the incident lead and deputy `[names]`, US state breach-law thresholds (not researched).
 
 ## 1. What counts
 

@@ -2,6 +2,8 @@
 
 > **DRAFT FOR COUNSEL REVIEW. Not legal advice.**
 > **Status / open items:** the fifteen questions come from research notes section 6 (R, 2026-12-03). The "Affects" column names the document and section a different answer would change. The research's legal survey ran only four searches; everything marked [M] there needs the primary text.
+>
+> **Decided by the owner (2026-12-09), no longer open:** Q3 legal bases (accepted as drafted in `privacy-notice.md` §6); Q5 EU/UK representative (none appointed; the app is not offered to or directed at people in the EU or UK); Q7 transfers (data is processed in the United States, no EU transfer mechanism is relied on, no DPF certification is claimed); Q14 liability cap (US$100 in total for all claims, `terms-of-use.md` §9). Still open: the other questions, in particular Q6 (DPO and DPIA), the governing-law wording, the age assumption and every `[to verify]` marker.
 
 ## 1. The fifteen questions
 
@@ -36,4 +38,4 @@ Utah and Louisiana status; California AADC; KOSA; DUAA commencement; India and A
 
 ## 4. Decisions asked of Brendan (not counsel)
 
-Delivered-mail expiry (D4), EU/UK representatives (D5), pilot gating (D6), token encryption at rest (D7), dormant-account period. Decided: token retention 30 days idle (D3), pilot end date December 31, 2027 and user cap 2,000 (A10).
+Delivered-mail expiry (D4), pilot gating (D6), token encryption at rest (D7), dormant-account period. Decided: EU/UK representatives (D5: none), token retention 30 days idle (D3), pilot end date December 31, 2027 and user cap 2,000 (A10).
