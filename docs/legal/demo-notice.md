@@ -11,7 +11,7 @@
 
 **Paragraph 2:** Your messages are end-to-end encrypted, so the relay servers cannot read them. They can still see technical data needed to deliver them: your messaging address, your IP address, when messages are sent and how large they are, and, if you turn on notifications, your device's push token.
 
-**Paragraph 3:** Messages waiting for you on our message relay stay there until your phone collects them. They do not yet expire.
+**Paragraph 3:** Messages waiting for you on our message relay stay there until your phone collects them. If it does not, they are deleted after 7 days.
 
 **Paragraph 4:** You must be 18 or older to use this app.
 
@@ -23,7 +23,7 @@
 
 ## Notes for counsel
 
-- No expiry figure is given: contact messages go through the message relay, which has none. The 7-day figure applies only to the mailbox, used when the "DIDComm v2 mailbox" developer switch is on (off as shipped).
+- The 7 days are the message relay's expiry (`data-map-and-retention.md`, section 10), which contact messages go through; the mailbox has the same figure.
 - "If you turn on notifications" reflects that push is off by default (`PUSH_GATEWAY_URL` empty; R).
 - The notice does not mention what Apple and Google see about push delivery; the Privacy Notice does.
 - The acknowledgement is a tap stored with a version number. It is not consent under Art. 6(1)(a), and the Privacy Notice says so.
