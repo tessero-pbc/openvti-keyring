@@ -12,16 +12,22 @@ import { test } from "node:test";
 const script = fileURLToPath(new URL("./relay-push-env.sh", import.meta.url));
 const workflow = fs.readFileSync(new URL("../../.github/workflows/staging.yaml", import.meta.url), "utf8");
 
-const run = (env) => {
+// where: "root" (the repository root) or "app" (app/ via ../scripts/ci/..., as staging.yaml runs it). The script is
+// copied into a scratch tree at scripts/ci/ so that finding the repository root from its own location is tested too.
+const run = (env, where = "root") => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "relay-push-env-"));
   fs.mkdirSync(path.join(root, "app/android/app"), { recursive: true });
+  fs.mkdirSync(path.join(root, "scripts/ci"), { recursive: true });
+  fs.copyFileSync(script, path.join(root, "scripts/ci/relay-push-env.sh"));
   fs.writeFileSync(
     path.join(root, "app/android/app/google-services.json"),
     JSON.stringify({ project_info: { project_id: "test-project" } }),
   );
   fs.writeFileSync(path.join(root, "app/.env"), "MEDIATOR_URL=x\n");
-  const r = spawnSync("bash", [script, "android"], {
-    cwd: root,
+  const [cwd, file] =
+    where === "app" ? [path.join(root, "app"), "../scripts/ci/relay-push-env.sh"] : [root, "scripts/ci/relay-push-env.sh"];
+  const r = spawnSync("bash", [file, "android"], {
+    cwd,
     env: { PATH: process.env.PATH, ...env },
     encoding: "utf8",
   });
@@ -29,6 +35,19 @@ const run = (env) => {
   fs.rmSync(root, { recursive: true, force: true });
   return { code: r.status, out: `${r.stdout}${r.stderr}`, dotenv };
 };
+
+for (const where of ["root", "app"]) {
+  test(`run from ${where}: the flag is written to app/.env`, () => {
+    const r = run({ PUSH_RELAY_NATIVE: "true", PUSH_FCM_PROJECT_ID: "test-project" }, where);
+    assert.equal(r.code, 0, r.out);
+    assert.equal(r.dotenv, "MEDIATOR_URL=x\nPUSH_RELAY_NATIVE=true\n");
+  });
+  test(`run from ${where}: the wrong Firebase project is refused`, () => {
+    const r = run({ PUSH_RELAY_NATIVE: "true", PUSH_FCM_PROJECT_ID: "another-project" }, where);
+    assert.equal(r.code, 1);
+    assert.match(r.out, /'test-project'/);
+  });
+}
 
 for (const value of [undefined, "", "false"]) {
   test(`PUSH_RELAY_NATIVE ${JSON.stringify(value)}: nothing is written`, () => {
