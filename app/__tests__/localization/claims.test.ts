@@ -13,8 +13,7 @@ const strings = (tree: Tree): string[] =>
   Object.values(tree).flatMap((value) => (typeof value === 'string' ? [value] : strings(value)))
 
 const FORBIDDEN = [
-  // Not true while contact messages go through the message relay, which has no expiry and no in-app erasure.
-  /that have not been delivered are deleted after 7 days/i,
+  // Not true while contact messages go through the message relay, which has no in-app erasure.
   /erase your data on the relay at any time/i,
   /delete my data on the relay/i,
   /block or remove a contact/i,
