@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/ios/Media.xcassets/AppIcon.appiconset/keyring_icon_black_1024.png" alt="Tessero Keyring" width="128" />
+  <img src="app/ios/Media.xcassets/AppIcon.appiconset/tessero_icon_1024.png" alt="Tessero Keyring" width="128" />
 </p>
 
 <h1 align="center">Tessero Keyring</h1>
