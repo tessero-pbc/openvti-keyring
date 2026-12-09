@@ -37,7 +37,9 @@ can go over the air.
 2. A maintainer approves the publish. It can go to the maintainers' own phones
    first, then to everyone.
 3. After it ships, the post-release workflow smoke-tests it on both platforms.
-   A red smoke withdraws the update automatically.
+   A red smoke withdraws the update automatically. This needs the post-release
+   and test-build workflows enabled; while they are disabled, check the update
+   on a phone yourself.
 4. Any update can be withdrawn by hand.
 
 The update server is described in
