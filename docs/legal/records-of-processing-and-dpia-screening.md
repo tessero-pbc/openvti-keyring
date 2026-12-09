@@ -13,7 +13,7 @@
 | Categories of data | DIDs, session data, encrypted messages with timestamps and sizes, IP addresses (transient), push tokens and handles, operational logs |
 | Recipients | Apple (APNs), Google (FCM), hosting provider Amazon Web Services, the other party in a conversation, authorities under `law-enforcement-requests-policy.md` |
 | Transfers | Hosted in US East (N. Virginia); Apple and Google global; processed in the United States; not directed at the EU or UK, so no EU transfer mechanism is relied on |
-| Retention | Message relay: queue until collected and connection records indefinitely (no expiry yet); backups 14 days plus 30; mailbox queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 30 days |
+| Retention | Message relay: queue until collected and connection records indefinitely (no expiry yet); backups 7 daily plus 30 days; mailbox queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 14 days (the unused gateway host's log group 30) |
 | Security | `security-programme.md` |
 
 ## 2. DPIA screening (Art. 35)
@@ -34,7 +34,7 @@
 
 ## 3. Legitimate-interests note (security logs)
 
-Purpose: detect abuse and faults. Necessity: warn-level logs without IPs or content (step E). Balance: data is pseudonymous and short-lived; people can delete the account. `[Counsel to confirm.]`
+Purpose: detect abuse and faults. Necessity: the relay runs at warn level (deployed 2026-12-09): its normal logs hold no message content and no push tokens; warning and error entries can include identifiers such as connection or DID identifiers; the web server's error log (Caddy, shipped to the logging service, 14 days) can include IP addresses `[to verify: whether relay logs include IPs at any level]`. Balance: data is pseudonymous and short-lived; people can delete the account. `[Counsel to confirm.]`
 
 ## 4. Transfer impact
 

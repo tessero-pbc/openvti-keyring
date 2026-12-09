@@ -24,7 +24,7 @@ export const LEGAL_PLACEHOLDERS = {
   endDate: 'December 31, 2027',
   lastUpdated: '[date of publication]',
   tokenRetention: '30 days without activity',
-  logRetention: '30 days',
+  logRetention: '14 days',
   hostingProvider: 'Amazon Web Services',
   hostingRegion: 'US East (N. Virginia)',
   transferMechanism:
