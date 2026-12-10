@@ -35,7 +35,7 @@ Emergency (imminent harm) requests: `[counsel to define standard]`.
 
 ## 4. Transparency page skeleton (publish at `[URL]`)
 
-> **Requests we have received.** We have not received any request as of `[date]`. For each future request we publish: date received, type (subpoena, warrant, court order, other), requesting country, what we produced, and "we cannot turn over information we never had" where that applies.
+> **Requests we have received.** We have not received any request as of December 9, 2026. For each future request we publish: date received, type (subpoena, warrant, court order, other), requesting country, what we produced, and "we cannot turn over information we never had" where that applies.
 
 | Date | Type | Country | Produced |
 |---|---|---|---|

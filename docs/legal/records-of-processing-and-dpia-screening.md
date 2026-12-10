@@ -10,10 +10,10 @@
 | Controller | Tessero PBC, Inc., a Delaware public benefit corporation headquartered in California; contact privacy@tessero.network; representative: none appointed, as the app is not offered to or directed at people in the EU or UK; DPO: none `[counsel]` |
 | Purposes | Relay encrypted messages; wake devices that opted into notifications; secure and troubleshoot the service; respond to legal requests |
 | Data subjects | App users (pseudonymous addresses); their contacts' addresses as recipients |
-| Categories of data | DIDs, session data, encrypted messages with timestamps and sizes, IP addresses (transient), push tokens and handles, operational logs |
-| Recipients | Apple (APNs), Google (FCM), hosting provider Amazon Web Services, the other party in a conversation, authorities under `law-enforcement-requests-policy.md` |
+| Categories of data | DIDs, session data, encrypted messages with timestamps and sizes, IP addresses (transient), push tokens and handles, operational logs; in builds with app updates on, the update server sees the IP address and the platform, native build, channel, running bundle and update group of each check (no account, name or device identifier) |
+| Recipients | Apple (APNs), Google (FCM), hosting provider Amazon Web Services (which also hosts the update server), the other party in a conversation, authorities under `law-enforcement-requests-policy.md` |
 | Transfers | Hosted in US East (N. Virginia); Apple and Google global; processed in the United States; not directed at the EU or UK, so no EU transfer mechanism is relied on |
-| Retention | Message relay: queue until collected, at most 7 days; connection records indefinitely; in test builds with relay-sent notifications, the FCM token until notifications are turned off; backups 7 daily plus 30 days; mailbox queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 14 days (the unused gateway host's log group 30) |
+| Retention | Message relay: queue until collected, at most 7 days; connection records indefinitely; in test builds with relay-sent notifications, the FCM token until notifications are turned off; backups 7 daily plus 30 days; mailbox queue 7 days; session up to 24 h; account until removed or dormant `[period]`; token 30 days without activity; logs 14 days (the unused gateway host's log group 30; the update server's 30, when it is in use: no access log, error entries only) |
 | Security | `security-programme.md` |
 
 ## 2. DPIA screening (Art. 35)
