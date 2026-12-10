@@ -210,10 +210,11 @@ Everything published since the last store build must reach the next one: `script
 behind Caddy, which obtains the certificate for `OTA_HOST`. Data lives under
 `./data` (`ota/` for the database and bundles, `caddy/` for certificates);
 `mkdir -p data/ota && sudo chown 1000:1000 data/ota` before the first start on
-Linux, since the server runs as the image's `node` user. The GCP host is defined
-in the private infrastructure repository (`infra/environments/ota-prod`), which
-mounts its snapshotted data disk over `./data`. One small instance is
-enough (decision 5: Lightsail in the existing AWS account). Only Caddy publishes
+Linux, since the server runs as the image's `node` user. The host is one AWS EC2
+instance (t3.small, us-east-1) behind Caddy, defined in the openvti-infra
+repository (`infra/environments/ota-prod`), which mounts its snapshotted data
+disk over `./data`. One small instance is enough (decision 5: one instance in
+the existing AWS account). Only Caddy publishes
 ports, and neither container keeps an access log.
 
 - **Back up the `ota-data` volume.** If the database is lost, every phone on an
